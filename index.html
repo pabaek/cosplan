@@ -390,6 +390,12 @@ details.more>div{padding-bottom:12px;display:grid;gap:10px}
   <label>그룹 이름 (페이지 제목)<input id="g_name"></label>
   <fieldset><legend>결제 주체 이름</legend><div class="grid2"><label>공동 (모임통장 등)<input id="g_p_pool"></label><label>결제자 1<input id="g_p_pb"></label><label>결제자 2<input id="g_p_neko"></label></div></fieldset>
   <div style="text-align:end"><button type="button" class="go" id="g_save">이름 저장</button></div>
+  <fieldset><legend>레퍼런스 저장소</legend>
+   <p class="hint" id="g_rs_state"></p>
+   <label>Apps Script 웹 앱 URL<input id="g_rs_url" type="url" placeholder="https://script.google.com/macros/s/…/exec"></label>
+   <label>KEY<input id="g_rs_key" placeholder="setup 실행 로그의 KEY"></label>
+   <div class="row" style="justify-content:flex-end"><button type="button" class="ghost mini" id="g_rs_off">연결 해제</button><button type="button" class="go mini" id="g_rs_save">연결 확인 후 저장</button></div>
+  </fieldset>
   <fieldset><legend>멤버</legend><div class="mlist" id="g_members"></div>
    <form class="row" id="g_inv" autocomplete="off"><input id="g_mail" type="email" placeholder="초대할 구글 이메일" style="flex:1 1 14em"><button class="go" type="submit">초대</button></form>
    <p class="hint">초대한 사람이 같은 주소에서 그 구글 계정으로 로그인하면 이 그룹이 바로 열려요.</p></fieldset>
@@ -432,7 +438,7 @@ let trash=new Map();let db=null,me=null,plans=new Map(),items=new Map(),got={p:f
 
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)};
 const note=t=>{$('#note').textContent=t};
-function fail(e){console.error(e);const c=e?.code||'';toast(c==='permission-denied'?'권한이 없어요 — 허용된 계정으로 로그인했는지 확인해 주세요':c==='resource-exhausted'?'오늘 무료 사용량을 넘었어요 — 내일 다시':e?.status?'드라이브 오류 ('+e.status+') — 잠시 후 다시':'저장 실패 — 잠시 후 다시')}
+function fail(e){console.error(e);const c=e?.code||'';toast(!c&&!e?.status&&e?.message&&/저장소|KEY/.test(e.message)?e.message:c==='permission-denied'?'권한이 없어요 — 허용된 계정으로 로그인했는지 확인해 주세요':c==='resource-exhausted'?'오늘 무료 사용량을 넘었어요 — 내일 다시':e?.status?'드라이브 오류 ('+e.status+') — 잠시 후 다시':'저장 실패 — 잠시 후 다시')}
 const itemsOf=pid=>[...items.values()].filter(x=>(x.planId||'')===pid);
 const label=p=>p.short||p.title||'이름 없음';
 const isDone=p=>!!p.date&&p.date<today();
@@ -772,18 +778,23 @@ async function driveUpload(blob,name,pid){const fd=new FormData();fd.append('met
 const thumb=(id,w)=>`https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w${w}`;
 const refsOf=p=>(p?.refs||[]).filter(r=>r&&typeof r==='object'&&r.id);
 function renderRefs(){const p=plans.get(curPlan);if(!p)return;const R=refsOf(p);$('#p_refSum').textContent=`레퍼런스${R.length?' '+R.length+'장':''}${p.refLink?' · 링크 있음':''}`;
- const box=$('#p_refs');if(box.contains(document.activeElement)&&document.activeElement.id!=='p_upBtn')return;
+ const box=$('#p_refs');
  box.innerHTML=R.map(r=>`<div class="ref"><img src="${thumb(r.id,400)}" alt="레퍼런스" loading="lazy" referrerpolicy="no-referrer" data-zoom="${esc(r.id)}"><button type="button" data-delref="${esc(r.id)}" aria-label="레퍼런스 삭제">✕</button></div>`).join('')+
  `<button type="button" class="up" id="p_upBtn">+ 이미지 올리기</button><input type="file" id="p_up" accept="image/*" multiple hidden>`;
  const u=safeUrl(p.refLink);$('#p_reflinkA').innerHTML=u?`<a href="${esc(u)}" target="_blank" rel="noopener">레퍼런스 링크 열기</a>`:''}
-function quota(){$('#p_quota').textContent="올린 사람 구글 드라이브의 '코스 플랜 레퍼런스' 폴더에 플랜별로 저장돼요 · 올릴 때 자동으로 줄여서 저장"}
+function quota(){$('#p_quota').textContent=relay()?"누가 올리든 그룹 저장소(만든 사람 드라이브)의 '코스 플랜 레퍼런스' 폴더에 플랜별로 저장돼요 · 올릴 때 자동으로 줄여서 저장":"올린 사람 구글 드라이브의 '코스 플랜 레퍼런스' 폴더에 플랜별로 저장돼요 · 올릴 때 자동으로 줄여서 저장"}
 async function shrink(f){if(f.type==='image/gif'||f.type==='image/svg+xml')return f;try{const bm=await createImageBitmap(f);const k=Math.min(1,1800/Math.max(bm.width,bm.height));
  if(k===1&&f.size<600000&&/jpeg|png|webp/.test(f.type))return f;const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
  return await new Promise(r=>c.toBlob(b=>r(b||f),'image/jpeg',.85))}catch{return f}}
 const FV=()=>firebase.firestore.FieldValue;
-async function addRef(pid,blob,name){const id=await driveUpload(blob,name,pid);await db.doc('plans/'+pid).update({refs:FV().arrayUnion({id,by:me?.email||'',t:Date.now()}),updated:Date.now()});return id}
+const relay=()=>grp?.refRelay?.url&&grp?.refRelay?.key?grp.refRelay:null;
+const b64=blob=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(blob)});
+async function relayCall(body,R=relay()){const r=await fetch(R.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...body,key:R.key})});
+ const j=await r.json().catch(()=>({error:'응답 오류'}));if(j.error){const e=new Error(j.error==='key'?'레퍼런스 저장소 KEY가 맞지 않아요 (그룹 설정 확인)':'레퍼런스 저장소 오류: '+j.error);throw e}return j}
+async function relayUpload(blob,name,pid){const p=getP(pid);return (await relayCall({action:'upload',planId:pid,planName:(p?.work?p.work+' - ':'')+(p?.title||'플랜'),name,mime:blob.type||'image/jpeg',data:await b64(blob),by:me?.email||''})).id}
+async function addRef(pid,blob,name){const id=relay()?await relayUpload(blob,name,pid):await driveUpload(blob,name,pid);await db.doc('plans/'+pid).update({refs:FV().arrayUnion({id,by:me?.email||'',t:Date.now()}),updated:Date.now()});return id}
 document.addEventListener('click',e=>{if(e.target.id!=='p_upBtn')return;
- if(driveReady())return $('#p_up').click();
+ if(relay()||driveReady())return $('#p_up').click();
  driveConnect().then(()=>toast('드라이브 연결됨 · 한 번 더 눌러 이미지를 골라 주세요')).catch(er=>{console.error(er);toast(er?.message||'드라이브 연결을 취소했어요')})});
 document.addEventListener('change',async e=>{if(e.target.id!=='p_up')return;const files=[...e.target.files];if(!files.length)return;const pid=curPlan;let n=0;
  const p=getP(pid);for(const f of files){try{toast(`드라이브에 올리는 중 ${++n}/${files.length}`);const b=await shrink(f);await addRef(pid,b,`${label(p||{})}_${Date.now()}.${/png/.test(b.type)?'png':'jpg'}`)}catch(er){fail(er);break}}
@@ -810,7 +821,8 @@ document.addEventListener('click',async e=>{if(noClick){e.preventDefault();e.sto
  const zm=t.closest('[data-zoom]');if(zm){$('#lbImg').src=thumb(zm.dataset.zoom,2000);$('#lb').showModal();return}
  const dr=t.closest('[data-delref]');if(dr){if(!dr.classList.contains('arm')){dr.classList.add('arm');dr.textContent='삭제?';setTimeout(()=>{dr.classList.remove('arm');dr.textContent='✕'},3000);return}
   const id=dr.dataset.delref,p=plans.get(curPlan),r=refsOf(p).find(x=>x.id===id);try{await db.doc('plans/'+curPlan).update({refs:FV().arrayRemove(r),updated:Date.now()});
-   if(driveReady())dfetch(`${DRIVE}/${encodeURIComponent(id)}`,{method:'DELETE'}).catch(()=>{});toast(r?.by&&r.by!==me?.email?'목록에서 뺐어요 (파일은 올린 사람 드라이브에 남아 있어요)':'삭제됨')}catch(er){fail(er)}return}
+   if(relay())relayCall({action:'delete',id}).catch(()=>{});else if(driveReady())dfetch(`${DRIVE}/${encodeURIComponent(id)}`,{method:'DELETE'}).catch(()=>{});
+   toast(relay()||!(r?.by&&r.by!==me?.email)?'삭제됨':'목록에서 뺐어요 (파일은 올린 사람 드라이브에 남아 있어요)')}catch(er){fail(er)}return}
  const act=t.closest('[data-act]');
  if(act&&!act.closest('#p_items')){const a=act.dataset.act;
   if(a==='mprev'){off--;render();return}if(a==='mnext'){off++;render();return}if(a==='mnow'){off=0;render();return}
@@ -861,7 +873,13 @@ $('#grpSel').onchange=e=>openGroup(e.target.value);
 function renderGrpDlg(){if(!grp)return;const own=isOwner(),a=document.activeElement;
  if(a?.id!=='g_name')$('#g_name').value=grp.name||'';for(const k of PK){const el=$('#g_p_'+k);if(a!==el)el.value=(grp.payers||{})[k]||PAY0[k]}
  $('#g_members').innerHTML=(grp.members||[]).map(m=>`<div class="tl"><span><b>${esc(m)}</b> ${m===grp.owner?'<small>· 만든 사람</small>':''}${m===me?.email?'<small>· 나</small>':''}</span>${own&&m!==grp.owner?`<button type="button" class="ghost mini" data-rmmem="${esc(m)}">내보내기</button>`:''}</div>`).join('');
- $('#g_leave').hidden=own}
+ $('#g_leave').hidden=own;
+ const R=grp.refRelay;$('#g_rs_state').textContent=R?.url?'✓ 연결됨 — 누가 올리든 저장소 주인의 드라이브에 저장돼요':'연결 안 됨 — 지금은 각자 올린 사람 드라이브에 저장돼요';$('#g_rs_off').hidden=!R?.url;
+ if(a?.id!=='g_rs_url')$('#g_rs_url').value=R?.url||'';if(a?.id!=='g_rs_key')$('#g_rs_key').value=R?.key||''}
+$('#g_rs_save').onclick=async()=>{const url=$('#g_rs_url').value.trim(),key=$('#g_rs_key').value.trim();
+ if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(url))return toast('Apps Script 웹 앱 URL을 확인해 주세요 (…/exec)');if(!key)return toast('KEY를 넣어 주세요');
+ try{toast('연결 확인 중…');await relayCall({action:'ping'},{url,key});await fs.doc('groups/'+gid).update({refRelay:{url,key,by:me.email}});toast('레퍼런스 저장소 연결됨')}catch(er){console.error(er);toast(er?.message&&/KEY|저장소/.test(er.message)?er.message:'연결 실패 — URL·배포 설정(액세스: 모든 사용자) 확인')}};
+$('#g_rs_off').onclick=async e=>{if(!armed(e.currentTarget,'정말 해제?'))return;try{await fs.doc('groups/'+gid).update({refRelay:null});toast('해제했어요')}catch(er){fail(er)}};
 $('#grpBtn').onclick=()=>{if(!grp)return;renderGrpDlg();$('#grpDlg').showModal()};
 $('#g_save').onclick=async()=>{if(!grp)return;const payers={};for(const k of PK)payers[k]=$('#g_p_'+k).value.trim()||PAY0[k];
  try{await fs.doc('groups/'+gid).update({name:$('#g_name').value.trim()||grp.name||'코스 플랜',payers});toast('저장됨')}catch(er){fail(er)}};
@@ -875,7 +893,7 @@ $('#g_new').onclick=async()=>{const n=prompt('새 그룹 이름');if(!n||!n.trim
 if(!CFG.firebase?.apiKey){gate('config.js에 Firebase 설정이 아직 없어요.','none')}
 else{
  firebase.initializeApp(CFG.firebase);fs=firebase.firestore();try{fs.enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch{}
- const auth=firebase.auth(),prov=new firebase.auth.GoogleAuthProvider();prov.addScope(DSCOPE);prov.setCustomParameters({prompt:'select_account'});
+ const auth=firebase.auth(),prov=new firebase.auth.GoogleAuthProvider();prov.setCustomParameters({prompt:'select_account'});
  const login=()=>auth.signInWithPopup(prov).then(r=>{const t=r.credential?.accessToken;if(t)setTok(t,3500)}).catch(er=>{console.error(er);if(er?.code!=='auth/popup-closed-by-user'&&er?.code!=='auth/cancelled-popup-request')toast('로그인 실패: '+(er?.code||''))});
  $('#loginBtn').onclick=login;$('#gateOut').onclick=()=>auth.signOut().then(login);
  $('#outBtn').onclick=()=>{try{sessionStorage.removeItem('cos_dt')}catch{}dTok=null;auth.signOut()};
@@ -899,7 +917,7 @@ $('#impFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(
 let legacy=[];
 async function checkLegacy(){try{const s=await db.doc('meta/legacyRefs').get();legacy=s.exists?(s.data().list||[]):[]}catch{legacy=[]}
  $('#legBtn').hidden=!legacy.length;$('#legBtn').textContent=`이전 레퍼런스 ${legacy.length}장 드라이브로 옮기기`}
-$('#legBtn').onclick=async()=>{if(!driveReady()){try{await driveConnect()}catch(er){return toast(er?.message||'드라이브 연결을 취소했어요')}}
+$('#legBtn').onclick=async()=>{if(!relay()&&!driveReady()){try{await driveConnect()}catch(er){return toast(er?.message||'드라이브 연결을 취소했어요')}}
  let n=0;for(const r of [...legacy]){try{toast(`옮기는 중 ${++n}/${legacy.length}`);const blob=await (await fetch(r.data)).blob();await addRef(r.planId,blob,r.name||`ref_${Date.now()}.jpg`)}catch(er){fail(er);return}}
  await db.doc('meta/legacyRefs').delete();toast('이전 레퍼런스를 드라이브로 옮겼어요');checkLegacy()};
 }
