@@ -9,7 +9,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
-<script src="config.js"></script>
+<script src="config.js?v=3"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -751,7 +751,10 @@ let dTok=null,dExp=0,tokClient=null;const folderCache={};
 try{const[t,x]=JSON.parse(sessionStorage.getItem('cos_dt')||'[]');if(t&&x>Date.now()){dTok=t;dExp=x}}catch{}
 const setTok=(t,sec)=>{dTok=t;dExp=Date.now()+(sec||3500)*1000;try{sessionStorage.setItem('cos_dt',JSON.stringify([dTok,dExp]))}catch{}};
 const driveReady=()=>!!dTok&&Date.now()<dExp-60000;
-function driveConnect(){return new Promise((res,rej)=>{const g=window.google?.accounts?.oauth2;if(!g||!COSPLAN.googleClientId)return rej(new Error('드라이브 연결 준비가 안 됐어요 (config.js의 googleClientId 확인)'));
+let gisP=null;
+function loadGIS(){if(window.google?.accounts?.oauth2)return Promise.resolve();return gisP||(gisP=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;sc.onload=()=>res();sc.onerror=()=>{gisP=null;rej(new Error('구글 연결 스크립트를 못 불러왔어요 — 광고 차단·추적 방지 확장을 이 사이트에서 꺼 주세요'))};document.head.append(sc);setTimeout(()=>{gisP=null;rej(new Error('구글 연결이 늦어요 — 잠시 후 다시 눌러 주세요'))},10000)}))}
+async function driveConnect(){if(!COSPLAN.googleClientId)throw new Error('config.js에 googleClientId가 없어요 — 새로고침(Ctrl+Shift+R) 후 다시');await loadGIS();return driveToken()}
+function driveToken(){return new Promise((res,rej)=>{const g=window.google?.accounts?.oauth2;if(!g)return rej(new Error('구글 연결 준비가 안 됐어요 — 새로고침 후 다시'));
  if(!tokClient)tokClient=g.initTokenClient({client_id:COSPLAN.googleClientId,scope:DSCOPE,callback:()=>{}});
  tokClient.callback=r=>{if(r.error)return rej(r);setTok(r.access_token,r.expires_in);res()};tokClient.error_callback=rej;
  tokClient.requestAccessToken({prompt:'',hint:me?.email||''})})}
