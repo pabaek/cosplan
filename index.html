@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>파백 × 네코 코스 플랜</title>
+<title>코스 플랜</title>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#ffe1ee">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -51,6 +51,7 @@ input,select,textarea{font-size:16px;min-height:44px;padding:8px 12px;border:1.5
 #gate{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;padding:24px;text-align:center}
 #gate h1{font-size:40px;color:var(--pink);margin-bottom:12px}#gate p{color:var(--mute);margin:8px 0 18px;line-height:1.7}
 #gate .go{min-height:52px;padding:0 28px;font-size:17px}
+#grpDlg{width:min(520px,calc(100vw - 16px))}.mlist{display:grid;gap:6px}.mlist .tl b{font-weight:500}
 button.up{background:none;font-weight:400;border-radius:12px;min-height:0;width:100%}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -80,10 +81,10 @@ nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
 #note{margin:0;padding:10px 16px;text-align:center;background:var(--warnbg);color:var(--warn);font-size:14px}
 #note:empty{display:none}
 </style>
-<div id="gate"><div><h1>파백 × 네코 코스 플랜</h1><p id="gateMsg">파백·네코 구글 계정으로 로그인해 주세요.</p><button type="button" class="go" id="loginBtn">Google로 로그인</button> <button type="button" class="ghost" id="gateOut" hidden>다른 계정으로</button></div></div>
+<div id="gate"><div style="width:min(420px,100%)"><h1>코스 플랜</h1><p id="gateMsg">구글 계정으로 로그인해 주세요.</p><button type="button" class="go" id="loginBtn">Google로 로그인</button><form id="newGrp" hidden autocomplete="off" style="display:grid;gap:10px;text-align:start"><label>그룹 이름<input id="ng_name" placeholder="예: 파백 × 네코"></label><button class="go" type="submit">새 그룹 만들기</button><p class="hint" style="line-height:1.7">초대를 기다리는 중이면, 초대할 사람에게 이 이메일을 알려 주세요: <b id="myMail"></b><br>초대되면 이 화면이 자동으로 바뀌어요.</p><button type="button" class="ghost" id="gateOut">다른 계정으로 로그인</button></form></div></div>
 <header><div class="wrap">
- <div class="acct" id="acct"><span id="meMail"></span><button type="button" id="legBtn" class="leg" hidden></button><button type="button" id="expBtn">백업 받기</button><button type="button" id="impBtn">백업 불러오기</button><input type="file" id="impFile" accept="application/json,.json" hidden><button type="button" id="outBtn">로그아웃</button></div>
- <h1>파백 × 네코 코스 플랜</h1>
+ <div class="acct" id="acct"><select id="grpSel" aria-label="그룹 전환" hidden style="width:auto;min-height:32px;padding:2px 8px;font-size:13px"></select><button type="button" id="grpBtn">그룹 설정</button><span id="meMail"></span><button type="button" id="legBtn" class="leg" hidden></button><button type="button" id="expBtn">백업 받기</button><button type="button" id="impBtn">백업 불러오기</button><input type="file" id="impFile" accept="application/json,.json" hidden><button type="button" id="outBtn">로그아웃</button></div>
+ <h1 id="gTitle">코스 플랜</h1>
  <div class="quick">
   <form class="qbox" id="qp" autocomplete="off">
    <h2>플랜 추가</h2>
@@ -100,7 +101,7 @@ nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
     <div class="qrow"><select id="qx_plan" aria-label="어느 플랜"></select><button class="go" type="submit">기록</button></div>
     <input id="qx_route" aria-label="경로·샵" placeholder="경로 · 샵 (선택)" list="routes">
    </div>
-   <p class="prev" id="qx_prev">금액 → 분류 → 플랜. 결제 칸을 누르면 모임통장·파백·네코가 바뀌어요.</p>
+   <p class="prev" id="qx_prev">금액 → 분류 → 플랜. 결제 칸을 누르면 결제 주체가 바뀌어요.</p>
   </form>
  </div>
  <div class="figs" id="figs"></div>
@@ -383,6 +384,18 @@ details.more>div{padding-bottom:12px;display:grid;gap:10px}
 <datalist id="routes"></datalist>
 
 <dialog id="lb" aria-label="레퍼런스 크게 보기"><img id="lbImg" alt="레퍼런스"><button type="button" data-close="lb">닫기</button></dialog>
+<dialog id="grpDlg" aria-labelledby="gdT">
+ <div class="dh"><h2 id="gdT">그룹 설정</h2><button type="button" class="ghost" data-close="grpDlg">닫기</button></div>
+ <div class="db">
+  <label>그룹 이름 (페이지 제목)<input id="g_name"></label>
+  <fieldset><legend>결제 주체 이름</legend><div class="grid2"><label>공동 (모임통장 등)<input id="g_p_pool"></label><label>결제자 1<input id="g_p_pb"></label><label>결제자 2<input id="g_p_neko"></label></div></fieldset>
+  <div style="text-align:end"><button type="button" class="go" id="g_save">이름 저장</button></div>
+  <fieldset><legend>멤버</legend><div class="mlist" id="g_members"></div>
+   <form class="row" id="g_inv" autocomplete="off"><input id="g_mail" type="email" placeholder="초대할 구글 이메일" style="flex:1 1 14em"><button class="go" type="submit">초대</button></form>
+   <p class="hint">초대한 사람이 같은 주소에서 그 구글 계정으로 로그인하면 이 그룹이 바로 열려요.</p></fieldset>
+  <div class="row" style="justify-content:space-between"><button type="button" class="ghost mini" id="g_new">+ 새 그룹 만들기</button><button type="button" class="danger mini" id="g_leave">이 그룹에서 나가기</button></div>
+ </div>
+</dialog>
 <div id="toast" role="status"></div>
 
 <script>
@@ -403,7 +416,7 @@ const safeUrl=u=>/^https:\/\//i.test(u||'')?u:'';
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch{return u}};
 const CAT={costume:'의상',wig:'가발',prop:'소품',etc:'기타'};
 const ROUTES={costume:['보부상','지인 구매','수주 제작','타오바오'],wig:['가발 셋팅샵','보부상','타오바오'],prop:['타오바오','국내 구매','보부상','직접 제작'],etc:['국내 구매','타오바오','올리브영']};
-const PAY={pool:'모임통장',pb:'파백',neko:'네코'},PK=Object.keys(PAY);
+const PAY0={pool:'모임통장',pb:'파백',neko:'네코'};let PAY={...PAY0};const PK=Object.keys(PAY0);
 const SALE={plan:'판매 예정',listed:'판매 중',reserved:'예약 판매',sold:'판매 완료'};
 const STAGES=['none','ship','done','sell','keep'];
 const STW={none:'미주문',ship:'배송 중',done:'도착',sell:'중고판매',keep:'소장'};
@@ -477,7 +490,7 @@ function info(p){const ad=p.booking?.addr&&!safeUrl(p.booking.addr)?p.booking.ad
 /* ---------- header ---------- */
 function renderFigs(){const t=totals();const q=[...plans.values()].filter(needBook).length;
  const nx=[...plans.values()].filter(p=>p.date&&p.date>=today()).sort(byWhen)[0];
- $('#figs').innerHTML=[['pool','모임통장 결제',won(t.pool)],['pool','판매 대금 → 모임통장',won(t.backPool)],['','회수 예정',won(t.backPlan)],['','배송 중',t.wait+'건'],[q?'q':'','? 미정',q+'건'],['','다음 촬영',nx?md(nx.date)+' '+esc(label(nx)):'없음']]
+ $('#figs').innerHTML=[['pool',PAY.pool+' 결제',won(t.pool)],['pool','판매 대금 → '+PAY.pool,won(t.backPool)],['','회수 예정',won(t.backPlan)],['','배송 중',t.wait+'건'],[q?'q':'','? 미정',q+'건'],['','다음 촬영',nx?md(nx.date)+' '+esc(label(nx)):'없음']]
  .map(([c,l,v])=>`<div class="fig ${c}"><span>${l}</span><b>${v}</b></div>`).join('')}
 function monthOpts(sel,from=0,to=12){const base=thisYM();const L=[];for(let k=from;k<=to;k++)L.push(addM(base,k));if(sel&&!L.includes(sel))L.push(sel);L.sort();
  return `<option value="">미정</option>`+L.map(m=>`<option value="${m}" ${m===sel?'selected':''}>${ymLabel(m)}</option>`).join('')}
@@ -499,7 +512,7 @@ function qxPlanOpts(){const sel=$('#qx_plan');if(document.activeElement===sel)re
  if(keep&&[...sel.options].some(x=>x.value===keep))sel.value=keep;$('#routes').innerHTML=(ROUTES[cat]||[]).map(r=>`<option value="${esc(r)}">`).join('');qxPrev()}
 function qxPrev(){const a=sumP(readPay($('#qx_pay'))),cat=document.querySelector('input[name=qx_cat]:checked')?.value,pid=$('#qx_plan').value;
  $('#qx_more').hidden=!cat;
- $('#qx_prev').innerHTML=!a?'금액 → 분류 → 플랜. 결제 칸을 누르면 모임통장·파백·네코가 바뀌어요.':!cat?`<b>${won(a)}</b> · 분류를 골라 주세요`:`<b>${won(a)}</b> · ${CAT[cat]} → ${esc(pid&&plans.get(pid)?label(plans.get(pid)):'공통')} · 배송 중으로 기록`}
+ $('#qx_prev').innerHTML=!a?'금액 → 분류 → 플랜. 결제 칸을 누르면 '+PK.map(k=>PAY[k]).join('·')+'가 바뀌어요.':!cat?`<b>${won(a)}</b> · 분류를 골라 주세요`:`<b>${won(a)}</b> · ${CAT[cat]} → ${esc(pid&&plans.get(pid)?label(plans.get(pid)):'공통')} · 배송 중으로 기록`}
 $('#qx').addEventListener('input',qxPrev);
 $('#qx').addEventListener('change',e=>{if(e.target.name==='qx_cat')qxPlanOpts();qxPrev()});
 function newItem(o){const now=Date.now();const pays=o.pays||[];return{planId:o.planId||'',cat:o.cat,name:CAT[o.cat],route:o.route||'',link:'',memo:'',pays,cost:sumP(pays),payer:pays[0]?.payer||'pool',date:today(),stage:o.stage||'none',eta:'',sale:{state:'plan',price:0,ship:'',paid:false,pool:false},created:now,updated:now}}
@@ -577,8 +590,8 @@ function vArrive(){const L=[...items.values()].filter(x=>stageOf(x)==='ship').so
  if(!L.length)return '<div class="sec"><h2>배송 중인 것 없음</h2><p>주문한 준비물이 모두 도착했어요.</p></div>';
  return `<div class="sec"><h2>배송 중 ${L.length}건</h2><p>도착하면 '도착' 버튼만 누르면 돼요. 예정일을 알면 날짜 칸에 넣어 두세요.</p><div class="scroll"><table class="stack"><thead><tr><th>플랜</th><th>분류</th><th>경로·샵</th><th class="n">금액</th><th>도착 예정일</th><th></th></tr></thead><tbody>${L.map(x=>{const u=safeUrl(x.link);return `<tr><td><a href="#" ${openLink(x)} style="color:inherit;font-weight:700">${pname(x.planId)}</a></td><td>${CAT[x.cat]||''}</td><td>${esc(x.route||'')}${u?` <a href="${esc(u)}" target="_blank" rel="noopener" style="color:var(--lav)">링크</a>`:''}</td><td class="n">${won(sumP(paysOf(x)))}</td><td><input type="date" aria-label="도착 예정일" data-eta="${esc(x.id)}" value="${esc(x.eta||'')}">${x.eta&&x.eta<today()?' <span class="late">지남</span>':''}</td><td><button type="button" class="arrv" data-act="arrived" data-id="${esc(x.id)}">도착</button></td></tr>`}).join('')}</tbody></table></div></div>`}
 function vSales(){const L=[...items.values()].filter(x=>stageOf(x)==='sell');const t=totals();const order={reserved:0,listed:1,plan:2,sold:3};
- return `<div class="sec"><h2>중고 판매·회수</h2><p>준비물 상태를 '중고판매'로 넘긴 것들이 여기 모여요. 바꾸면 바로 저장돼요.</p><div class="flow"><div><span>대금 받음</span><b>${won(t.back)}</b></div><div><span>그중 모임통장 입금</span><b style="color:var(--mint)">${won(t.backPool)}</b></div><div><span>받았지만 미입금</span><b>${won(t.back-t.backPool)}</b></div><div><span>회수 예정</span><b>${won(t.backPlan)}</b></div></div></div>
- <div class="sec">${L.length?`<div class="scroll"><table class="stack"><thead><tr><th>플랜</th><th>분류</th><th>판매 상태</th><th>판매가</th><th>대금 받음</th><th>모임통장 입금</th><th>발송일</th></tr></thead><tbody>${L.sort((a,b)=>(order[a.sale?.state]??2)-(order[b.sale?.state]??2)).map(x=>{const s=x.sale||{};return `<tr><td><a href="#" ${openLink(x)} style="color:inherit;font-weight:700">${pname(x.planId)}</a></td><td>${CAT[x.cat]||''}</td><td><select aria-label="판매 상태" data-sstate="${esc(x.id)}">${Object.keys(SALE).map(k=>`<option value="${k}" ${(s.state||'plan')===k?'selected':''}>${SALE[k]}</option>`).join('')}</select></td><td><input class="pr" inputmode="numeric" aria-label="판매가" data-sprice="${esc(x.id)}" value="${s.price?esc(s.price):''}" placeholder="판매가"></td><td><input class="chk" type="checkbox" aria-label="대금 받음" data-sflag="paid" data-id="${esc(x.id)}" ${s.paid?'checked':''}></td><td><input class="chk" type="checkbox" aria-label="모임통장 입금" data-sflag="pool" data-id="${esc(x.id)}" ${s.pool?'checked':''}></td><td><input type="date" aria-label="발송일" data-ship="${esc(x.id)}" value="${esc(s.ship||'')}"></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">아직 없어요. 플랜 카드에서 준비물 상태를 \'중고판매\'로 넘기면 여기 나와요.</div>'}</div>`}
+ return `<div class="sec"><h2>중고 판매·회수</h2><p>준비물 상태를 '중고판매'로 넘긴 것들이 여기 모여요. 바꾸면 바로 저장돼요.</p><div class="flow"><div><span>대금 받음</span><b>${won(t.back)}</b></div><div><span>그중 ${PAY.pool} 입금</span><b style="color:var(--mint)">${won(t.backPool)}</b></div><div><span>받았지만 미입금</span><b>${won(t.back-t.backPool)}</b></div><div><span>회수 예정</span><b>${won(t.backPlan)}</b></div></div></div>
+ <div class="sec">${L.length?`<div class="scroll"><table class="stack"><thead><tr><th>플랜</th><th>분류</th><th>판매 상태</th><th>판매가</th><th>대금 받음</th><th>${PAY.pool} 입금</th><th>발송일</th></tr></thead><tbody>${L.sort((a,b)=>(order[a.sale?.state]??2)-(order[b.sale?.state]??2)).map(x=>{const s=x.sale||{};return `<tr><td><a href="#" ${openLink(x)} style="color:inherit;font-weight:700">${pname(x.planId)}</a></td><td>${CAT[x.cat]||''}</td><td><select aria-label="판매 상태" data-sstate="${esc(x.id)}">${Object.keys(SALE).map(k=>`<option value="${k}" ${(s.state||'plan')===k?'selected':''}>${SALE[k]}</option>`).join('')}</select></td><td><input class="pr" inputmode="numeric" aria-label="판매가" data-sprice="${esc(x.id)}" value="${s.price?esc(s.price):''}" placeholder="판매가"></td><td><input class="chk" type="checkbox" aria-label="대금 받음" data-sflag="paid" data-id="${esc(x.id)}" ${s.paid?'checked':''}></td><td><input class="chk" type="checkbox" aria-label="${PAY.pool} 입금" data-sflag="pool" data-id="${esc(x.id)}" ${s.pool?'checked':''}></td><td><input type="date" aria-label="발송일" data-ship="${esc(x.id)}" value="${esc(s.ship||'')}"></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">아직 없어요. 플랜 카드에서 준비물 상태를 \'중고판매\'로 넘기면 여기 나와요.</div>'}</div>`}
 function vCost(){const t=totals();const cats={costume:0,wig:0,prop:0,etc:0,studio:t.studio,travel:t.travel},M={};
  const addM2=(d,q)=>{const k=d?d.slice(0,7):'날짜 없음';const r=M[k]||(M[k]={pool:0,pb:0,neko:0});const w=q.payer in PAY?q.payer:'pb';r[w]+=+q.amount||0};
  for(const x of items.values()){const P=paysOf(x);cats[x.cat]=(cats[x.cat]||0)+sumP(P);const xd=x.date||(x.created?(d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-01')(new Date(x.created)):'');for(const q of P)addM2(xd,q)}
@@ -589,8 +602,8 @@ function vCost(){const t=totals();const cats={costume:0,wig:0,prop:0,etc:0,studi
  const rows=[...plans.values(),...trash.values()].map(p=>({p,s:pstat(p)})).filter(r=>r.s.cost||r.s.back).sort((a,b)=>byWhen(a.p,b.p));const com=pstat(null);
  const tr=(name,s,id)=>`<tr${id?` data-plan="${esc(id)}" style="cursor:pointer"`:''}><td><b>${name}</b></td><td class="n">${won(s.cost)}</td><td class="n">${won(s.back)}</td><td class="n">${won(s.cost-s.back)}</td></tr>`;
  return `<div class="sec"><h2>누가 얼마 냈나</h2><p>준비물·스튜디오 비용을 결제 주체별로, 결제한 달 기준으로 모았어요. 나눠서 낸 건 각자 낸 만큼 들어가요.</p>
- ${ks.length?`<div class="scroll"><table class="stack"><thead><tr><th>월</th><th class="n">모임통장</th><th class="n">파백</th><th class="n">네코</th><th class="n">합계</th></tr></thead><tbody>${mrow('지금까지 총계',tot,'totrow')}${ks.map(k=>mrow(k==='날짜 없음'?k:ymLabel(k),M[k])).join('')}</tbody></table></div>`:'<div class="empty">아직 기록이 없어요</div>'}
- <div class="flow" style="margin-top:14px"><div><span>판매 대금 → 모임통장</span><b style="color:var(--mint)">+${won(t.backPool)}</b></div><div><span>모임통장 순지출</span><b>${won(t.pool-t.backPool)}</b></div><div><span>회수 예정</span><b>${won(t.backPlan)}</b></div></div></div>
+ ${ks.length?`<div class="scroll"><table class="stack"><thead><tr><th>월</th><th class="n">${PAY.pool}</th><th class="n">${PAY.pb}</th><th class="n">${PAY.neko}</th><th class="n">합계</th></tr></thead><tbody>${mrow('지금까지 총계',tot,'totrow')}${ks.map(k=>mrow(k==='날짜 없음'?k:ymLabel(k),M[k])).join('')}</tbody></table></div>`:'<div class="empty">아직 기록이 없어요</div>'}
+ <div class="flow" style="margin-top:14px"><div><span>판매 대금 → ${PAY.pool}</span><b style="color:var(--mint)">+${won(t.backPool)}</b></div><div><span>${PAY.pool} 순지출</span><b>${won(t.pool-t.backPool)}</b></div><div><span>회수 예정</span><b>${won(t.backPlan)}</b></div></div></div>
  <div class="sec"><h2>플랜별 비용</h2><p>돈이 들어간 플랜만 보여요. 순비용 = 총 비용 − 받은 판매 대금.</p>${rows.length||com.L.length?`<div class="scroll"><table class="stack"><thead><tr><th>플랜</th><th class="n">총 비용</th><th class="n">회수</th><th class="n">순비용</th></tr></thead><tbody>${rows.map(({p,s})=>tr(esc(label(p))+(trash.has(p.id)?' <small style="color:var(--mute)">(폐기)</small>':isDone(p)?' <small style="color:var(--mute)">(끝)</small>':''),s,trash.has(p.id)?'':p.id)).join('')}${com.L.length?tr('공통 (플랜 없음)',com):''}</tbody></table></div>`:'<div class="empty">아직 기록이 없어요</div>'}
  ${com.L.length?`<h3 style="font-size:18px;margin:16px 0 6px">공통 지출</h3><div class="scroll"><table class="stack"><thead><tr><th>분류</th><th>경로·샵</th><th class="n">금액</th><th>결제</th><th>상태</th></tr></thead><tbody>${com.L.map(x=>`<tr data-item="${esc(x.id)}"><td>${CAT[x.cat]}</td><td>${esc(x.route||'')}</td><td class="n">${won(sumP(paysOf(x)))}</td><td>${payTags(paysOf(x))}</td><td>${STW[stageOf(x)]}</td></tr>`).join('')}</tbody></table></div>`:''}</div>
  <div class="sec"><h2>분류별</h2>${Object.keys(CL).map(k=>`<div class="rowbar"><span>${CL[k]}</span><div><i style="width:${cats[k]/mx*100}%"></i></div><b>${won(cats[k])}</b></div>`).join('')}</div>`}
@@ -812,26 +825,60 @@ document.addEventListener('change',e=>{const t=e.target;
  if(t.dataset.sprice){upd(t.dataset.sprice,{sale:{price:amt(t.value)}});return}});
 
 render();
-/* ---------- Firebase ---------- */
-const CFG=window.COSPLAN||{},ALLOWED=(CFG.allowed||[]).map(s=>s.toLowerCase().trim());
-const gate=(msg,other)=>{$('#gate').hidden=false;$('#gateMsg').textContent=msg;$('#gateOut').hidden=!other;$('#loginBtn').hidden=!!other};
-let unsubs=[];
-function startData(){unsubs.forEach(u=>u());got={p:false,i:false};note('불러오는 중…');
+/* ---------- Firebase · 그룹 ---------- */
+const CFG=window.COSPLAN||{};
+let fs=null,groups=new Map(),gid=null,grp=null,unsubG=null,unsubs=[];
+const scoped=id=>{const base='groups/'+id+'/';return{collection:c=>fs.collection(base+c),doc:p=>fs.doc(base+p),batch:()=>fs.batch()}};
+const gate=(msg,mode)=>{$('#gate').hidden=false;$('#gateMsg').textContent=msg;$('#loginBtn').hidden=mode!=='login';$('#newGrp').hidden=mode!=='new';if(mode==='new'){$('#myMail').textContent=me?.email||'';$('#ng_name').focus()}};
+const isOwner=()=>!!grp&&grp.owner===me?.email;
+function stopData(){unsubs.forEach(u=>u());unsubs=[];plans.clear();items.clear();trash.clear();db=null;['planDlg','itemDlg','cfDlg','txtDlg'].forEach(i=>{if($('#'+i).open)$('#'+i).close()})}
+function applyGroup(){if(!grp)return;PAY={...PAY0};for(const k of PK){const v=(grp.payers||{})[k];if(v&&String(v).trim())PAY[k]=String(v).trim()}
+ document.title=grp.name||'코스 플랜';$('#gTitle').textContent=grp.name||'코스 플랜';
+ const sel=$('#grpSel');sel.hidden=groups.size<2;sel.innerHTML=[...groups.values()].sort((a,b)=>(a.created||0)-(b.created||0)).map(g=>`<option value="${esc(g.id)}"${g.id===gid?' selected':''}>${esc(g.name||'그룹')}</option>`).join('');
+ qxPrev();render();if($('#grpDlg').open)renderGrpDlg()}
+function startData(){unsubs.forEach(u=>u());got={p:false,i:false};note('불러오는 중…');clearTimeout(timer);
  timer=setTimeout(()=>{if(!(got.p&&got.i))note('데이터에 아직 연결되지 않았어요. 인터넷 연결을 확인해 주세요.')},10000);
  const sub=(col,map,key)=>db.collection(col).onSnapshot({includeMetadataChanges:true},s=>{map.clear();if(col==='plans')trash.clear();s.docs.forEach(d=>{const v={...d.data(),id:d.id};(col==='plans'&&v.trashed?trash:map).set(d.id,v)});if(!s.metadata.fromCache)got[key]=true;if(got.p&&got.i){clearTimeout(timer);note('')}render()},
-  er=>{clearTimeout(timer);console.error(er);note(er?.code==='permission-denied'?'이 계정은 데이터에 접근할 수 없어요 (Firestore 규칙의 허용 이메일 확인).':'데이터를 불러오지 못했어요.')});
+  er=>{clearTimeout(timer);console.error(er);note(er?.code==='permission-denied'?'이 그룹의 데이터에 접근할 수 없어요 (멤버인지 확인).':'데이터를 불러오지 못했어요.')});
  unsubs=[sub('plans',plans,'p'),sub('items',items,'i')];checkLegacy()}
-if(!CFG.firebase?.apiKey){gate('config.js에 Firebase 설정이 아직 없어요. 설치 안내 3단계를 확인해 주세요.')}
+function openGroup(id){if(gid===id&&db){grp=groups.get(id);applyGroup();return}stopData();gid=id;grp=groups.get(id);try{localStorage.setItem('cos_gid',id)}catch{}
+ db=scoped(id);$('#gate').hidden=true;off=0;applyGroup();startData()}
+function watchGroups(){unsubG?.();unsubG=fs.collection('groups').where('members','array-contains',me.email).onSnapshot(s=>{groups.clear();s.docs.forEach(d=>groups.set(d.id,{...d.data(),id:d.id}));
+  if(!groups.size){stopData();gid=null;grp=null;if($('#grpDlg').open)$('#grpDlg').close();gate('아직 그룹이 없어요. 새 그룹을 만들거나, 초대받을 때까지 기다려 주세요.','new');return}
+  let saved='';try{saved=localStorage.getItem('cos_gid')||''}catch{}
+  const want=gid&&groups.has(gid)?gid:groups.has(saved)?saved:[...groups.values()].sort((a,b)=>(a.created||0)-(b.created||0))[0].id;
+  openGroup(want)},
+ er=>{console.error(er);gate('그룹 목록을 불러오지 못했어요 ('+(er?.code||'오류')+'). Firestore 규칙을 확인해 주세요.','new')})}
+async function createGroup(name){const ref=fs.collection('groups').doc();try{localStorage.setItem('cos_gid',ref.id)}catch{}gid=null;
+ await ref.set({name:name||'코스 플랜',owner:me.email,members:[me.email],payers:{...PAY0},created:Date.now()});toast(`'${name}' 그룹을 만들었어요`)}
+$('#newGrp').onsubmit=async e=>{e.preventDefault();const n=$('#ng_name').value.trim();if(!n){$('#ng_name').focus();return toast('그룹 이름을 적어 주세요')}try{await createGroup(n);$('#ng_name').value=''}catch(er){fail(er)}};
+$('#grpSel').onchange=e=>openGroup(e.target.value);
+
+/* 그룹 설정 */
+function renderGrpDlg(){if(!grp)return;const own=isOwner(),a=document.activeElement;
+ if(a?.id!=='g_name')$('#g_name').value=grp.name||'';for(const k of PK){const el=$('#g_p_'+k);if(a!==el)el.value=(grp.payers||{})[k]||PAY0[k]}
+ $('#g_members').innerHTML=(grp.members||[]).map(m=>`<div class="tl"><span><b>${esc(m)}</b> ${m===grp.owner?'<small>· 만든 사람</small>':''}${m===me?.email?'<small>· 나</small>':''}</span>${own&&m!==grp.owner?`<button type="button" class="ghost mini" data-rmmem="${esc(m)}">내보내기</button>`:''}</div>`).join('');
+ $('#g_leave').hidden=own}
+$('#grpBtn').onclick=()=>{if(!grp)return;renderGrpDlg();$('#grpDlg').showModal()};
+$('#g_save').onclick=async()=>{if(!grp)return;const payers={};for(const k of PK)payers[k]=$('#g_p_'+k).value.trim()||PAY0[k];
+ try{await fs.doc('groups/'+gid).update({name:$('#g_name').value.trim()||grp.name||'코스 플랜',payers});toast('저장됨')}catch(er){fail(er)}};
+$('#g_inv').onsubmit=async e=>{e.preventDefault();const m=$('#g_mail').value.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m))return toast('이메일을 확인해 주세요');
+ if((grp.members||[]).includes(m))return toast('이미 멤버예요');try{await fs.doc('groups/'+gid).update({members:FV().arrayUnion(m)});$('#g_mail').value='';toast(`${m} 초대됨 · 같은 주소에서 로그인하면 돼요`)}catch(er){fail(er)}};
+$('#g_members').addEventListener('click',async e=>{const b=e.target.closest('[data-rmmem]');if(!b)return;if(!armed(b,'정말 내보내기?'))return;
+ try{await fs.doc('groups/'+gid).update({members:FV().arrayRemove(b.dataset.rmmem)});toast('내보냈어요')}catch(er){fail(er)}});
+$('#g_leave').onclick=async e=>{if(!armed(e.currentTarget,'정말 나가기 — 한 번 더'))return;try{await fs.doc('groups/'+gid).update({members:FV().arrayRemove(me.email)});$('#grpDlg').close();gid=null;toast('그룹에서 나왔어요')}catch(er){fail(er)}};
+$('#g_new').onclick=async()=>{const n=prompt('새 그룹 이름');if(!n||!n.trim())return;try{await createGroup(n.trim());$('#grpDlg').close()}catch(er){fail(er)}};
+
+if(!CFG.firebase?.apiKey){gate('config.js에 Firebase 설정이 아직 없어요.','none')}
 else{
- firebase.initializeApp(CFG.firebase);db=firebase.firestore();try{db.enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch{}
+ firebase.initializeApp(CFG.firebase);fs=firebase.firestore();try{fs.enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch{}
  const auth=firebase.auth(),prov=new firebase.auth.GoogleAuthProvider();prov.addScope(DSCOPE);prov.setCustomParameters({prompt:'select_account'});
  const login=()=>auth.signInWithPopup(prov).then(r=>{const t=r.credential?.accessToken;if(t)setTok(t,3500)}).catch(er=>{console.error(er);if(er?.code!=='auth/popup-closed-by-user'&&er?.code!=='auth/cancelled-popup-request')toast('로그인 실패: '+(er?.code||''))});
  $('#loginBtn').onclick=login;$('#gateOut').onclick=()=>auth.signOut().then(login);
  $('#outBtn').onclick=()=>{try{sessionStorage.removeItem('cos_dt')}catch{}dTok=null;auth.signOut()};
- auth.onAuthStateChanged(u=>{unsubs.forEach(f=>f());unsubs=[];
-  if(!u){me=null;gate('파백·네코 구글 계정으로 로그인해 주세요.');return}
-  if(ALLOWED.length&&!ALLOWED.includes((u.email||'').toLowerCase())){me=null;gate(`${u.email} 계정은 이 페이지를 쓸 수 없어요. 파백·네코 계정으로 로그인해 주세요.`,true);return}
-  me=u;$('#gate').hidden=true;$('#meMail').textContent=u.email;startData()})}
+ auth.onAuthStateChanged(u=>{unsubG?.();unsubG=null;stopData();gid=null;grp=null;groups.clear();
+  if(!u){me=null;gate('구글 계정으로 로그인해 주세요.','login');return}
+  me=u;$('#meMail').textContent=u.email;$('#gate').hidden=true;note('불러오는 중…');watchGroups()})}
 
 /* ---------- backup ---------- */
 $('#expBtn').onclick=()=>{const strip=m=>[...m.values()].map(v=>({...v}));const data={app:'cosplan',version:1,exported:new Date().toISOString(),plans:[...strip(plans),...strip(trash)],items:strip(items)};
@@ -840,7 +887,7 @@ $('#impBtn').onclick=()=>$('#impFile').click();
 $('#impFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!db)return;let J;try{J=JSON.parse(await f.text())}catch{return toast('JSON 파일을 읽을 수 없어요')}
  const list=x=>Array.isArray(x)?x:Object.entries(x||{}).map(([id,v])=>({...v,id}));const P=list(J.plans),I=list(J.items);
  if(!P.length&&!I.length)return toast('백업에 데이터가 없어요');
- const has=plans.size+trash.size+items.size;if(!confirm(`플랜 ${P.length}개 · 준비물 ${I.length}개를 불러올게요.${has?`\n같은 ID는 백업 내용으로 덮어써요 (지금 ${has}개 있음).`:''}`))return;
+ const has=plans.size+trash.size+items.size;if(!confirm(`'${grp?.name||'이 그룹'}'에 플랜 ${P.length}개 · 준비물 ${I.length}개를 불러올게요.${has?`\n같은 ID는 백업 내용으로 덮어써요 (지금 ${has}개 있음).`:''}`))return;
  try{note('불러오는 중…');const ops=[...P.map(v=>['plans',v]),...I.map(v=>['items',v])];
   for(let k=0;k<ops.length;k+=400){const b=db.batch();for(const[c,v]of ops.slice(k,k+400)){const{id,...d}=v;if(c==='plans')d.refs=(d.refs||[]).filter(r=>r&&typeof r==='object'&&r.id);b.set(db.doc(c+'/'+id),d)}await b.commit()}
   const L=(J.legacyRefs||[]).filter(r=>r.planId&&r.data);if(L.length)await db.doc('meta/legacyRefs').set({list:L});
