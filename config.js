@@ -10,5 +10,5 @@ window.COSPLAN = {
     appId: "1:554589460154:web:d42d832a05da13c4b79483"
   },
   // Google Cloud 콘솔 > 사용자 인증 정보 > "Web client (auto created by Google Service)"의 클라이언트 ID
-  googleClientId: ""
+  googleClientId: "554589460154-urgk8vjdvv245ev1l2603522u0tfopc6.apps.googleusercontent.com"
 };
