@@ -358,6 +358,8 @@ details.more>div{padding-bottom:12px;display:grid;gap:10px}
 #colDlg{width:min(420px,calc(100vw - 16px))}.cr{display:grid;gap:8px}.cr h3{font-size:18px;display:flex;align-items:center;gap:8px}.cr h3 i{width:16px;height:16px;border-radius:50%;background:var(--d)}.cr h3 small{font:400 13px "IBM Plex Sans KR",sans-serif;color:var(--mute)}
 .sw{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.sw button{aspect-ratio:1;min-height:0;padding:0;border-radius:50%;background:var(--s);color:#2b2131;font-size:18px;line-height:1;border:0;width:100%;max-width:48px;justify-self:center}.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 5.5px var(--ink)}.sw button:disabled{background:color-mix(in oklab,var(--s) 28%,var(--bg));color:var(--mute);font-size:13px;opacity:1;cursor:not-allowed}
 .rbtn{display:flex;gap:6px;flex-wrap:wrap}.rbtn button{min-height:36px;padding:0 12px;font-size:13px}
+#p_refBox>summary{gap:8px;padding:4px 0}#p_refSum{flex:1}#p_refBox summary .rbtn{flex:none;flex-wrap:nowrap}#p_refBox summary i{font-style:normal}#p_refBox summary button{min-height:34px}@media(max-width:560px){#p_refBox summary i{display:none}#p_refBox summary .rbtn{gap:4px}#p_refBox summary button{padding:0 10px}}
+.rv .inf{display:flex;flex-wrap:wrap;gap:4px 14px}.rv .inf b{color:var(--ink)}
 #p_refnote{min-height:110px;resize:vertical}
 #refDlg{width:min(1100px,calc(100vw - 16px))}#refDlg .dh{flex-wrap:wrap}#refDlg .db{gap:14px}
 .rv p{margin:0}.rv .inf{color:var(--mute);font-size:14px}.rv .txt{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.7;background:var(--card);border-radius:14px;padding:12px 14px}.rv a{color:var(--lav);font-weight:700;overflow-wrap:anywhere}
@@ -434,8 +436,7 @@ details.more>div{padding-bottom:12px;display:grid;gap:10px}
    <div class="addrow"><button type="button" class="ghost mini" data-add="prop">+ 소품</button><button type="button" class="ghost mini" data-add="etc">+ 기타</button><div class="legend2"><div class="flowst" id="flowst"></div><span><b>⋯</b> 메모 · 구매링크 · 삭제</span></div></div>
   </section>
   <section class="box" aria-labelledby="hM" data-sec="memo"><h3 class="bt" id="hM">메모</h3><textarea id="p_memo" rows="2" aria-label="메모" placeholder="자유 메모 — 카드에 마우스를 올리면 같이 보여요"></textarea></section>
-  <details class="more" id="p_refBox"><summary id="p_refSum">레퍼런스</summary><div>
-   <div class="rbtn"><button type="button" class="go" data-refv="open">촬영용으로 보기</button><button type="button" class="ghost" data-refv="link">링크 복사</button><button type="button" class="ghost" data-refv="file">PDF로 저장</button></div>
+  <details class="more" id="p_refBox"><summary><span id="p_refSum">레퍼런스</span><span class="rbtn"><button type="button" class="go" data-refv="open" aria-label="촬영용으로 보기"><i>촬영용으로 </i>보기</button><button type="button" class="ghost" data-refv="link" aria-label="링크 복사">링크<i> 복사</i></button><button type="button" class="ghost" data-refv="file" aria-label="PDF로 저장">PDF<i>로 저장</i></button></span></summary><div>
    <label>글<textarea id="p_refnote" placeholder="포즈, 구도, 조명처럼 촬영할 때 볼 내용. 링크도 여러 개 적을 수 있어요"></textarea></label>
    <div class="refs" id="p_refs"></div>
    <p class="hint" id="p_quota"></p>
@@ -1236,9 +1237,12 @@ $('#planDlg').addEventListener('cancel',e=>{if(rDrag?.on){e.preventDefault();rEn
 /* 촬영용으로 보기: 화면(#ref=플랜)·파일이 같은 내용을 씀 */
 const linkify=t=>String(t||'').split(/(https?:\/\/[^\s<>"']+)/).map((x,i)=>i%2?`<a href="${esc(x)}" target="_blank" rel="noopener">${esc(x)}</a>`:esc(x)).join('');
 const refTitle=p=>[p.work,p.title].filter(Boolean).join(' - ')||'레퍼런스';
-function refBody(p,src,f){const b=p.booking||{},R=refsOf(p),C=p.refCap||{},u=safeUrl(p.refLink),inf=[p.date?md(p.date):p.month?ymLabel(p.month):'',b.start?b.start+(b.end?'~'+b.end:''):'',b.place,b.addr].filter(Boolean).join(' · ');
- return (inf?`<p class="inf">${esc(inf)}</p>`:'')+(p.refNote?`<div class="txt">${linkify(p.refNote)}</div>`:'')+(u?`<p><a href="${esc(u)}" target="_blank" rel="noopener">레퍼런스 모음 링크 열기</a></p>`:'')+
- (()=>{const G=refGroups(p);G.push(G.shift());const many=G.length>1;return G.map(g=>{const L=f?g.L.filter(r=>picksOf(p,r.id).includes(f)):g.L;return L.length?(many?`<h3>${esc(g.id?g.n||'이름 없음':'그 외')} <small>${L.length}장</small></h3>`:'')+`<div class="ph">${L.map(r=>{const K=picksOf(p,r.id);return `<figure class="${K.length>1?'pk2':K.length?'pk1 k-'+K[0]:''}"><img src="${esc(src(r.id))}" alt="레퍼런스" referrerpolicy="no-referrer" data-zoom="${esc(r.id)}">${K.length?`<span class="kb">${K.map(k=>`<b class="k-${k}">★<i> ${esc(PAY[k])}</i></b>`).join('')}</span>`:''}${C[r.id]?`<figcaption>${linkify(C[r.id])}</figcaption>`:''}</figure>`}).join('')}</div>`:''}).join('')})()||'<p class="inf">아직 레퍼런스가 없어요</p>'}
+/* 촬영용 화면·PDF 맨 위 정보: [이름, 내용, 링크] */
+function refInfo(p){const b=p.booking||{},ev=p.eventId&&findEv(p.eventId),k=p.kind||'',pl=b.place||ev?.name||'',a=b.addr||'',au=safeUrl(a);return[['촬영',[p.date?md(p.date):p.month?ymLabel(p.month)+' 중':'날짜 미정',b.start?b.start+(b.end?'~'+b.end:''):''].filter(Boolean).join(' ')],
+ pl&&[k==='야외'?'장소':k||'장소',pl],ev?.place&&ev.place!==pl&&!a&&['장소',ev.place],a&&['주소',au?'지도 열기':a,au||'https://map.naver.com/p/search/'+encodeURIComponent(a)]].filter(Boolean)}
+function refBody(p,src,f){const R=refsOf(p),C=p.refCap||{},u=safeUrl(p.refLink),inf=refInfo(p);
+ return `<p class="inf">${inf.map(([k,v,u])=>`<span>${k} ${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(v)}</a>`:`<b>${esc(v)}</b>`}</span>`).join('')}</p>`+(p.refNote?`<div class="txt">${linkify(p.refNote)}</div>`:'')+(u?`<p><a href="${esc(u)}" target="_blank" rel="noopener">레퍼런스 모음 링크 열기</a></p>`:'')+
+ (()=>{const G=refGroups(p);G.push(G.shift());const many=G.length>1;return G.map(g=>{const L=f?g.L.filter(r=>picksOf(p,r.id).includes(f)):g.L;return L.length?(many?`<h3>${esc(g.id?g.n||'이름 없음':'그 외')} <small>${L.length}장</small></h3>`:'')+`<div class="ph">${L.map(r=>{const K=picksOf(p,r.id);return `<figure class="${K.length>1?'pk2':K.length?'pk1 k-'+K[0]:''}"><img src="${esc(src(r.id))}" alt="레퍼런스" referrerpolicy="no-referrer" data-zoom="${esc(r.id)}">${K.length?`<span class="kb">${K.map(k=>`<b class="k-${k}">★<i> ${esc(PAY[k])}</i></b>`).join('')}</span>`:''}${C[r.id]?`<figcaption>${linkify(C[r.id])}</figcaption>`:''}</figure>`}).join('')}</div>`:''}).join('')})()+(R.length||p.refNote||u?'':'<p class="inf">아직 레퍼런스가 없어요</p>')}
 let refId='';const rHash=()=>{const m=location.hash.match(/^#ref=([\w-]+)(?:&g=([\w-]+))?/);return m&&{p:m[1],g:m[2]||''}};
 const refUrl=id=>location.origin+location.pathname+'#ref='+id+'&g='+gid;
 let rvF='';function drawRef(){const p=getP(refId);if(!p)return;const N=k=>refsOf(p).filter(r=>picksOf(p,r.id).includes(k)).length,K=PICK.filter(N);if(!K.includes(rvF))rvF='';
@@ -1281,8 +1285,8 @@ async function refFile(id){const p=getP(id);if(!p||refFile.on)return;refFile.on=
  for(const r of R){toast(`사진 담는 중 ${++n}/${R.length}`);try{const q=await fetch(`https://lh3.googleusercontent.com/d/${encodeURIComponent(r.id)}=w1600`,{referrerPolicy:'no-referrer'});if(!q.ok)throw 0;const b=await createImageBitmap(await q.blob()),k=Math.min(1,1500/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(b.width*k));c.height=Math.max(1,Math.round(b.height*k));const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(b,0,0,c.width,c.height);b.close?.();M[r.id]={j:await cvJpg(c,.85),w:c.width,h:c.height}}catch{bad++}}
  const W=595,H=842,m=12,w=W-m*2,t=refTitle(p),F='"IBM Plex Sans KR",sans-serif',J='Jua,"IBM Plex Sans KR",sans-serif';await Promise.all([document.fonts.load('20px Jua',t),document.fonts.load('12px "IBM Plex Sans KR"','가'),document.fonts.load('700 12px "IBM Plex Sans KR"','가')]).catch(()=>{});
  const D=pdfDoc(W,H,t+' 레퍼런스');D.page();let y=m;const need=h=>{if(y+h>H-m&&y>m){D.page();y=m}},line=async(text,font,lh,col)=>{for(const q of txtLines(text,font,w-2)){need(lh);y=await txtDraw(D,[q],font,m,y,lh,col)}};
- const b=p.booking||{},inf=[p.date?md(p.date):p.month?ymLabel(p.month):'',b.start?b.start+(b.end?'~'+b.end:''):'',b.place,b.addr].filter(Boolean).join(' · '),u=safeUrl(p.refLink);
- await line(t,'20px '+J,26,'#d93f7e');if(inf)await line(inf,'10.5px '+F,15,'#7c6c82');if(p.refNote){y+=3;await line(p.refNote,'11.5px '+F,16.5,'#2b2131')}if(u)await line('모음 링크 '+u,'10.5px '+F,15,'#7c6c82');y+=5;
+ const inf=refInfo(p).map(([k,v,u])=>k+' '+(u&&v==='지도 열기'?u:v)).join('   '),u=safeUrl(p.refLink);
+ await line(t,'20px '+J,26,'#d93f7e');await line(inf,'10.5px '+F,15,'#2b2131');if(p.refNote){y+=3;await line(p.refNote,'11.5px '+F,16.5,'#2b2131')}if(u)await line('모음 링크 '+u,'10.5px '+F,15,'#7c6c82');y+=5;
  const G=refGroups(p),C=p.refCap||{};G.push(G.shift());const many=G.length>1,g=2.5,cf='9.5px '+F,cl=12.5,ar=r=>M[r.id]?M[r.id].w/M[r.id].h:.7,fit=(L,T)=>packRows(L.map(ar),w,T,g).map(o=>{const h=Math.min(o.h,H-m*2-90);return{...o,h,ch:Math.max(0,...L.slice(o.i,o.j).map(r=>C[r.id]?txtLines(C[r.id],cf,ar(r)*h-6).length:0))*cl}});
  /* 쪽수가 가장 적게 나오는 크기 중 제일 큰 것으로 */
  const pages=T=>{let n=1,z=y;for(const q of G){let f=many?24:0;for(const o of q.L.length?fit(q.L,T):[]){const h=f+o.h+(o.ch?o.ch+4:0);if(z+h>H-m&&z>m){n++;z=m}z+=h+g;f=0}z+=q.L.length?5:0}return n};
@@ -1296,7 +1300,7 @@ async function refFile(id){const p=getP(id);if(!p||refFile.on)return;refFile.on=
    y+=h+(ch?ch+4:0)+g}y+=5}
  const a=document.createElement('a');a.href=URL.createObjectURL(D.blob());a.download=t.replace(/[^\p{L}\p{N} ._-]/gu,' ').replace(/ +/g,' ').trim()+' 레퍼런스.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),20000);
  toast(bad?`저장했어요 · 사진 ${bad}장은 못 불러왔어요`:'PDF로 저장했어요')}catch(er){fail(er)}finally{refFile.on=false}}
-document.addEventListener('click',async e=>{const v=e.target.closest('[data-refv]')?.dataset.refv;if(!v)return;const id=e.target.closest('#refDlg')?refId:curPlan;if(saveT)savePlan();
+document.addEventListener('click',async e=>{const v=e.target.closest('[data-refv]')?.dataset.refv;if(!v)return;e.preventDefault();const id=e.target.closest('#refDlg')?refId:curPlan;if(saveT)savePlan();
  if(v==='open')openRef(id);else if(v==='file')refFile(id);else try{await navigator.clipboard.writeText(refUrl(id));toast('링크 복사됨 · 그룹 멤버만 열 수 있어요')}catch{prompt('이 링크를 복사해 주세요',refUrl(id))}});
 function quota(){$('#p_quota').textContent=relay()?"누가 올리든 그룹 저장소(만든 사람 드라이브)의 '코스 플랜 레퍼런스' 폴더에 플랜별로 저장돼요 · 올릴 때 자동으로 줄여서 저장":"올린 사람 구글 드라이브의 '코스 플랜 레퍼런스' 폴더에 플랜별로 저장돼요 · 올릴 때 자동으로 줄여서 저장"}
 async function shrink(f){if(f.type==='image/gif'||f.type==='image/svg+xml')return f;try{const bm=await createImageBitmap(f);const k=Math.min(1,1800/Math.max(bm.width,bm.height));
