@@ -101,6 +101,7 @@ nav button{padding:0 13px}
   <button type="button" role="tab" data-tab="cal" aria-selected="true">달력</button>
   <button type="button" role="tab" data-tab="arrive">배송 중</button>
   <button type="button" role="tab" data-tab="sales">판매·회수</button>
+  <button type="button" role="tab" data-tab="send">보낼 것<b class="tn" id="tnSend"></b></button>
   <button type="button" role="tab" data-tab="cost">비용 정리</button>
  </nav>
 </div></header>
@@ -283,6 +284,9 @@ legend{font-weight:700;padding:0 6px}
 :is(.irow,.frow):hover .addpay,:is(.irow,.frow):focus-within .addpay{opacity:1}
 :is(.irow,.frow) .ptotal{font-weight:700;color:var(--ink)}
 .irow select.ir{flex:0 0 auto;width:auto;min-height:32px;padding:2px 6px;font-size:13px;color:var(--mute);appearance:none;-webkit-appearance:none;cursor:pointer}.irow select.ir.no{opacity:.6}.irow .stg{margin-inline-start:auto}
+.sx{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:2px 4px 2px 10px;border-inline-start:2px solid var(--lavbg);font-size:12px;color:var(--mute)}.sx input.pr{width:7em;min-height:30px;padding:2px 8px;font-size:13px;font-weight:700}.sx select{width:auto;min-height:30px;padding:2px 6px;font-size:12px}.sx label{display:inline-flex;align-items:center;gap:4px;cursor:pointer}.sx [type=checkbox]{width:16px;height:16px;min-height:0;padding:0;accent-color:var(--lav)}
+.bl .sx{flex-wrap:nowrap;gap:3px;padding:0 0 0 5px}.bl .sx>span{display:none}.bl .sx input.pr{flex:1 1 60px;width:60px;max-width:90px;min-height:28px;font-size:12px;padding:2px 5px}.bl .sx select{flex:0 1 auto;min-width:0;min-height:28px;font-size:11px;padding:2px 3px}
+.tn{margin-inline-start:5px;font-size:12px;color:var(--pink)}.tn:empty{display:none}@media(max-width:480px){header nav button{padding-inline:8px;font-size:14px}}
 .irow .sep{width:1.5px;height:22px;background:var(--line);flex:none}
 .irow .ir{flex:1 1 8em;min-height:36px;padding:4px 10px;border-color:transparent;background:transparent;border-radius:10px;font-size:15px}
 .irow .ir:hover{background:color-mix(in srgb,var(--card) 50%,transparent)}
@@ -344,6 +348,13 @@ details.more>div{padding-bottom:12px;display:grid;gap:10px}
 .ref img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
 .ref button{position:absolute;top:4px;right:4px;min-height:28px;padding:0 8px;font-size:12px;background:#000a;color:#fff;border-radius:8px}
 .ref button.arm{background:var(--warn)}
+.rf{display:grid;gap:4px;align-content:start}.rf input{min-height:32px;padding:3px 8px;font-size:12px;border-radius:8px}
+.rbtn{display:flex;gap:6px;flex-wrap:wrap}.rbtn button{min-height:36px;padding:0 12px;font-size:13px}
+#p_refnote{min-height:110px;resize:vertical}
+#refDlg{width:min(1100px,calc(100vw - 16px))}#refDlg .dh{flex-wrap:wrap}#refDlg .db{gap:14px}
+.rv p{margin:0}.rv .inf{color:var(--mute);font-size:14px}.rv .txt{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.7;background:var(--card);border-radius:14px;padding:12px 14px}.rv a{color:var(--lav);font-weight:700;overflow-wrap:anywhere}
+.rv .ph{columns:3 280px;column-gap:12px}.rv figure{margin:0 0 12px;break-inside:avoid;background:var(--card);border-radius:14px;overflow:hidden}.rv img{display:block;width:100%;height:auto;min-height:60px;cursor:zoom-in}.rv figcaption{padding:8px 12px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:700px){#refDlg{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}.rv .ph{columns:1}}
 .up{display:grid;place-items:center;aspect-ratio:1;border:1.5px dashed var(--line);border-radius:12px;color:var(--mute);font-size:13px;cursor:pointer;text-align:center;padding:6px}
 .up input{display:none}
 .hint{font-size:13px;color:var(--mute);margin:0}
@@ -414,6 +425,8 @@ details.more>div{padding-bottom:12px;display:grid;gap:10px}
   </section>
   <section class="box" aria-labelledby="hM" data-sec="memo"><h3 class="bt" id="hM">메모</h3><textarea id="p_memo" rows="2" aria-label="메모" placeholder="자유 메모 — 카드에 마우스를 올리면 같이 보여요"></textarea></section>
   <details class="more" id="p_refBox"><summary id="p_refSum">레퍼런스</summary><div>
+   <div class="rbtn"><button type="button" class="go" data-refv="open">촬영용으로 보기</button><button type="button" class="ghost" data-refv="link">링크 복사</button><button type="button" class="ghost" data-refv="file">파일로 저장</button></div>
+   <label>글<textarea id="p_refnote" placeholder="포즈, 구도, 조명처럼 촬영할 때 볼 내용. 링크도 여러 개 적을 수 있어요"></textarea></label>
    <div class="refs" id="p_refs"></div>
    <p class="hint" id="p_quota"></p>
    <label>레퍼런스 모음 링크 (드라이브·핀터레스트 등)<input id="p_reflink" type="url" placeholder="https://"></label>
@@ -469,6 +482,7 @@ details.more>div{padding-bottom:12px;display:grid;gap:10px}
 </dialog>
 <datalist id="routes"></datalist>
 
+<dialog id="refDlg" aria-labelledby="rvT"><div class="dh"><h2 id="rvT"></h2><div class="rbtn"><button type="button" class="ghost" data-refv="link">링크 복사</button><button type="button" class="ghost" data-refv="file">파일로 저장</button><button type="button" class="ghost" data-close="refDlg">닫기</button></div></div><div class="db rv" id="rvB"></div></dialog>
 <dialog id="lb" aria-label="레퍼런스 크게 보기"><img id="lbImg" alt="레퍼런스"><button type="button" data-close="lb">닫기</button></dialog>
 <dialog id="psDlg" aria-labelledby="psT">
  <div class="dh"><div><h2 id="psT">개인 일정</h2><span class="w">나한테만 보여요</span></div><button type="button" class="ghost" data-close="psDlg">닫기</button></div>
@@ -596,9 +610,9 @@ document.addEventListener('click',e=>{
  const d=e.target.closest('.delpay');if(d){const el=d.closest('.pay');d.closest('.pp').remove();payTotal(el);fireChange(el);e.stopPropagation()}},true);
 document.addEventListener('input',e=>{const el=e.target.closest?.('.pay');if(el)payTotal(el)});
 const _cv=document.createElement('canvas').getContext('2d');const fitPa=el=>{if(!el.closest('.irow,.frow'))return;const cs=getComputedStyle(el);_cv.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;el.style.width=Math.ceil(Math.max(_cv.measureText(el.value||el.placeholder||'').width,40)+parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight)+8)+'px'};
-document.addEventListener('focusin',e=>{if(e.target.matches?.('.pa')){const v=amt(e.target.value);e.target.value=v?String(v):'';fitPa(e.target)}});
+document.addEventListener('focusin',e=>{if(e.target.matches?.('[data-sprice]')){const v=amt(e.target.value);e.target.value=v||'';e.target.select()}if(e.target.matches?.('.pa')){const v=amt(e.target.value);e.target.value=v?String(v):'';fitPa(e.target)}});
 document.addEventListener('input',e=>{if(e.target.matches?.('.irow .pa,.frow .pa'))fitPa(e.target)});
-document.addEventListener('focusout',e=>{if(e.target.matches?.('.pa')){const v=amt(e.target.value);e.target.value=v?won(v):'';fitPa(e.target)}});
+document.addEventListener('focusout',e=>{if(e.target.matches?.('[data-sprice]')){const v=amt(e.target.value);e.target.value=v?won(v):''}if(e.target.matches?.('.pa')){const v=amt(e.target.value);e.target.value=v?won(v):'';fitPa(e.target)}});
 
 /* ---------- shared info block (hover) ---------- */
 const PW={ok:'준비됨',ship:'배송 중',no:'주문 안 함'};
@@ -612,7 +626,7 @@ function whenLine(p){const b=p.booking||{};const time=b.start?` ${esc(b.start)}$
 function info(p){const ad=p.booking?.addr&&!safeUrl(p.booking.addr)?p.booking.addr:'';return `<div class="info"><b class="t">${esc(p.title||'이름 없음')}</b>${p.work?`<span class="w">${esc(p.work)}</span>`:''}<p>${whenLine(p)}${ad?`<br><span class="ad">${esc(ad)}</span>`:''}</p>${prepList(p)}${p.memo?`<p class="memo">${esc(p.memo)}</p>`:''}</div>`}
 
 /* ---------- header ---------- */
-function renderFigs(){const t=totals();const q=[...plans.values()].filter(needBook).length;
+function renderFigs(){const ns=[...items.values()].filter(toSend).length;$('#tnSend').textContent=ns||'';const t=totals();const q=[...plans.values()].filter(needBook).length;
  const nx=[...plans.values()].filter(p=>p.date&&p.date>=today()).sort(byWhen)[0];
  $('#figs').innerHTML=[['pool',PAY.pool+' 결제',won(t.pool)],['pool','판매 대금 → '+PAY.pool,won(t.backPool)],['','회수 예정',won(t.backPlan)],['','배송 중',t.wait+'건'],[q?'q':'','? 미정',q+'건'],['','다음 촬영',nx?md(nx.date)+' '+esc(label(nx)):'없음']]
  .map(([c,l,v])=>`<div class="fig ${c}"><span>${l}</span><b>${v}</b></div>`).join('')}
@@ -653,7 +667,7 @@ $('#adF').addEventListener('submit',async e=>{e.preventDefault();if(!db)return t
 function newItem(o){const now=Date.now();const pays=o.pays||[];return{planId:o.planId||'',cat:o.cat,name:CAT[o.cat],route:o.route||'',link:'',memo:'',pays,cost:sumP(pays),payer:pays[0]?.payer||'pool',date:today(),stage:o.stage||'none',eta:'',sale:{state:'plan',price:0,ship:'',paid:false,pool:false},created:now,updated:now}}
 /* ---------- 2인용과 공유판이 다른 부분: 공유판은 이 블록을 통째로 바꿔 씀 ---------- */
 const bk=p=>p.booking||{};
-const planDoc=o=>{const now=Date.now();return{title:'',work:'',short:'',month:'',date:'',kind:'',memo:'',refs:[],refLink:'',booking:null,eventId:'',created:now,updated:now,...o}};
+const planDoc=o=>{const now=Date.now();return{title:'',work:'',short:'',month:'',date:'',kind:'',memo:'',refs:[],refLink:'',refNote:'',booking:null,eventId:'',created:now,updated:now,...o}};
 const planKind=k=>({kind:k});
 const evFields=(e,date,p)=>{const o=p?.booking||{};return{kind:'행사',date,month:date.slice(0,7),eventId:e.id,booking:{start:'',end:'',pays:[],text:'',travel:[],...o,place:e.name,link:o.link||e.link||'',addr:o.addr||e.place||''}}};
 const allEv=()=>[...CAL.events.map(e=>({...e,link:e.source||''})),...[...myEvents.values()].map(e=>({...e,id:'my:'+e.id,mine:true}))];
@@ -905,9 +919,17 @@ const openLink=x=>`data-${x.planId&&plans.has(x.planId)?'plan':'item'}="${esc(x.
 function vArrive(){const L=[...items.values()].filter(x=>stageOf(x)==='ship').sort((a,b)=>(a.eta||'9')<(b.eta||'9')?-1:1);
  if(!L.length)return '<div class="sec"><h2>배송 중인 것 없음</h2><p>주문한 준비물이 모두 도착했어요.</p></div>';
  return `<div class="sec"><h2>배송 중 ${L.length}건</h2><p>도착하면 '도착' 버튼만 누르면 돼요. 예정일을 알면 날짜 칸에 넣어 두세요.</p><div class="scroll"><table class="stack"><thead><tr><th>플랜</th><th>분류</th><th>구매처</th><th class="n">금액</th><th>도착 예정일</th><th></th></tr></thead><tbody>${L.map(x=>{const u=buyUrl(x.link);return `<tr><td><a href="#" ${openLink(x)} style="color:inherit;font-weight:700">${pname(x.planId)}</a></td><td>${CAT[x.cat]||''}</td><td>${esc(x.route||'')}${u?` <a href="${esc(u)}" target="_blank" rel="noopener" style="color:var(--lav)">링크</a>`:''}</td><td class="n">${won(sumP(paysOf(x)))}</td><td><input type="date" aria-label="도착 예정일" data-eta="${esc(x.id)}" value="${esc(x.eta||'')}">${x.eta&&x.eta<today()?' <span class="late">지남</span>':''}</td><td><button type="button" class="arrv" data-act="arrived" data-id="${esc(x.id)}">도착</button></td></tr>`}).join('')}</tbody></table></div></div>`}
+/* 보낼 것: 예약·판매됐거나 돈을 받았는데 아직 안 보낸 것 */
+const toSend=x=>{const v=x.sale||{};return stageOf(x)==='sell'&&!v.ship&&(!!v.paid||v.state==='reserved'||v.state==='sold')};
+const saleSel=x=>`<select aria-label="판매 상태" data-sstate="${esc(x.id)}">${Object.keys(SALE).map(k=>`<option value="${k}" ${(x.sale?.state||'plan')===k?'selected':''}>${SALE[k]}</option>`).join('')}</select>`;
+const salePr=x=>`<input class="pr" inputmode="numeric" aria-label="판매가" data-sprice="${esc(x.id)}" value="${x.sale?.price?esc(won(x.sale.price)):''}" placeholder="판매가">`;
+const saleBox=(x,full)=>x&&stageOf(x)==='sell'?`<div class="sx"><span>판매</span>${salePr(x)}${saleSel(x)}${full?`<label><input type="checkbox" data-sflag="paid" data-id="${esc(x.id)}"${x.sale?.paid?' checked':''}>돈 받음</label><label><input type="checkbox" data-sent="${esc(x.id)}"${x.sale?.ship?' checked':''}>보냄${x.sale?.ship?` <small>${md(x.sale.ship)}</small>`:''}</label>`:''}</div>`:'';
+function vSend(){const L=[...items.values()].filter(toSend),pd=x=>getP(x.planId)?.date||'',ok=x=>!x.planId||(pd(x)&&pd(x)<today());L.sort((a,b)=>ok(b)-ok(a)||((pd(a)||'9')<(pd(b)||'9')?-1:1));
+ if(!L.length)return '<div class="sec"><h2>보낼 것 없음</h2><p>예약 판매했거나 돈을 받은 물건 중 아직 안 보낸 것이 여기 모여요.</p></div>';
+ return `<div class="sec"><h2>보낼 것 ${L.length}건</h2><p>예약 판매했거나 돈을 받았는데 아직 안 보낸 것이에요. 보내고 '보냈어요'를 누르면 판매·회수에만 남아요.</p><div class="scroll"><table class="stack"><thead><tr><th>플랜</th><th>분류</th><th>촬영</th><th>판매가</th><th>대금 받음</th><th></th></tr></thead><tbody>${L.map(x=>`<tr><td><a href="#" ${openLink(x)} style="color:inherit;font-weight:700">${pname(x.planId)}</a></td><td>${CAT[x.cat]||''}${x.memo?` <small style="color:var(--mute)">${esc(x.memo)}</small>`:''}</td><td>${ok(x)?'<b style="color:var(--mint)">보내도 돼요</b>':pd(x)?md(pd(x))+' 뒤':'날짜 미정'}</td><td>${salePr(x)}</td><td><input class="chk" type="checkbox" aria-label="대금 받음" data-sflag="paid" data-id="${esc(x.id)}" ${x.sale?.paid?'checked':''}></td><td><button type="button" class="arrv" data-act="sent" data-id="${esc(x.id)}">보냈어요</button></td></tr>`).join('')}</tbody></table></div></div>`}
 function vSales(){const L=[...items.values()].filter(x=>stageOf(x)==='sell');const t=totals();const order={reserved:0,listed:1,plan:2,sold:3};
  return `<div class="sec"><h2>중고 판매·회수</h2><p>준비물 상태를 '중고판매'로 넘긴 것들이 여기 모여요. 바꾸면 바로 저장돼요.</p><div class="flow"><div><span>대금 받음</span><b>${won(t.back)}</b></div><div><span>그중 ${PAY.pool} 입금</span><b style="color:var(--mint)">${won(t.backPool)}</b></div><div><span>받았지만 미입금</span><b>${won(t.back-t.backPool)}</b></div><div><span>회수 예정</span><b>${won(t.backPlan)}</b></div></div></div>
- <div class="sec">${L.length?`<div class="scroll"><table class="stack"><thead><tr><th>플랜</th><th>분류</th><th>판매 상태</th><th>판매가</th><th>대금 받음</th><th>${PAY.pool} 입금</th><th>발송일</th></tr></thead><tbody>${L.sort((a,b)=>(order[a.sale?.state]??2)-(order[b.sale?.state]??2)).map(x=>{const s=x.sale||{};return `<tr><td><a href="#" ${openLink(x)} style="color:inherit;font-weight:700">${pname(x.planId)}</a></td><td>${CAT[x.cat]||''}</td><td><select aria-label="판매 상태" data-sstate="${esc(x.id)}">${Object.keys(SALE).map(k=>`<option value="${k}" ${(s.state||'plan')===k?'selected':''}>${SALE[k]}</option>`).join('')}</select></td><td><input class="pr" inputmode="numeric" aria-label="판매가" data-sprice="${esc(x.id)}" value="${s.price?esc(s.price):''}" placeholder="판매가"></td><td><input class="chk" type="checkbox" aria-label="대금 받음" data-sflag="paid" data-id="${esc(x.id)}" ${s.paid?'checked':''}></td><td><input class="chk" type="checkbox" aria-label="${PAY.pool} 입금" data-sflag="pool" data-id="${esc(x.id)}" ${s.pool?'checked':''}></td><td><input type="date" aria-label="발송일" data-ship="${esc(x.id)}" value="${esc(s.ship||'')}"></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">아직 없어요. 플랜 카드에서 준비물 상태를 \'중고판매\'로 넘기면 여기 나와요.</div>'}</div>`}
+ <div class="sec">${L.length?`<div class="scroll"><table class="stack"><thead><tr><th>플랜</th><th>분류</th><th>판매 상태</th><th>판매가</th><th>대금 받음</th><th>${PAY.pool} 입금</th><th>발송일</th></tr></thead><tbody>${L.sort((a,b)=>(order[a.sale?.state]??2)-(order[b.sale?.state]??2)).map(x=>{const s=x.sale||{};return `<tr><td><a href="#" ${openLink(x)} style="color:inherit;font-weight:700">${pname(x.planId)}</a></td><td>${CAT[x.cat]||''}</td><td>${saleSel(x)}</td><td>${salePr(x)}</td><td><input class="chk" type="checkbox" aria-label="대금 받음" data-sflag="paid" data-id="${esc(x.id)}" ${s.paid?'checked':''}></td><td><input class="chk" type="checkbox" aria-label="${PAY.pool} 입금" data-sflag="pool" data-id="${esc(x.id)}" ${s.pool?'checked':''}></td><td><input type="date" aria-label="발송일" data-ship="${esc(x.id)}" value="${esc(s.ship||'')}"></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">아직 없어요. 플랜 카드에서 준비물 상태를 \'중고판매\'로 넘기면 여기 나와요.</div>'}</div>`}
 function vCost(){const t=totals();const cats={costume:0,wig:0,prop:0,etc:0,studio:t.studio,travel:t.travel},M={};
  const addM2=(d,q)=>{const k=d?d.slice(0,7):'날짜 없음';const r=M[k]||(M[k]={pool:0,pb:0,neko:0});const w=q.payer in PAY?q.payer:'pb';r[w]+=+q.amount||0};
  for(const x of items.values()){const P=paysOf(x);cats[x.cat]=(cats[x.cat]||0)+sumP(P);const xd=x.date||(x.created?(d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-01')(new Date(x.created)):'');for(const q of P)addM2(xd,q)}
@@ -925,7 +947,7 @@ function vCost(){const t=totals();const cats={costume:0,wig:0,prop:0,etc:0,studi
  ${com.L.length?`<div class="scroll"><table class="stack"><thead><tr><th>분류</th><th>구매처</th><th class="n">금액</th><th>결제</th><th>상태</th></tr></thead><tbody>${com.L.map(x=>`<tr data-item="${esc(x.id)}"><td>${CAT[x.cat]}</td><td>${esc(x.route||'')}</td><td class="n">${won(sumP(paysOf(x)))}</td><td>${payTags(paysOf(x))}</td><td>${STW[stageOf(x)]}</td></tr>`).join('')}</tbody></table></div>`:'<p style="margin:0">렌즈·실핀처럼 특정 플랜에 안 묶이는 지출을 여기에 적어요.</p>'}</div>
  <div class="sec"><h2>분류별</h2>${Object.keys(CL).map(k=>`<div class="rowbar"><span>${CL[k]}</span><div><i style="width:${cats[k]/mx*100}%"></i></div><b>${won(cats[k])}</b></div>`).join('')}</div>`}
 function render(force){if(drag?.on&&!force)return;const a=document.activeElement;if(!force&&a&&a.closest&&a.closest('#view')&&a.matches('input:not([type=checkbox])')){pending=true;return}pending=false;
- renderFigs();$('#view').innerHTML={cal:vCal,arrive:vArrive,sales:vSales,cost:vCost}[tab]();if(popFor&&!document.contains(popFor))hidePop();
+ renderFigs();$('#view').innerHTML={cal:vCal,arrive:vArrive,sales:vSales,send:vSend,cost:vCost}[tab]();if(popFor&&!document.contains(popFor))hidePop();
  if(drag?.on){const n=document.querySelector(`.chip[data-pid="${CSS.escape(drag.id)}"]`);if(n){drag.el=n;n.classList.add('dragging')}drag.tgt=null}
  if($('#planDlg').open)renderPlanLive();if($('#blDlg').open)blSync()}
 document.addEventListener('focusout',()=>setTimeout(()=>{if(pending)render()},50));
@@ -945,7 +967,7 @@ function openPlan(id){const p=plans.get(id);if(!p)return;hidePop();curPlan=id;sE
  setT('#s_sh','#s_sm',b.start);setT('#s_eh','#s_em',b.end);
  setKind(p.kind);$('#s_place').value=b.place||'';
  payUI($('#s_pay'),paysOf(b),false);$$('#s_pay .pa').forEach(fitPa);$('#s_link').value=b.link||'';$('#s_addr').value=b.addr||'';$('#s_text').value=b.text||'';tEdit=false;lEdit=false;aEdit=false;
- $('#p_title').value=p.title||'';$('#p_work').value=p.work||'';$('#p_short').value=p.short||'';$('#p_memo').value=p.memo||'';$('#p_reflink').value=p.refLink||'';
+ $('#p_title').value=p.title||'';$('#p_work').value=p.work||'';$('#p_short').value=p.short||'';$('#p_memo').value=p.memo||'';$('#p_reflink').value=p.refLink||'';$('#p_refnote').value=p.refNote||'';
  $('#hEdit').hidden=true;$('#hView').hidden=false;$('#p_refBox').open=false;openX.clear();
  syncShoot();renderPlanLive(true);quota();$('#planDlg').showModal();$('#planDlg .db').scrollTop=0;$('#planDlg').scrollTop=0}
 /* 두 달 넘게 지난 날짜면 연도를 잘못 적었을 수 있어 다음 해 날짜를 제안 */
@@ -994,11 +1016,11 @@ function shootData(){const d=$('#s_date').value;const k=getKind();const old=plan
  const empty=!bk.place&&!bk.start&&!bk.end&&!bk.pays.length&&!bk.link&&!bk.addr&&!bk.text.trim()&&!bk.travel.length;
  const ev=sEv&&findEv(sEv);if(ev&&(d<ev.start||d>ev.end))sEv='';
  return{date:d,month:d?d.slice(0,7):$('#s_month').value,kind:k,eventId:k==='행사'?sEv:'',booking:empty?null:bk,
-  title:$('#p_title').value.trim()||'이름 없는 플랜',work:$('#p_work').value.trim(),short:$('#p_short').value.trim(),memo:$('#p_memo').value.trim(),refLink:$('#p_reflink').value.trim()}}
+  title:$('#p_title').value.trim()||'이름 없는 플랜',work:$('#p_work').value.trim(),short:$('#p_short').value.trim(),memo:$('#p_memo').value.trim(),refLink:$('#p_reflink').value.trim(),refNote:$('#p_refnote').value.trim()}}
 async function savePlan(){clearTimeout(saveT);saveT=null;if(!db||!curPlan)return;const id=curPlan,data={...shootData(),updated:Date.now()};const p=plans.get(id);if(p)plans.set(id,{...p,...data});
  try{await db.doc('plans/'+id).update(data);flash();render()}catch(e){fail(e)}}
 const soon=(ms=700)=>{clearTimeout(saveT);saveT=setTimeout(savePlan,ms)};
-const PLANF='#s_place,#s_link,#s_addr,#s_text,#p_title,#p_work,#p_short,#p_memo,#p_reflink';
+const PLANF='#s_place,#s_link,#s_addr,#s_text,#p_title,#p_work,#p_short,#p_memo,#p_reflink,#p_refnote';
 $('#planDlg').addEventListener('input',e=>{if(e.target.closest('#p_items')||e.target.id==='p_up')return;if(e.target.closest('#s_pay')||e.target.matches(PLANF)){if(e.target.id==='s_place')syncShoot();soon(900)}});
 $('#planDlg').addEventListener('change',e=>{if(e.target.closest('#p_items')||e.target.id==='p_up')return;
  if(e.target.matches('#s_sh,#s_eh')){const m=e.target.id==='s_sh'?'#s_sm':'#s_em';if(e.target.value&&!$(m).value)$(m).value='00'}
@@ -1039,7 +1061,7 @@ function itemRow(x,cat){const id=x?.id||'',st=x?stageOf(x):'none',ex=x&&openX.ha
  ${shopSel(x?.route||'',cat)}
  <button type="button" class="stg st-${st}" data-act="stage" aria-label="${CAT[cat]} 상태: ${STW[st]}, 눌러서 다음 단계">${SICON[st]}${STW[st]}</button>
  <button type="button" class="imore" data-act="imore" aria-label="메모·링크·삭제" aria-expanded="${ex?'true':'false'}">⋯</button>
- ${ivHTML(x,ex)}<div class="ix"${ex?'':' hidden'}><label class="pd">결제일<input type="date" data-k="date" value="${esc(x?.date||(x?.created?ymd(new Date(x.created)):today()))}"></label><input data-k="memo" aria-label="부연 설명" placeholder="부연 설명" value="${esc(x?.memo||'')}"><input data-k="link" type="url" aria-label="구매 링크" placeholder="구매 링크 https://" value="${esc(x?.link||'')}">${id?'<button type="button" class="idel" data-act="idel">삭제</button>':''}</div></div>`}
+ ${saleBox(x,1)}${ivHTML(x,ex)}<div class="ix"${ex?'':' hidden'}><label class="pd">결제일<input type="date" data-k="date" value="${esc(x?.date||(x?.created?ymd(new Date(x.created)):today()))}"></label><input data-k="memo" aria-label="부연 설명" placeholder="부연 설명" value="${esc(x?.memo||'')}"><input data-k="link" type="url" aria-label="구매 링크" placeholder="구매 링크 https://" value="${esc(x?.link||'')}">${id?'<button type="button" class="idel" data-act="idel">삭제</button>':''}</div></div>`}
 function renderPlanLive(forceItems){const p=plans.get(curPlan);if(!p)return;const s=pstat(p);
  $('#pdT').textContent=p.title||'이름 없음';$('#pdW').textContent=[p.work,p.short&&p.short!==p.title?'달력: '+p.short:''].filter(Boolean).join(' · ');
  $('#p_sum').innerHTML=`${payKey()}<span>합계 <b>${won(s.goods)}</b></span>`;
@@ -1067,7 +1089,7 @@ $('#p_items').addEventListener('change',e=>{const r=e.target.closest('.irow');if
 async function cycleStage(r){const id=r.dataset.iid,cur=id?items.get(id):null;const st=cur?stageOf(cur):'none';const nx=STAGES[(STAGES.indexOf(st)+1)%STAGES.length];
  const extra={stage:nx,arr:['done','sell','keep'].includes(nx)?'done':'ship'};if(nx==='sell'&&!cur?.sale?.state)extra.sale={state:'plan',price:0,ship:'',paid:false,pool:false};if(nx==='done')extra.eta='';
  r.querySelector('.stg').outerHTML=stgBtn(nx,r.dataset.cat);r.querySelector('.stg').focus();clearTimeout(iTimers.get(r));iTimers.delete(r);await saveRow(r,extra);renderFigs();
- const p=plans.get(curPlan);if(p)$('#p_sum').innerHTML=$('#p_sum').innerHTML;if(nx==='sell')toast('판매·회수 탭에서 판매가·입금을 관리해요')}
+ const p=plans.get(curPlan);if(p)$('#p_sum').innerHTML=$('#p_sum').innerHTML;if(nx==='sell')toast('아래 칸에 판매가를 적어 주세요');const w=r.closest('.bl');if(w&&(st==='sell'||nx==='sell')){w._s='';blSync()}}
 $('#p_items').addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const r=b.closest('.irow');e.stopPropagation();
  if(b.dataset.act==='stage')return cycleStage(r);
  if(b.dataset.act==='imore'){const ix=r.querySelector('.ix'),on=ix.hidden;ix.hidden=!on;r.querySelector('.iv').outerHTML=ivHTML(rowData(r),on);r.querySelector('.imore').setAttribute('aria-expanded',on);const id=r.dataset.iid;if(id){on?openX.add(id):openX.delete(id)}if(on)ix.querySelector('[data-k=memo]').focus();return}
@@ -1080,8 +1102,8 @@ async function addRow(cat){if(!db)return;const id=db.collection('items').doc().i
 /* ---------- 한꺼번에 수정: 플랜마다 한 줄, 월별. 준비물 저장은 플랜 카드와 같은 함수(saveRow)를 씀 ---------- */
 const BLC={all:'모두',shoot:'날짜·촬영',costume:'의상',wig:'가발',prop:'소품·기타'},blT=new Map();
 const blItems=(p,c)=>itemsOf(p.id).filter(x=>c==='prop'?!['costume','wig'].includes(x.cat):x.cat===c).sort((a,b)=>(a.created||0)-(b.created||0));
-const blSig=p=>{const b=p.booking||{};return JSON.stringify([p.title,p.work,p.date,p.month,p.kind,b.place||'',paysOf(b),['costume','wig','prop'].map(c=>blItems(p,c).map(x=>[x.id,paysOf(x),x.route||'',stageOf(x),x.memo||'']))])};
-const blIt=(p,x,cat)=>`<div class="irow bi" data-pid="${esc(p.id)}" data-iid="${esc(x?.id||'')}" data-cat="${cat}">${cat==='prop'||cat==='etc'?`<input data-k="memo" aria-label="${CAT[cat]} 이름" placeholder="${CAT[cat]} 이름" value="${esc(x?.memo||'')}">`:''}<div class="pay"></div>${cat==='costume'||cat==='wig'?shopSel(x?.route||'',cat):''}${stgBtn(x?stageOf(x):'none',cat)}</div>`;
+const blSig=p=>{const b=p.booking||{};return JSON.stringify([p.title,p.work,p.date,p.month,p.kind,b.place||'',paysOf(b),['costume','wig','prop'].map(c=>blItems(p,c).map(x=>[x.id,paysOf(x),x.route||'',stageOf(x),x.memo||'',stageOf(x)==='sell'?[x.sale?.price||0,x.sale?.state||'']:0]))])};
+const blIt=(p,x,cat)=>`<div class="irow bi" data-pid="${esc(p.id)}" data-iid="${esc(x?.id||'')}" data-cat="${cat}">${cat==='prop'||cat==='etc'?`<input data-k="memo" aria-label="${CAT[cat]} 이름" placeholder="${CAT[cat]} 이름" value="${esc(x?.memo||'')}">`:''}<div class="pay"></div>${cat==='costume'||cat==='wig'?shopSel(x?.route||'',cat):''}${stgBtn(x?stageOf(x):'none',cat)}${saleBox(x)}</div>`;
 function blCells(p){const b=p.booking||{},k=p.kind||'',ny=nextYr(p.date);const two=c=>{const L=blItems(p,c);return `<div class="c-${c}">${(L.length?L:[null]).map(x=>blIt(p,x,c)).join('')}</div>`};
  return `<button type="button" class="bn" data-plan="${esc(p.id)}">${esc(p.title||'이름 없음')}${p.work?`<small>${esc(p.work)}</small>`:''}</button>
  <div class="c-when" data-d="${p.date?1:0}"><input type="date" data-b="date" aria-label="촬영 날짜" value="${esc(p.date||'')}"><select class="bm" data-b="month" aria-label="예정 월">${monthOpts(p.date?p.date.slice(0,7):p.month||'',-3,12)}</select>${ny?`<button type="button" class="ghost mini" data-bny="${ny}">${ny.slice(0,4)}년으로 바꾸기</button>`:''}</div>
@@ -1153,11 +1175,34 @@ async function driveUpload(blob,name,pid){const fd=new FormData();fd.append('met
  await dfetch(`${DRIVE}/${r.id}/permissions`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({role:'reader',type:'anyone'})});return r.id}
 const thumb=(id,w)=>`https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w${w}`;
 const refsOf=p=>(p?.refs||[]).filter(r=>r&&typeof r==='object'&&r.id);
-function renderRefs(){const p=plans.get(curPlan);if(!p)return;const R=refsOf(p);$('#p_refSum').textContent=`레퍼런스${R.length?' '+R.length+'장':''}${p.refLink?' · 링크 있음':''}`;
- const box=$('#p_refs');
- box.innerHTML=R.map(r=>`<div class="ref"><img src="${thumb(r.id,400)}" alt="레퍼런스" loading="lazy" referrerpolicy="no-referrer" data-zoom="${esc(r.id)}"><button type="button" data-delref="${esc(r.id)}" aria-label="레퍼런스 삭제">✕</button></div>`).join('')+
+function renderRefs(){const p=plans.get(curPlan);if(!p)return;const R=refsOf(p),C=p.refCap||{};$('#p_refSum').textContent=['레퍼런스',R.length?`사진 ${R.length}장`:'',p.refNote?'글':'',p.refLink?'링크':''].filter(Boolean).join(' · ');
+ const box=$('#p_refs');if(box.contains(document.activeElement)&&document.activeElement.dataset.cap)return;const k=p.id+JSON.stringify([R,C,p.refLink]);if(box._k===k)return;box._k=k;
+ box.innerHTML=R.map(r=>`<div class="rf"><div class="ref"><img src="${thumb(r.id,400)}" alt="레퍼런스" loading="lazy" referrerpolicy="no-referrer" data-zoom="${esc(r.id)}"><button type="button" data-delref="${esc(r.id)}" aria-label="레퍼런스 삭제">✕</button></div><input data-cap="${esc(r.id)}" aria-label="사진 설명" placeholder="사진 설명" value="${esc(C[r.id]||'')}"></div>`).join('')+
  `<button type="button" class="up" id="p_upBtn">+ 이미지 올리기</button><input type="file" id="p_up" accept="image/*" multiple hidden>`;
  const u=safeUrl(p.refLink);$('#p_reflinkA').innerHTML=u?`<a href="${esc(u)}" target="_blank" rel="noopener">레퍼런스 링크 열기</a>`:''}
+/* 사진 설명: refCap.{사진 id} 만 따로 저장 */
+$('#p_refs').addEventListener('change',e=>{const id=e.target.dataset.cap;if(!id)return;e.stopPropagation();const pid=curPlan,p=plans.get(pid),v=e.target.value.trim();if(!db||!p)return;p.refCap={...p.refCap,[id]:v};db.doc('plans/'+pid).update({['refCap.'+id]:v,updated:Date.now()}).then(flash).catch(fail)});
+$('#p_refs').addEventListener('focusout',()=>setTimeout(renderRefs,200));
+/* 촬영용으로 보기: 화면(#ref=플랜)·파일이 같은 내용을 씀 */
+const linkify=t=>String(t||'').split(/(https?:\/\/[^\s<>"']+)/).map((x,i)=>i%2?`<a href="${esc(x)}" target="_blank" rel="noopener">${esc(x)}</a>`:esc(x)).join('');
+const refTitle=p=>[p.work,p.title].filter(Boolean).join(' - ')||'레퍼런스';
+function refBody(p,src){const b=p.booking||{},R=refsOf(p),C=p.refCap||{},u=safeUrl(p.refLink),inf=[p.date?md(p.date):p.month?ymLabel(p.month):'',b.start?b.start+(b.end?'~'+b.end:''):'',b.place,b.addr].filter(Boolean).join(' · ');
+ return (inf?`<p class="inf">${esc(inf)}</p>`:'')+(p.refNote?`<div class="txt">${linkify(p.refNote)}</div>`:'')+(u?`<p><a href="${esc(u)}" target="_blank" rel="noopener">레퍼런스 모음 링크 열기</a></p>`:'')+
+ (R.length?`<div class="ph">${R.map(r=>`<figure><img src="${esc(src(r.id))}" alt="레퍼런스" referrerpolicy="no-referrer" data-zoom="${esc(r.id)}">${C[r.id]?`<figcaption>${linkify(C[r.id])}</figcaption>`:''}</figure>`).join('')}</div>`:'')||'<p class="inf">아직 레퍼런스가 없어요</p>'}
+let refId='';const rHash=()=>{const m=location.hash.match(/^#ref=([\w-]+)(?:&g=([\w-]+))?/);return m&&{p:m[1],g:m[2]||''}};
+const refUrl=id=>location.origin+location.pathname+'#ref='+id+'&g='+gid;
+function drawRef(){const p=getP(refId);if(!p)return;const h=refBody(p,i=>thumb(i,1600)),B=$('#rvB');$('#rvT').textContent=refTitle(p);if(B._h!==h){B._h=h;B.innerHTML=h}}
+function openRef(id){refId=id;drawRef();if(!$('#refDlg').open)$('#refDlg').showModal();$('#refDlg').scrollTop=0}
+function refSync(){const h=rHash();if(h&&!$('#refDlg').open){if(getP(h.p))openRef(h.p);else if(got.p){rClear();toast('그 플랜의 레퍼런스를 찾을 수 없어요')}}else if($('#refDlg').open)drawRef()}
+const rClear=()=>{if(rHash())history.replaceState(null,'',location.pathname+location.search)};
+$('#refDlg').addEventListener('close',rClear);addEventListener('hashchange',()=>{if(db)refSync()});
+async function refFile(id){const p=getP(id);if(!p)return;const R=refsOf(p),M={};let bad=0,n=0;
+ for(const r of R){toast(`사진 담는 중 ${++n}/${R.length}`);try{const q=await fetch(`https://lh3.googleusercontent.com/d/${encodeURIComponent(r.id)}=w1600`,{referrerPolicy:'no-referrer'});if(!q.ok)throw 0;const b=await q.blob();if(!/^image\//.test(b.type))throw 0;M[r.id]=`data:${b.type};base64,`+await b64(b)}catch{bad++}}
+ const t=refTitle(p),H=`<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(t)}</title><style>body{margin:0;background:#fff5f9;color:#3a2f3a;font-family:system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:16px;display:grid;gap:14px}h1{font-size:24px;margin:0;color:#d6327a}p{margin:0}.inf{color:#75666f;font-size:14px}.txt{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;background:#fff;border-radius:14px;padding:12px 14px}a{color:#6a4fc4;font-weight:700;overflow-wrap:anywhere}.ph{columns:3 280px;column-gap:12px}figure{margin:0 0 12px;break-inside:avoid;background:#fff;border-radius:14px;overflow:hidden}img{display:block;width:100%;height:auto}figcaption{padding:8px 12px;white-space:pre-wrap;overflow-wrap:anywhere}@media(max-width:700px){.ph{columns:1}}</style></head><body><main><h1>${esc(t)}</h1>${refBody(p,i=>M[i]||thumb(i,1600))}</main></body></html>`;
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([H],{type:'text/html'}));a.download=t.replace(/[^\p{L}\p{N} ._-]/gu,' ').replace(/ +/g,' ').trim()+' 레퍼런스.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+ toast(bad?`저장했어요 · 사진 ${bad}장은 인터넷이 있어야 보여요`:'저장했어요 · 인터넷 없이도 열려요')}
+document.addEventListener('click',async e=>{const v=e.target.closest('[data-refv]')?.dataset.refv;if(!v)return;const id=e.target.closest('#refDlg')?refId:curPlan;if(saveT)savePlan();
+ if(v==='open')openRef(id);else if(v==='file')refFile(id);else try{await navigator.clipboard.writeText(refUrl(id));toast('링크 복사됨 · 그룹 멤버만 열 수 있어요')}catch{prompt('이 링크를 복사해 주세요',refUrl(id))}});
 function quota(){$('#p_quota').textContent=relay()?"누가 올리든 그룹 저장소(만든 사람 드라이브)의 '코스 플랜 레퍼런스' 폴더에 플랜별로 저장돼요 · 올릴 때 자동으로 줄여서 저장":"올린 사람 구글 드라이브의 '코스 플랜 레퍼런스' 폴더에 플랜별로 저장돼요 · 올릴 때 자동으로 줄여서 저장"}
 async function shrink(f){if(f.type==='image/gif'||f.type==='image/svg+xml')return f;try{const bm=await createImageBitmap(f);const k=Math.min(1,1800/Math.max(bm.width,bm.height));
  if(k===1&&f.size<600000&&/jpeg|png|webp/.test(f.type))return f;const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
@@ -1193,6 +1238,8 @@ $('#i_del').onclick=async e=>{if(!armed(e.currentTarget,'정말 삭제 — 한 �
 /* ---------- events ---------- */
 function resetDel(b,t){b.textContent=t;b.dataset.arm='';b.dataset.t=t}
 function armed(b,t){if(b.dataset.arm)return true;b.dataset.arm='1';b.textContent=t;setTimeout(()=>{if(b.dataset.arm)resetDel(b,b.dataset.t)},4000);return false}
+/* 보냄: 발송일을 오늘로. 돈까지 받았으면 판매 완료 */
+const markSent=(id,on)=>{const v=items.get(id)?.sale||{};return upd(id,{sale:{ship:on?today():'',...(on&&v.paid?{state:'sold'}:{})}})};
 async function upd(id,data){if(!db)return;const d={};for(const[k,v]of Object.entries(data)){if(k==='sale'&&v&&typeof v==='object')for(const[s,w]of Object.entries(v))d['sale.'+s]=w;else d[k]=v}
  try{await db.doc('items/'+id).update({...d,updated:Date.now()})}catch(e){fail(e)}}
 document.addEventListener('click',async e=>{if(noClick){e.preventDefault();e.stopPropagation();return}const t=e.target;
@@ -1206,6 +1253,7 @@ document.addEventListener('click',async e=>{if(noClick){e.preventDefault();e.sto
  const act=t.closest('[data-act]');
  if(act&&!act.closest('#p_items')){const a=act.dataset.act;
   if(a==='mprev'){off--;render();return}if(a==='mnext'){off++;render();return}if(a==='mnow'){off=0;render();return}if(a==='gcSync'){gcRun();return}if(a==='evEdit'){$('#evDlg').close();openMe(curEv.slice(3));return}if(a==='bulk'){e.preventDefault();openBulk();return}if(a==='newCommon'){newCommon();return}
+  if(a==='sent'){markSent(act.dataset.id,true);toast('보냄으로 옮겼어요 · 판매·회수 탭에 남아 있어요');return}
   if(a==='arrived'){upd(act.dataset.id,{stage:'done',arr:'done',eta:''});toast('도착');return}}
  const wp=t.closest('[data-wipe]');if(wp){askWipe(wp.dataset.wipe);return}
  const rs=t.closest('[data-restore]');if(rs){restore(rs.dataset.restore);return}
@@ -1220,7 +1268,8 @@ let sTimers={};
 document.addEventListener('change',e=>{const t=e.target;
  if(t.dataset.eta){upd(t.dataset.eta,{stage:'ship',eta:t.value});return}
  if(t.dataset.ship){upd(t.dataset.ship,{sale:{ship:t.value}});return}
- if(t.dataset.sflag){upd(t.dataset.id,{sale:{[t.dataset.sflag]:t.checked}});return}
+ if(t.dataset.sflag){const v={[t.dataset.sflag]:t.checked};if(t.dataset.sflag==='paid'&&t.checked&&['plan','listed'].includes(items.get(t.dataset.id)?.sale?.state||'plan'))v.state='reserved';upd(t.dataset.id,{sale:v});return}
+ if(t.dataset.sent){markSent(t.dataset.sent,t.checked);return}
  if(t.dataset.sstate){const x={sale:{state:t.value}};if(t.value==='sold')x.sale.paid=true;upd(t.dataset.sstate,x);return}
  if(t.dataset.sprice){upd(t.dataset.sprice,{sale:{price:amt(t.value)}});return}});
 
@@ -1231,14 +1280,14 @@ let fs=null,groups=new Map(),gid=null,grp=null,unsubG=null,unsubs=[];
 const scoped=id=>{const base='groups/'+id+'/';return{collection:c=>fs.collection(base+c),doc:p=>fs.doc(base+p),batch:()=>fs.batch()}};
 const gate=(msg,mode)=>{$('#gate').hidden=false;$('#gateMsg').textContent=msg;$('#loginBtn').hidden=mode!=='login';$('#newGrp').hidden=mode!=='new';if(mode==='new'){$('#myMail').textContent=me?.email||'';$('#ng_name').focus()}};
 const isOwner=()=>!!grp&&grp.owner===me?.email;
-function stopData(){clearTimeout(bzT);BZ.clear();unsubs.forEach(u=>u());unsubs=[];plans.clear();items.clear();trash.clear();myEvents.clear();db=null;['psDlg','meDlg','planDlg','itemDlg','addDlg','dayDlg','evDlg','gcDlg','wpDlg','blDlg','txtDlg'].forEach(i=>{if($('#'+i).open)$('#'+i).close()})}
+function stopData(){clearTimeout(bzT);BZ.clear();unsubs.forEach(u=>u());unsubs=[];plans.clear();items.clear();trash.clear();myEvents.clear();db=null;['psDlg','meDlg','planDlg','itemDlg','addDlg','dayDlg','evDlg','gcDlg','wpDlg','blDlg','txtDlg','refDlg'].forEach(i=>{if($('#'+i).open)$('#'+i).close()})}
 function applyGroup(){if(!grp)return;PAY={...PAY0};for(const k of PK){const v=(grp.payers||{})[k];if(v&&String(v).trim())PAY[k]=String(v).trim()}
  document.title=grp.name||'코스 플랜';$('#gTitle').textContent=grp.name||'코스 플랜';
  const sel=$('#grpSel');sel.hidden=groups.size<2;sel.innerHTML=[...groups.values()].sort((a,b)=>(a.created||0)-(b.created||0)).map(g=>`<option value="${esc(g.id)}"${g.id===gid?' selected':''}>${esc(g.name||'그룹')}</option>`).join('');
  render();if($('#grpDlg').open)renderGrpDlg()}
 function startData(){unsubs.forEach(u=>u());got={p:false,i:false};note('불러오는 중…');clearTimeout(timer);
  timer=setTimeout(()=>{if(!(got.p&&got.i))note('데이터에 아직 연결되지 않았어요. 인터넷 연결을 확인해 주세요.')},10000);
- const sub=(col,map,key)=>db.collection(col).onSnapshot({includeMetadataChanges:true},s=>{map.clear();if(col==='plans')trash.clear();s.docs.forEach(d=>{const v={...d.data(),id:d.id};(col==='plans'&&v.trashed?trash:map).set(d.id,v)});if(!s.metadata.fromCache)got[key]=true;if(got.p&&got.i){clearTimeout(timer);note('')}render()},
+ const sub=(col,map,key)=>db.collection(col).onSnapshot({includeMetadataChanges:true},s=>{map.clear();if(col==='plans')trash.clear();s.docs.forEach(d=>{const v={...d.data(),id:d.id};(col==='plans'&&v.trashed?trash:map).set(d.id,v)});if(!s.metadata.fromCache)got[key]=true;if(got.p&&got.i){clearTimeout(timer);note('')}render();if(col==='plans')refSync()},
   er=>{clearTimeout(timer);console.error(er);note(er?.code==='permission-denied'?'이 그룹의 데이터에 접근할 수 없어요 (멤버인지 확인).':'데이터를 불러오지 못했어요.')});
  unsubs=[sub('plans',plans,'p'),sub('items',items,'i'),sub('myEvents',myEvents,'e'),bzSub()];checkLegacy()}
 function openGroup(id){if(gid===id&&db){grp=groups.get(id);applyGroup();return}stopData();gid=id;grp=groups.get(id);try{localStorage.setItem('cos_gid',id)}catch{}
@@ -1246,7 +1295,7 @@ function openGroup(id){if(gid===id&&db){grp=groups.get(id);applyGroup();return}s
 function watchGroups(){unsubG?.();unsubG=fs.collection('groups').where('members','array-contains',me.email).onSnapshot(s=>{groups.clear();s.docs.forEach(d=>groups.set(d.id,{...d.data(),id:d.id}));
   if(!groups.size){stopData();gid=null;grp=null;if($('#grpDlg').open)$('#grpDlg').close();gate('아직 그룹이 없어요. 새 그룹을 만들거나, 초대받을 때까지 기다려 주세요.','new');return}
   let saved='';try{saved=localStorage.getItem('cos_gid')||''}catch{}
-  const want=gid&&groups.has(gid)?gid:groups.has(saved)?saved:[...groups.values()].sort((a,b)=>(a.created||0)-(b.created||0))[0].id;
+  const hg=rHash()?.g,want=hg&&groups.has(hg)?hg:gid&&groups.has(gid)?gid:groups.has(saved)?saved:[...groups.values()].sort((a,b)=>(a.created||0)-(b.created||0))[0].id;
   openGroup(want)},
  er=>{console.error(er);gate('그룹 목록을 불러오지 못했어요 ('+(er?.code||'오류')+'). Firestore 규칙을 확인해 주세요.','new')})}
 async function createGroup(name){const ref=fs.collection('groups').doc();try{localStorage.setItem('cos_gid',ref.id)}catch{}gid=null;
