@@ -276,11 +276,13 @@ legend{font-weight:700;padding:0 6px}
 :is(.irow,.frow) .pp:focus-within{border-color:var(--lav);background:var(--card)}
 :is(.irow,.frow) .pa{width:6em;max-width:14em;font-weight:700;font-size:16px;padding:4px 6px;min-height:36px}
 :is(.irow,.frow) .pa::placeholder{font-weight:400;color:var(--mute)}
-:is(.irow,.frow) .payer{border-radius:99px;min-height:28px;padding:0 10px;font-size:12px;align-self:center}
+:is(.irow,.frow) .payer{width:26px;min-height:30px;padding:0;font-size:0;background:none;align-self:center;display:flex;align-items:center;justify-content:center}:is(.irow,.frow) .payer::before,.pyl i{content:'';width:9px;height:9px;border-radius:50%;background:currentColor}:is(.irow,.frow) .pay:not(:hover,:focus-within) .pa:placeholder-shown+.payer{visibility:hidden}
+.pyl{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 9px;font-size:11px;font-weight:400;color:var(--mute)}.pyl span{display:inline-flex;align-items:center;gap:4px}.pyl i{width:7px;height:7px}.pyl .y-pool i{color:var(--mint)}.pyl .y-pb i{color:var(--pink)}.pyl .y-neko i{color:var(--lav)}.blt .pyl{margin-inline-start:auto}.bh .sum{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 14px}:is(.irow,.frow) .pp{gap:0}
 :is(.irow,.frow) .delpay{min-height:28px;align-self:center}
 :is(.irow,.frow) .addpay{opacity:0;width:30px;min-height:30px;font-size:16px;transition:opacity .15s}
 :is(.irow,.frow):hover .addpay,:is(.irow,.frow):focus-within .addpay{opacity:1}
 :is(.irow,.frow) .ptotal{font-weight:700;color:var(--ink)}
+.irow select.ir{flex:0 0 auto;width:auto;min-height:32px;padding:2px 6px;font-size:13px;color:var(--mute);appearance:none;-webkit-appearance:none;cursor:pointer}.irow select.ir.no{opacity:.6}.irow .stg{margin-inline-start:auto}
 .irow .sep{width:1.5px;height:22px;background:var(--line);flex:none}
 .irow .ir{flex:1 1 8em;min-height:36px;padding:4px 10px;border-color:transparent;background:transparent;border-radius:10px;font-size:15px}
 .irow .ir:hover{background:color-mix(in srgb,var(--card) 50%,transparent)}
@@ -346,7 +348,21 @@ details.more>div{padding-bottom:12px;display:grid;gap:10px}
 .up input{display:none}
 .hint{font-size:13px;color:var(--mute);margin:0}
 .hint a{color:var(--lav);font-weight:700}
-#cfDlg{width:min(440px,calc(100vw - 32px))}
+#blDlg{width:min(1640px,calc(100vw - 16px));height:calc(100dvh - 24px);overflow:hidden}#blDlg[open]{display:flex;flex-direction:column}#blDlg .dh{flex:none}
+.blt{display:flex;gap:6px;padding:10px 14px;flex:none;flex-wrap:wrap}.blt button{flex:none;min-height:36px;padding:0 14px;font-size:14px;background:var(--card);color:var(--mute);border:1.5px solid var(--line);white-space:nowrap}.blt button[aria-pressed=true]{background:var(--lavbg);color:var(--lav);border-color:transparent}
+#blB{flex:1;min-height:0;overflow:auto;padding:0 0 18px;overscroll-behavior:contain}#blB .blw{min-width:max-content}
+.bl{display:grid;grid-template-columns:154px 150px 340px 318px 318px 300px;gap:0 12px;align-items:center;border-bottom:1px solid var(--line);background:var(--card);padding:2px 14px 2px 0}.bl.hd{position:sticky;top:0;z-index:3;background:var(--bg);font-size:12px;color:var(--mute);font-weight:700;padding:4px 14px 6px 0}
+.bl>:first-child{position:sticky;left:0;z-index:1;align-self:stretch;display:grid;align-content:center;padding:0 6px 0 14px;background:inherit}.bn{min-height:40px;border-radius:0;color:var(--ink);font-weight:700;font-size:14px;text-align:start;line-height:1.3}.bn small{display:block;color:var(--mute);font-weight:400;font-size:12px}
+.blm{position:sticky;left:14px;width:max-content;margin:14px 14px 2px;font-size:15px;color:var(--pink)}.blm small{color:var(--mute);font-weight:500;font-size:12px;margin-inline-start:6px}
+.bl input,.bl select{min-height:36px;font-size:14px;padding:4px 8px;min-width:0}.bl .bi{display:flex;flex-wrap:nowrap;padding:0;gap:4px;background:none;min-width:0}.bl .pay{display:flex;flex-wrap:wrap;flex:0 0 auto;max-width:53%;min-width:0;gap:0}.bl .bi .pa{font-size:14px}.bl .bi [data-k=memo]{flex:1 1 4em;width:4em;font-size:14px;background:var(--bg);border-color:transparent}.bl .stg{flex:none;margin-inline-start:auto;min-height:34px;padding-inline:8px}.bl .addpay{display:none;min-height:30px;width:26px}.bl .pay:is(:hover,:focus-within) .addpay{display:block}
+.c-when{display:grid;gap:3px}.c-when[data-d="1"] .bm{display:none}.c-when[data-d="0"]{grid-template-columns:1fr 38px}.c-when[data-d="0"] .bm{order:-1}.c-when[data-d="0"] [type=date]{padding:0 8px;overflow:hidden}.c-when[data-d="0"] ::-webkit-datetime-edit{display:none}
+.c-shoot .bk{flex:none;min-height:32px;padding:0 10px;font-size:13px;border-radius:99px;background:var(--lavbg);color:var(--lav)}.c-shoot .bk[data-k=""]{background:var(--warnbg);color:var(--warn)}.c-shoot .bp{flex:1 1 5em;width:5em;background:var(--bg);border-color:transparent}.c-shoot[data-n="1"] :is(.bp,.pay){display:none}
+.bl .badd{min-height:32px;padding:0 10px;font-size:13px;background:none;color:var(--mute);border:1.5px dashed var(--line)}.c-prop{display:grid;gap:3px;justify-items:start}.c-prop .bi{width:100%}
+#blDlg[data-c=shoot] .bl{grid-template-columns:200px 150px minmax(320px,560px)}#blDlg:is([data-c=costume],[data-c=wig],[data-c=prop]) .bl{grid-template-columns:200px minmax(320px,620px)}
+#blDlg:not([data-c=all]) .bl>[class*=c-]{display:none}#blDlg[data-c=shoot] .bl>:is(.c-when,.c-shoot),#blDlg[data-c=costume] .bl>.c-costume,#blDlg[data-c=wig] .bl>.c-wig,#blDlg[data-c=prop] .bl>.c-prop{display:grid}
+@media(max-width:900px){.blt [data-blc=all]{display:none}.blt button{padding:0 12px}#blB .blw{min-width:0}#blDlg .bl.hd{display:none}#blDlg[data-c] .bl{grid-template-columns:minmax(0,1fr);gap:2px;padding:4px 14px 6px}#blDlg[data-c=shoot] .bl{grid-template-columns:minmax(0,1fr) 150px}#blDlg[data-c=shoot] .c-shoot{grid-column:1/-1}.bl>:first-child{position:static;padding:0}.bn{min-height:34px}.bl input,.bl select,.bl .bi :is(.pa,[data-k=memo]){font-size:16px}.bl .bi{gap:2px}}
+#oldBox .apr{grid-template-columns:9px 7em minmax(0,1fr) auto}
+#wpDlg{width:min(440px,calc(100vw - 32px))}
 .trashbox{margin-top:8px;background:var(--card);border-radius:16px;padding:0 14px}.trashbox summary{min-height:48px;display:flex;align-items:center;cursor:pointer;color:var(--mute);font-weight:700}
 .tlist{display:grid;gap:6px;padding-bottom:12px}.tl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:var(--bg);border-radius:12px;padding:6px 6px 6px 12px}.tl small{color:var(--mute)}
 #txtDlg{width:min(620px,calc(100vw - 40px));max-height:78dvh}#txtDlg[open]{display:flex;flex-direction:column}
@@ -375,7 +391,7 @@ details.more>div{padding-bottom:12px;display:grid;gap:10px}
     <div class="pay" id="s_pay" aria-label="비용"></div>
    </div><datalist id="places"></datalist>
    <div class="opts" id="s_evW" hidden></div>
-   <p class="hint" id="s_kindHint"></p>
+   <p class="hint" id="s_yrHint" hidden></p><p class="hint" id="s_kindHint"></p>
    <div id="s_gcalW" hidden><a class="lnk" id="s_gcal" target="_blank" rel="noopener">구글 캘린더에 추가 ↗</a></div>
   </section>
   <section class="box" aria-labelledby="hB" id="s_bookBox" data-sec="book">
@@ -405,7 +421,9 @@ details.more>div{padding-bottom:12px;display:grid;gap:10px}
   <div style="text-align:end"><button type="button" class="ghost mini" id="p_del">플랜 폐기</button></div>
  </div>
 </dialog>
-<dialog id="cfDlg" aria-labelledby="cfT"><div class="db"><h2 id="cfT" style="font-size:22px;color:var(--pink)"></h2><p class="hint" style="font-size:14px;line-height:1.6">달력에서 빠지고 맨 아래 '폐기함'으로 옮겨져요. 준비물·비용 기록은 그대로 남고(비용 합계에도 계속 들어가요), 폐기함에서 언제든 되살릴 수 있어요.</p><div class="row" style="justify-content:flex-end"><button type="button" class="ghost" id="cfNo">취소</button><button type="button" class="danger" id="cfYes">폐기할게요</button></div></div></dialog>
+<dialog id="blDlg" aria-labelledby="blT" data-c="all"><div class="dh"><div><h2 id="blT">한꺼번에 수정</h2><span class="w">고치면 바로 저장돼요 · 이름을 누르면 플랜 카드가 열려요</span></div><div style="display:flex;align-items:center;gap:10px"><span class="saved" id="blSaved" role="status">저장됨</span><button type="button" class="ghost" data-close="blDlg">닫기</button></div></div>
+<div class="blt" id="blTabs"></div><div id="blB"></div><datalist id="blPlaces"></datalist></dialog>
+<dialog id="wpDlg" aria-labelledby="wpT"><div class="db"><h2 id="wpT" style="font-size:22px;color:var(--warn)"></h2><div class="hint" id="wpB" style="font-size:14px;line-height:1.6"></div><div class="row" style="justify-content:flex-end"><button type="button" class="ghost" id="wpNo">취소</button><button type="button" class="danger" id="wpYes">완전 삭제</button></div></div></dialog>
 <dialog id="txtDlg" aria-labelledby="txT"><div class="dh"><div><h2 id="txT">예약 문자·안내사항</h2><span class="w" id="txW"></span></div><div class="row"><button type="button" class="ghost" id="t_copy">복사</button><button type="button" class="ghost" data-close="txtDlg">닫기</button></div></div><div id="txtBody"></div></dialog>
 
 <dialog id="addDlg" aria-labelledby="adT"><form id="adF" autocomplete="off">
@@ -439,7 +457,7 @@ details.more>div{padding-bottom:12px;display:grid;gap:10px}
   <div class="grid2">
    <label>분류<select id="i_cat"><option value="costume">의상</option><option value="wig">가발</option><option value="prop">소품</option><option value="etc">기타 (렌즈·실핀·테이프 등)</option></select></label>
    <label>플랜<select id="i_plan"></select></label>
-   <label>경로 · 샵<input id="i_route" list="routes"></label>
+   <label>구매처<input id="i_route" list="routes"></label>
    <label>결제일<input id="i_date" type="date"></label>
    <label>상태<select id="i_stage"><option value="none">미주문</option><option value="ship">배송 중</option><option value="done">도착</option><option value="sell">중고판매</option><option value="keep">소장</option></select></label>
   </div>
@@ -517,7 +535,9 @@ const safeUrl=u=>/^https:\/\//i.test(u||'')?u:'';
 const buyUrl=t=>{t=(t||'').trim();const m=t.match(/https?:\/\/[^\s"'<>]+/i);return m?m[0]:/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(t)?'https://'+t:''};
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch{return u}};
 const CAT={costume:'의상',wig:'가발',prop:'소품',etc:'기타'};
-const ROUTES={costume:['보부상','지인 구매','수주 제작','타오바오'],wig:['가발 셋팅샵','보부상','타오바오'],prop:['타오바오','국내 구매','보부상','직접 제작'],etc:['국내 구매','타오바오','올리브영']};
+/* 구매처는 고르기만. 예전에 직접 적은 값은 그 줄의 선택지에 그대로 남음 */
+const SHOPS=['중고','중샵','중샵수주','국내수주'];const shopSel=(v,cat)=>`<select class="ir${v?'':' no'}" data-k="route" aria-label="${CAT[cat]} 구매처"><option value="">구매처</option>${(v&&!SHOPS.includes(v)?[v,...SHOPS]:SHOPS).map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('')}</select>`;
+const ROUTES={costume:SHOPS,wig:SHOPS,prop:SHOPS,etc:['국내 구매','타오바오','올리브영']};
 const PAY0={pool:'모임통장',pb:'파백',neko:'네코'};let PAY={...PAY0};const PK=Object.keys(PAY0);
 const SALE={plan:'판매 예정',listed:'판매 중',reserved:'예약 판매',sold:'판매 완료'};
 const STAGES=['none','ship','done','sell','keep'];
@@ -561,13 +581,14 @@ function totals(){const t={cost:0,pool:0,pb:0,neko:0,back:0,backPool:0,backPlan:
  for(const s of [pstat(null),...[...plans.values(),...trash.values()].map(pstat)])for(const k in t)t[k]+=s[k];return t}
 
 /* ---------- inline payment pairs ---------- */
-function payPair(p,first,big){const k=PK.includes(p.payer)?p.payer:'pool';return `<span class="pp"><input class="pa${big?' amt':''}" inputmode="numeric" aria-label="금액" placeholder="${big&&first?'금액  예: 80000, 8만':'금액'}" value="${p.amount?esc(won(p.amount)):''}"><button type="button" class="payer t-${k}" data-payer="${k}" title="눌러서 결제 주체 바꾸기">${PAY[k]}</button>${first?'':'<button type="button" class="delpay" aria-label="이 금액 빼기">✕</button>'}</span>`}
+function payPair(p,first,big){const k=PK.includes(p.payer)?p.payer:'pool';return `<span class="pp"><input class="pa${big?' amt':''}" inputmode="numeric" aria-label="금액" placeholder="${big&&first?'금액  예: 80000, 8만':'금액'}" value="${p.amount?esc(won(p.amount)):''}"><button type="button" class="payer t-${k}" data-payer="${k}" title="${esc(PAY[k])} · 눌러서 바꾸기" aria-label="결제: ${esc(PAY[k])}, 눌러서 바꾸기">${PAY[k]}</button>${first?'':'<button type="button" class="delpay" aria-label="이 금액 빼기">✕</button>'}</span>`}
+const payKey=()=>`<span class="pyl">${PK.map(k=>`<span class="y-${k}"><i></i>${esc(PAY[k])}</span>`).join('')}</span>`;
 function payUI(el,P,big){P=P&&P.length?P:[{payer:'pool',amount:''}];el.innerHTML=P.map((p,i)=>payPair(p,i===0,big)).join('')+`<button type="button" class="addpay" aria-label="나눠서 부담 추가" title="나눠서 부담">+</button><span class="ptotal"></span>`;payTotal(el)}
 function readPay(el){return [...el.querySelectorAll('.pp')].map(r=>({amount:amt(r.querySelector('.pa').value),payer:r.querySelector('.payer').dataset.payer})).filter(p=>p.amount)}
 function payTotal(el){const t=el.querySelector('.ptotal');if(t)t.textContent=el.querySelectorAll('.pp').length>1?`= ${won(sumP(readPay(el)))}`:''}
 const fireChange=el=>el.dispatchEvent(new Event('change',{bubbles:true}));
 document.addEventListener('click',e=>{
- const py=e.target.closest('.payer');if(py){const k=PK[(PK.indexOf(py.dataset.payer)+1)%PK.length];py.dataset.payer=k;py.className='payer t-'+k;py.textContent=PAY[k];fireChange(py.closest('.pay'));e.stopPropagation();return}
+ const py=e.target.closest('.payer');if(py){const k=PK[(PK.indexOf(py.dataset.payer)+1)%PK.length];py.dataset.payer=k;py.className='payer t-'+k;py.textContent=PAY[k];py.title=PAY[k]+' · 눌러서 바꾸기';py.setAttribute('aria-label','결제: '+PAY[k]+', 눌러서 바꾸기');fireChange(py.closest('.pay'));e.stopPropagation();return}
  const a=e.target.closest('.addpay');if(a){const el=a.closest('.pay'),rows=el.querySelectorAll('.pp');const r0=rows[0],a0=amt(r0.querySelector('.pa').value),p0=r0.querySelector('.payer').dataset.payer;
   let half=0;if(rows.length===1&&a0){half=Math.round(a0/2/100)*100;r0.querySelector('.pa').value=a0-half}
   a.insertAdjacentHTML('beforebegin',payPair({payer:PK.find(k=>k!==p0),amount:half||''},false,false));a.previousElementSibling.querySelector('.pa').focus();payTotal(el);fireChange(el);e.stopPropagation();return}
@@ -613,7 +634,7 @@ $('#ad_cal').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.da
 $('#adWhere').onchange=e=>{wherePick($('#adWhere'),e.target);const v=e.target.value,ev=e.target.checked&&v.startsWith('ev:')&&findEv(v.slice(3));if(ev&&!$('#ad_date').value){$('#ad_date').value=ev.start;adMonth(ev.start.slice(0,7));adHead();if(!$('#ad_cal').hidden)adOpen(true)}};
 /* 창 바깥을 누르면 닫기. 바로 저장되지 않는 창에 적던 내용이 있으면 닫지 않음 */
 const outOf=(d,e)=>{const r=d.getBoundingClientRect();return e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)};
-$$('dialog').forEach(d=>{let dn=false,dirty=false;const auto=d.id==='planDlg'||d.id==='gcDlg';
+$$('dialog').forEach(d=>{let dn=false,dirty=false;const auto=d.id==='planDlg'||d.id==='gcDlg'||d.id==='blDlg';
  d.addEventListener('pointerdown',e=>{dn=outOf(d,e)});
  d.addEventListener('input',()=>{dirty=true});d.addEventListener('close',()=>{dirty=false});
  d.addEventListener('click',e=>{if(e.target.closest('.go'))dirty=false;if(!dn||!outOf(d,e))return;dn=false;if(dirty&&!auto)return toast('적던 내용이 있어요 — 닫으려면 닫기나 Esc');d.close()})});
@@ -787,10 +808,10 @@ function monthHTML(ym){const all=[...plans.values()];const und=all.filter(p=>!p.
  <div class="grid">${cells}</div></section>`}
 /* 전체 플랜: 달·미정으로 나뉜 플랜을 한곳에. 접은 상태는 기기에 기억 */
 let allOpen=(()=>{try{return localStorage.getItem('cos_all')==='1'}catch{return false}})(),oldOpen=false;
-const apRow=p=>`<button type="button" class="apr" data-pid="${esc(p.id)}" data-plan="${esc(p.id)}"><i class="dot ${needBook(p)?'q':status(p)}"></i><span class="apd">${p.date?md(p.date):'미정'}</span><span class="apn"><b>${esc(p.title||label(p))}</b>${p.work?`<small>${esc(p.work)}</small>`:''}</span><span class="apw">${bk(p).start?`<em>${esc(bk(p).start)}</em>`:''}${esc(whereOf(p))}</span></button>`;
+const apRow=p=>`<button type="button" class="apr" data-pid="${esc(p.id)}" data-plan="${esc(p.id)}"><i class="dot ${needBook(p)?'q':status(p)}"></i><span class="apd">${p.date?(isDone(p)?`<small>${p.date.slice(0,4)}</small> `:'')+md(p.date):'미정'}</span><span class="apn"><b>${esc(p.title||label(p))}</b>${p.work?`<small>${esc(p.work)}</small>`:''}</span><span class="apw">${bk(p).start?`<em>${esc(bk(p).start)}</em>`:''}${esc(whereOf(p))}</span></button>`;
 function allPlans(){const A=[...plans.values()].sort(byWhen),old=A.filter(isDone).reverse(),now=A.filter(p=>!isDone(p)),g=new Map();for(const p of now){const k=p.date?p.date.slice(0,7):p.month||'';g.has(k)||g.set(k,[]);g.get(k).push(p)}
  const K=[...g.keys()].filter(Boolean).sort();if(g.has(''))K.push('');const box=(t,L)=>`<section class="apg"><h3>${t}<small>${L.length}</small></h3>${L.map(apRow).join('')}</section>`;
- return `<details class="allp" id="allBox"${allOpen?' open':''}><summary><b>전체 플랜</b><span>${now.length}개</span></summary><div class="apb">${K.map(k=>box(k?ymLabel(k):'언제 할지 미정',g.get(k))).join('')||'<p class="mu" style="margin:0">아직 플랜이 없어요</p>'}</div>${old.length?`<details class="apo" id="oldBox"${oldOpen?' open':''}><summary>지난 촬영 ${old.length}개</summary><div class="apb"><section class="apg wide">${old.map(apRow).join('')}</section></div></details>`:''}</details>`}
+ return `<details class="allp" id="allBox"${allOpen?' open':''}><summary><b>전체 플랜</b><span>${now.length}개</span><button type="button" class="ghost mini" data-act="bulk">한꺼번에 수정</button></summary><div class="apb">${K.map(k=>box(k?ymLabel(k):'언제 할지 미정',g.get(k))).join('')||'<p class="mu" style="margin:0">아직 플랜이 없어요</p>'}</div>${old.length?`<details class="apo" id="oldBox"${oldOpen?' open':''}><summary>지난 촬영 ${old.length}개</summary><div class="apb"><section class="apg wide">${old.map(apRow).join('')}</section></div></details>`:''}</details>`}
 function vCal(){const base=addM(thisYM(),off);const ms=[0,1,2].map(k=>addM(base,k));const all=[...plans.values()];
  const w=p=>p.date?p.date.slice(0,7):p.month;
  const before=all.filter(p=>w(p)&&w(p)<ms[0]&&!isDone(p)).length,after=all.filter(p=>w(p)&&w(p)>ms[2]).length;
@@ -802,7 +823,7 @@ function vCal(){const base=addM(thisYM(),off);const ms=[0,1,2].map(k=>addM(base,
  <div class="undated"><h2>언제 할지 미정 <small style="font:500 14px 'IBM Plex Sans KR',sans-serif;color:var(--mute)">${nodate.length}개</small></h2><div class="tbd" style="margin:0" data-drop="none"><button type="button" class="addp" data-addp="none">+ 플랜 추가</button>${nodate.map(chip).join('')}</div></div>
  ${ms.map(monthHTML).join('')}
  <p class="src">${CAL.failed?'공휴일·행사 자료를 불러오지 못했어요. 새로고침해 주세요.':CAL.updated?`공휴일·행사 자료 ${esc(CAL.updated)} 기준`:''}${GC?.show?` · 내 구글 일정 ${gcWhen()} 기준 <button type="button" class="ghost mini" data-act="gcSync">새로고침</button>`:''}${me&&bzLive(bzMine())?` · <b>내 일정 '있음'만 공개 중 (${bzWhen(bzMine().until)}까지)</b>`:''}</p>
- ${trash.size?`<details class="trashbox" id="trashBox"${trashOpen?' open':''}><summary>폐기함 · ${trash.size}개</summary><div class="tlist">${[...trash.values()].sort((a,b)=>(b.trashedAt||0)-(a.trashedAt||0)).map(p=>`<div class="tl"><span><b>${esc(p.title)}</b> <small>${p.date?md(p.date):p.month?ymLabel(p.month):'날짜 미정'} · ${new Date(p.trashedAt||0).toLocaleDateString('ko-KR')} 폐기</small></span><button type="button" class="ghost mini" data-restore="${esc(p.id)}">되살리기</button></div>`).join('')}</div></details>`:''}`}
+ ${trash.size?`<details class="trashbox" id="trashBox"${trashOpen?' open':''}><summary>폐기함 · ${trash.size}개</summary><p class="hint" style="margin:0 0 8px">비용 기록은 완전히 삭제하기 전까지 비용 정리에 남아 있어요.</p><div class="tlist">${[...trash.values()].sort((a,b)=>(b.trashedAt||0)-(a.trashedAt||0)).map(p=>`<div class="tl"><span><b>${esc(p.title)}</b> <small>${p.date?md(p.date):p.month?ymLabel(p.month):'날짜 미정'} · ${new Date(p.trashedAt||0).toLocaleDateString('ko-KR')} 폐기</small></span><span style="display:flex;gap:6px"><button type="button" class="ghost mini" data-restore="${esc(p.id)}">되살리기</button><button type="button" class="danger mini" data-wipe="${esc(p.id)}">완전 삭제</button></span></div>`).join('')}</div></details>`:''}`}
 /* ---------- 날짜 창 ---------- */
 let curDay='';
 const tmTag=p=>bk(p).start?`<span class="tmt">${esc(bk(p).start)}${bk(p).end?'–'+esc(bk(p).end):''}</span>`:'';
@@ -890,7 +911,7 @@ const pname=id=>{const p=getP(id);return p?esc(label(p))+(trash.has(id)?' (폐�
 const openLink=x=>`data-${x.planId&&plans.has(x.planId)?'plan':'item'}="${esc(x.planId&&plans.has(x.planId)?x.planId:x.id)}"`;
 function vArrive(){const L=[...items.values()].filter(x=>stageOf(x)==='ship').sort((a,b)=>(a.eta||'9')<(b.eta||'9')?-1:1);
  if(!L.length)return '<div class="sec"><h2>배송 중인 것 없음</h2><p>주문한 준비물이 모두 도착했어요.</p></div>';
- return `<div class="sec"><h2>배송 중 ${L.length}건</h2><p>도착하면 '도착' 버튼만 누르면 돼요. 예정일을 알면 날짜 칸에 넣어 두세요.</p><div class="scroll"><table class="stack"><thead><tr><th>플랜</th><th>분류</th><th>경로·샵</th><th class="n">금액</th><th>도착 예정일</th><th></th></tr></thead><tbody>${L.map(x=>{const u=buyUrl(x.link);return `<tr><td><a href="#" ${openLink(x)} style="color:inherit;font-weight:700">${pname(x.planId)}</a></td><td>${CAT[x.cat]||''}</td><td>${esc(x.route||'')}${u?` <a href="${esc(u)}" target="_blank" rel="noopener" style="color:var(--lav)">링크</a>`:''}</td><td class="n">${won(sumP(paysOf(x)))}</td><td><input type="date" aria-label="도착 예정일" data-eta="${esc(x.id)}" value="${esc(x.eta||'')}">${x.eta&&x.eta<today()?' <span class="late">지남</span>':''}</td><td><button type="button" class="arrv" data-act="arrived" data-id="${esc(x.id)}">도착</button></td></tr>`}).join('')}</tbody></table></div></div>`}
+ return `<div class="sec"><h2>배송 중 ${L.length}건</h2><p>도착하면 '도착' 버튼만 누르면 돼요. 예정일을 알면 날짜 칸에 넣어 두세요.</p><div class="scroll"><table class="stack"><thead><tr><th>플랜</th><th>분류</th><th>구매처</th><th class="n">금액</th><th>도착 예정일</th><th></th></tr></thead><tbody>${L.map(x=>{const u=buyUrl(x.link);return `<tr><td><a href="#" ${openLink(x)} style="color:inherit;font-weight:700">${pname(x.planId)}</a></td><td>${CAT[x.cat]||''}</td><td>${esc(x.route||'')}${u?` <a href="${esc(u)}" target="_blank" rel="noopener" style="color:var(--lav)">링크</a>`:''}</td><td class="n">${won(sumP(paysOf(x)))}</td><td><input type="date" aria-label="도착 예정일" data-eta="${esc(x.id)}" value="${esc(x.eta||'')}">${x.eta&&x.eta<today()?' <span class="late">지남</span>':''}</td><td><button type="button" class="arrv" data-act="arrived" data-id="${esc(x.id)}">도착</button></td></tr>`}).join('')}</tbody></table></div></div>`}
 function vSales(){const L=[...items.values()].filter(x=>stageOf(x)==='sell');const t=totals();const order={reserved:0,listed:1,plan:2,sold:3};
  return `<div class="sec"><h2>중고 판매·회수</h2><p>준비물 상태를 '중고판매'로 넘긴 것들이 여기 모여요. 바꾸면 바로 저장돼요.</p><div class="flow"><div><span>대금 받음</span><b>${won(t.back)}</b></div><div><span>그중 ${PAY.pool} 입금</span><b style="color:var(--mint)">${won(t.backPool)}</b></div><div><span>받았지만 미입금</span><b>${won(t.back-t.backPool)}</b></div><div><span>회수 예정</span><b>${won(t.backPlan)}</b></div></div></div>
  <div class="sec">${L.length?`<div class="scroll"><table class="stack"><thead><tr><th>플랜</th><th>분류</th><th>판매 상태</th><th>판매가</th><th>대금 받음</th><th>${PAY.pool} 입금</th><th>발송일</th></tr></thead><tbody>${L.sort((a,b)=>(order[a.sale?.state]??2)-(order[b.sale?.state]??2)).map(x=>{const s=x.sale||{};return `<tr><td><a href="#" ${openLink(x)} style="color:inherit;font-weight:700">${pname(x.planId)}</a></td><td>${CAT[x.cat]||''}</td><td><select aria-label="판매 상태" data-sstate="${esc(x.id)}">${Object.keys(SALE).map(k=>`<option value="${k}" ${(s.state||'plan')===k?'selected':''}>${SALE[k]}</option>`).join('')}</select></td><td><input class="pr" inputmode="numeric" aria-label="판매가" data-sprice="${esc(x.id)}" value="${s.price?esc(s.price):''}" placeholder="판매가"></td><td><input class="chk" type="checkbox" aria-label="대금 받음" data-sflag="paid" data-id="${esc(x.id)}" ${s.paid?'checked':''}></td><td><input class="chk" type="checkbox" aria-label="${PAY.pool} 입금" data-sflag="pool" data-id="${esc(x.id)}" ${s.pool?'checked':''}></td><td><input type="date" aria-label="발송일" data-ship="${esc(x.id)}" value="${esc(s.ship||'')}"></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">아직 없어요. 플랜 카드에서 준비물 상태를 \'중고판매\'로 넘기면 여기 나와요.</div>'}</div>`}
@@ -908,12 +929,12 @@ function vCost(){const t=totals();const cats={costume:0,wig:0,prop:0,etc:0,studi
  <div class="flow" style="margin-top:14px"><div><span>판매 대금 → ${PAY.pool}</span><b style="color:var(--mint)">+${won(t.backPool)}</b></div><div><span>${PAY.pool} 순지출</span><b>${won(t.pool-t.backPool)}</b></div><div><span>회수 예정</span><b>${won(t.backPlan)}</b></div></div></div>
  <div class="sec"><h2>플랜별 비용</h2><p>돈이 들어간 플랜만 보여요. 순비용 = 총 비용 − 받은 판매 대금.</p>${rows.length||com.L.length?`<div class="scroll"><table class="stack"><thead><tr><th>플랜</th><th class="n">총 비용</th><th class="n">회수</th><th class="n">순비용</th></tr></thead><tbody>${rows.map(({p,s})=>tr(esc(label(p))+(trash.has(p.id)?' <small style="color:var(--mute)">(폐기)</small>':isDone(p)?' <small style="color:var(--mute)">(끝)</small>':''),s,trash.has(p.id)?'':p.id)).join('')}${com.L.length?tr('공통 (플랜 없음)',com):''}</tbody></table></div>`:'<div class="empty">아직 기록이 없어요</div>'}
  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:18px 0 6px"><h3 style="font-size:18px">공통 지출</h3><button type="button" class="mini" data-act="newCommon">+ 공통 지출 추가</button></div>
- ${com.L.length?`<div class="scroll"><table class="stack"><thead><tr><th>분류</th><th>경로·샵</th><th class="n">금액</th><th>결제</th><th>상태</th></tr></thead><tbody>${com.L.map(x=>`<tr data-item="${esc(x.id)}"><td>${CAT[x.cat]}</td><td>${esc(x.route||'')}</td><td class="n">${won(sumP(paysOf(x)))}</td><td>${payTags(paysOf(x))}</td><td>${STW[stageOf(x)]}</td></tr>`).join('')}</tbody></table></div>`:'<p style="margin:0">렌즈·실핀처럼 특정 플랜에 안 묶이는 지출을 여기에 적어요.</p>'}</div>
+ ${com.L.length?`<div class="scroll"><table class="stack"><thead><tr><th>분류</th><th>구매처</th><th class="n">금액</th><th>결제</th><th>상태</th></tr></thead><tbody>${com.L.map(x=>`<tr data-item="${esc(x.id)}"><td>${CAT[x.cat]}</td><td>${esc(x.route||'')}</td><td class="n">${won(sumP(paysOf(x)))}</td><td>${payTags(paysOf(x))}</td><td>${STW[stageOf(x)]}</td></tr>`).join('')}</tbody></table></div>`:'<p style="margin:0">렌즈·실핀처럼 특정 플랜에 안 묶이는 지출을 여기에 적어요.</p>'}</div>
  <div class="sec"><h2>분류별</h2>${Object.keys(CL).map(k=>`<div class="rowbar"><span>${CL[k]}</span><div><i style="width:${cats[k]/mx*100}%"></i></div><b>${won(cats[k])}</b></div>`).join('')}</div>`}
 function render(force){if(drag?.on&&!force)return;const a=document.activeElement;if(!force&&a&&a.closest&&a.closest('#view')&&a.matches('input:not([type=checkbox])')){pending=true;return}pending=false;
  renderFigs();$('#view').innerHTML={cal:vCal,arrive:vArrive,sales:vSales,cost:vCost}[tab]();if(popFor&&!document.contains(popFor))hidePop();
  if(drag?.on){const n=document.querySelector(`.chip[data-pid="${CSS.escape(drag.id)}"]`);if(n){drag.el=n;n.classList.add('dragging')}drag.tgt=null}
- if($('#planDlg').open)renderPlanLive()}
+ if($('#planDlg').open)renderPlanLive();if($('#blDlg').open)blSync()}
 document.addEventListener('focusout',()=>setTimeout(()=>{if(pending)render()},50));
 
 /* ---------- plan dialog: shoot ---------- */
@@ -932,11 +953,14 @@ function openPlan(id){const p=plans.get(id);if(!p)return;hidePop();curPlan=id;sE
  setKind(p.kind);$('#s_place').value=b.place||'';
  payUI($('#s_pay'),paysOf(b),false);$$('#s_pay .pa').forEach(fitPa);$('#s_link').value=b.link||'';$('#s_addr').value=b.addr||'';$('#s_text').value=b.text||'';tEdit=false;lEdit=false;aEdit=false;
  $('#p_title').value=p.title||'';$('#p_work').value=p.work||'';$('#p_short').value=p.short||'';$('#p_memo').value=p.memo||'';$('#p_reflink').value=p.refLink||'';
- $('#hEdit').hidden=true;$('#hView').hidden=false;$('#p_refBox').open=false;resetDel($('#p_del'),'플랜 폐기');openX.clear();
+ $('#hEdit').hidden=true;$('#hView').hidden=false;$('#p_refBox').open=false;openX.clear();
  syncShoot();renderPlanLive(true);quota();$('#planDlg').showModal();$('#planDlg .db').scrollTop=0;$('#planDlg').scrollTop=0}
+/* 두 달 넘게 지난 날짜면 연도를 잘못 적었을 수 있어 다음 해 날짜를 제안 */
+const nextYr=d=>{if(!d||(new Date(today()+'T12:00')-new Date(d+'T12:00'))/864e5<=60)return '';const n=(+d.slice(0,4)+1)+d.slice(4);return n>=today()&&!isNaN(new Date(n+'T12:00'))?n:''};
+$('#s_yrHint').onclick=e=>{const b=e.target.closest('[data-ny]');if(!b)return;$('#s_date').value=b.dataset.ny;syncShoot();soon(150)};
 function syncShoot(){const d=$('#s_date').value,k=getKind();
  $('#s_monthW').hidden=!!d;$('#s_timeW').hidden=!d;$('#s_sep1').hidden=!d;$('#s_wd').textContent=d?'('+WD[new Date(d+'T00:00').getDay()]+')':'';
- setKind(k);
+ setKind(k);const ny=nextYr(d);$('#s_yrHint').hidden=!ny;$('#s_yrHint').innerHTML=ny?`<span class="late">${d.slice(0,4)}년 날짜라 지난 촬영으로 들어가요</span> <button type="button" class="ghost mini" data-ny="${ny}">${ny.slice(0,4)}년으로 바꾸기</button>`:'';
  $('#s_kindHint').innerHTML=!k?(d?'<span class="late">종류 칸을 눌러 스튜디오·행사·야외를 골라 주세요</span>':''):k==='스튜디오'&&!$('#s_place').value.trim()?'<span class="late">스튜디오 이름을 적으면 ?가 사라져요</span>':'';
  $('#s_kindHint').hidden=!$('#s_kindHint').innerHTML;
  $('#s_place').hidden=!k;$('#s_sep2').hidden=!k;$('#s_pay').hidden=!k;$('#s_place').placeholder=PLACE[k]||'이름';
@@ -971,7 +995,7 @@ $('#hView').onclick=()=>editHead(true);$('#hView').onkeydown=e=>{if(e.key==='Ent
 $('#hDone').onclick=()=>{editHead(false);savePlan()};
 $('#hEdit').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();editHead(false);savePlan()}});
 let saveT=null;
-function flash(){const s=$('#pSaved');s.classList.add('on');clearTimeout(s._t);s._t=setTimeout(()=>s.classList.remove('on'),1400)}
+function flash(){for(const s of[$('#pSaved'),$('#blSaved')]){s.classList.add('on');clearTimeout(s._t);s._t=setTimeout(()=>s.classList.remove('on'),1400)}}
 function shootData(){const d=$('#s_date').value;const k=getKind();const old=plans.get(curPlan)?.booking||{};
  const bk={place:$('#s_place').value.trim(),start:getT('#s_sh','#s_sm'),end:getT('#s_eh','#s_em'),pays:readPay($('#s_pay')),link:$('#s_link').value.trim(),addr:$('#s_addr').value.trim(),text:$('#s_text').value,travel:old.travel||[]};
  const empty=!bk.place&&!bk.start&&!bk.end&&!bk.pays.length&&!bk.link&&!bk.addr&&!bk.text.trim()&&!bk.travel.length;
@@ -989,10 +1013,19 @@ $('#planDlg').addEventListener('change',e=>{if(e.target.closest('#p_items')||e.t
  if(e.target.id==='s_date')syncShoot();
  soon(150)});
 $('#planDlg').addEventListener('close',()=>{if(saveT)savePlan();flushItems()});
-$('#p_del').onclick=()=>{const p=plans.get(curPlan);if(!p)return;$('#cfT').textContent=`'${p.title}' 플랜을 폐기할까요?`;$('#cfDlg').showModal()};
-$('#cfNo').onclick=()=>$('#cfDlg').close();
-$('#cfYes').onclick=async()=>{const id=curPlan;$('#cfDlg').close();clearTimeout(saveT);saveT=null;if(!db||!id)return;
- try{await db.doc('plans/'+id).update({trashed:true,trashedAt:Date.now(),updated:Date.now()});$('#planDlg').close();toast('폐기했어요 · 달력 맨 아래 폐기함에서 되살릴 수 있어요')}catch(er){fail(er)}};
+/* 폐기 = 휴지통으로 보내기(확인 없음), 완전 삭제는 폐기함에서만 확인 후 */
+$('#p_del').onclick=async()=>{const id=curPlan;if(!db||!id)return;if(saveT)savePlan();
+ try{await db.doc('plans/'+id).update({trashed:true,trashedAt:Date.now(),updated:Date.now()});$('#planDlg').close();toast('폐기함으로 보냈어요 · 달력 맨 아래에서 되살릴 수 있어요')}catch(er){fail(er)}};
+/* 플랜 + 딸린 준비물 + 레퍼런스 사진. 되살릴 수 없음 */
+let wipeId='';
+function askWipe(id){const p=trash.get(id);if(!p)return;wipeId=id;const s=pstat(p),n=s.L.length,k=refsOf(p).length;
+ $('#wpT').textContent=`'${p.title||'이름 없음'}' 플랜을 완전히 삭제할까요?`;
+ $('#wpB').innerHTML=`<p style="margin:0"><b>되살릴 수 없어요.</b>${n||k?` ${[n?`준비물 ${n}개`:'',k?`레퍼런스 사진 ${k}장`:''].filter(Boolean).join(', ')}도 함께 지워져요.`:''}</p>${s.cost||s.back?`<p style="margin:8px 0 0;color:var(--warn)">비용 ${won(s.cost)}${s.back?`, 판매 대금 ${won(s.back)}`:''}이 비용 정리에서도 빠져요.</p>`:''}`;$('#wpDlg').showModal()}
+$('#wpNo').onclick=()=>$('#wpDlg').close();
+$('#wpYes').onclick=async()=>{const id=wipeId,at=db,p=trash.get(id);$('#wpDlg').close();if(!at||!p)return toast('이미 되살렸거나 지운 플랜이에요');
+ const R=refsOf(p);try{const b=fs.batch();for(const x of itemsOf(id))b.delete(at.doc('items/'+x.id));b.delete(at.doc('plans/'+id));await b.commit();
+  for(const r of R)if(relay())relayCall({action:'delete',id:r.id}).catch(()=>{});else if(driveReady())dfetch(`${DRIVE}/${encodeURIComponent(r.id)}`,{method:'DELETE'}).catch(()=>{});
+  toast('완전히 삭제했어요')}catch(er){fail(er)}};
 async function restore(id){if(!db)return;try{await db.doc('plans/'+id).update({trashed:false,updated:Date.now()});toast('되살렸어요')}catch(er){fail(er)}}
 
 /* ---------- section fold ---------- */
@@ -1010,14 +1043,14 @@ const ivHTML=(x,off)=>{const u=buyUrl(x?.link),m=x?.memo||'';return `<div class=
 function itemRow(x,cat){const id=x?.id||'',st=x?stageOf(x):'none',ex=x&&openX.has(id);
  return `<div class="irow" data-iid="${esc(id)}" data-cat="${cat}"><span class="c">${CAT[cat]}</span>
  <div class="pay"></div>
- <span class="sep" aria-hidden="true"></span><input class="ir" data-k="route" list="routes" aria-label="${CAT[cat]} 경로·샵" placeholder="경로 · 샵 입력" value="${esc(x?.route||'')}">
+ ${shopSel(x?.route||'',cat)}
  <button type="button" class="stg st-${st}" data-act="stage" aria-label="${CAT[cat]} 상태: ${STW[st]}, 눌러서 다음 단계">${SICON[st]}${STW[st]}</button>
  <button type="button" class="imore" data-act="imore" aria-label="메모·링크·삭제" aria-expanded="${ex?'true':'false'}">⋯</button>
  ${ivHTML(x,ex)}<div class="ix"${ex?'':' hidden'}><label class="pd">결제일<input type="date" data-k="date" value="${esc(x?.date||(x?.created?ymd(new Date(x.created)):today()))}"></label><input data-k="memo" aria-label="부연 설명" placeholder="부연 설명" value="${esc(x?.memo||'')}"><input data-k="link" type="url" aria-label="구매 링크" placeholder="구매 링크 https://" value="${esc(x?.link||'')}">${id?'<button type="button" class="idel" data-act="idel">삭제</button>':''}</div></div>`}
 function renderPlanLive(forceItems){const p=plans.get(curPlan);if(!p)return;const s=pstat(p);
  $('#pdT').textContent=p.title||'이름 없음';$('#pdW').textContent=[p.work,p.short&&p.short!==p.title?'달력: '+p.short:''].filter(Boolean).join(' · ');
- $('#p_sum').innerHTML=`합계 <b>${won(s.goods)}</b>`;
- const box=$('#p_items');if(!forceItems&&box.contains(document.activeElement)&&document.activeElement.matches('input')){itemsDirty=true}else renderItems();
+ $('#p_sum').innerHTML=`${payKey()}<span>합계 <b>${won(s.goods)}</b></span>`;
+ const box=$('#p_items');if(!forceItems&&box.contains(document.activeElement)&&document.activeElement.matches('input,select')){itemsDirty=true}else renderItems();
  renderRefs()}
 function renderItems(){itemsDirty=false;const p=plans.get(curPlan);if(!p)return;const L=itemsOf(p.id).sort((a,b)=>ORD.indexOf(a.cat)-ORD.indexOf(b.cat)||(a.created||0)-(b.created||0));
  const rows=[];for(const c of ORD){const C=L.filter(x=>x.cat===c);if(C.length)C.forEach(x=>rows.push([x,c]));else if(c==='costume'||c==='wig')rows.push([null,c])}
@@ -1025,10 +1058,11 @@ function renderItems(){itemsDirty=false;const p=plans.get(curPlan);if(!p)return;
  box.querySelectorAll('.irow').forEach((r,i)=>payUI(r.querySelector('.pay'),rows[i][0]?paysOf(rows[i][0]):[],false));box.querySelectorAll('.pa').forEach(fitPa)}
 $('#p_items').addEventListener('focusout',()=>setTimeout(()=>{if(itemsDirty&&!$('#p_items').contains(document.activeElement))renderItems()},80));
 const iTimers=new Map(),iQueue=new Map();
-function rowData(r){const pays=readPay(r.querySelector('.pay'));const g=k=>r.querySelector(`[data-k="${k}"]`)?.value.trim()||'';return{pays,cost:sumP(pays),payer:pays[0]?.payer||'pool',route:g('route'),memo:g('memo'),link:g('link'),...(g('date')?{date:g('date')}:{})}}
+function rowData(r){const pays=readPay(r.querySelector('.pay'));const o={pays,cost:sumP(pays),payer:pays[0]?.payer||'pool'};for(const k of['route','memo','link','date']){const i=r.querySelector(`[data-k="${k}"]`);if(i&&(k!=='date'||i.value))o[k]=i.value.trim()}return o}
 function queue(id,fn){const prev=iQueue.get(id)||Promise.resolve();const n=prev.then(fn).catch(fail);iQueue.set(id,n);return n}
-function saveRow(r,extra={}){if(!db)return;let id=r.dataset.iid;const d={...rowData(r),...extra,updated:Date.now()};
- if(!id){id=db.collection('items').doc().id;r.dataset.iid=id;const doc={...newItem({planId:curPlan,cat:r.dataset.cat}),...d};if(!extra.stage&&doc.cost)doc.stage='ship';
+function saveRow(r,extra={}){const ok=blSame(r),q=saveRow0(r,extra);if(ok)blMark(r);return q}
+function saveRow0(r,extra){if(!db)return;let id=r.dataset.iid;const d={...rowData(r),...extra,updated:Date.now()};
+ if(!id){id=db.collection('items').doc().id;r.dataset.iid=id;const doc={...newItem({planId:r.dataset.pid||curPlan,cat:r.dataset.cat}),...d};if(!extra.stage&&doc.cost)doc.stage='ship';
   items.set(id,{...doc,id});if(doc.stage!=='none')r.querySelector('.stg').outerHTML=stgBtn(doc.stage,r.dataset.cat);return queue(id,()=>db.doc('items/'+id).set(doc)).then(flash)}
  const cur=items.get(id);if(cur&&!extra.stage&&stageOf(cur)==='none'&&d.cost&&!sumP(paysOf(cur))){d.stage='ship';r.querySelector('.stg').outerHTML=stgBtn('ship',r.dataset.cat)}
  if(cur)items.set(id,{...cur,...d});return queue(id,()=>db.doc('items/'+id).update(d)).then(flash)}
@@ -1046,9 +1080,58 @@ $('#p_items').addEventListener('click',async e=>{const b=e.target.closest('[data
  if(b.dataset.act==='imore'){const ix=r.querySelector('.ix'),on=ix.hidden;ix.hidden=!on;r.querySelector('.iv').outerHTML=ivHTML(rowData(r),on);r.querySelector('.imore').setAttribute('aria-expanded',on);const id=r.dataset.iid;if(id){on?openX.add(id):openX.delete(id)}if(on)ix.querySelector('[data-k=memo]').focus();return}
  if(b.dataset.act==='idel'){if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='정말 삭제?';setTimeout(()=>{b.classList.remove('arm');b.textContent='삭제'},3000);return}
   const id=r.dataset.iid;try{clearTimeout(iTimers.get(r));iTimers.delete(r);await db.doc('items/'+id).delete();items.delete(id);renderItems();toast('삭제됨')}catch(er){fail(er)}}});
-$('#p_items').addEventListener('focusin',e=>{const r=e.target.closest('.irow');if(r)$('#routes').innerHTML=(ROUTES[r.dataset.cat]||[]).map(v=>`<option value="${esc(v)}">`).join('')});
+$('#p_items').addEventListener('change',e=>{if(e.target.matches('select.ir'))e.target.classList.toggle('no',!e.target.value)});
 async function addRow(cat){if(!db)return;const id=db.collection('items').doc().id;const doc=newItem({planId:curPlan,cat});items.set(id,{...doc,id});renderItems();
  const r=$(`#p_items .irow[data-iid="${id}"]`);r?.querySelector('.pa')?.focus();try{await queue(id,()=>db.doc('items/'+id).set(doc))}catch(er){fail(er)}}
+
+/* ---------- 한꺼번에 수정: 플랜마다 한 줄, 월별. 준비물 저장은 플랜 카드와 같은 함수(saveRow)를 씀 ---------- */
+const BLC={all:'모두',shoot:'날짜·촬영',costume:'의상',wig:'가발',prop:'소품·기타'},blT=new Map();
+const blItems=(p,c)=>itemsOf(p.id).filter(x=>c==='prop'?!['costume','wig'].includes(x.cat):x.cat===c).sort((a,b)=>(a.created||0)-(b.created||0));
+const blSig=p=>{const b=p.booking||{};return JSON.stringify([p.title,p.work,p.date,p.month,p.kind,b.place||'',paysOf(b),['costume','wig','prop'].map(c=>blItems(p,c).map(x=>[x.id,paysOf(x),x.route||'',stageOf(x),x.memo||'']))])};
+const blIt=(p,x,cat)=>`<div class="irow bi" data-pid="${esc(p.id)}" data-iid="${esc(x?.id||'')}" data-cat="${cat}">${cat==='prop'||cat==='etc'?`<input data-k="memo" aria-label="${CAT[cat]} 이름" placeholder="${CAT[cat]} 이름" value="${esc(x?.memo||'')}">`:''}<div class="pay"></div>${cat==='costume'||cat==='wig'?shopSel(x?.route||'',cat):''}${stgBtn(x?stageOf(x):'none',cat)}</div>`;
+function blCells(p){const b=p.booking||{},k=p.kind||'',ny=nextYr(p.date);const two=c=>{const L=blItems(p,c);return `<div class="c-${c}">${(L.length?L:[null]).map(x=>blIt(p,x,c)).join('')}</div>`};
+ return `<button type="button" class="bn" data-plan="${esc(p.id)}">${esc(p.title||'이름 없음')}${p.work?`<small>${esc(p.work)}</small>`:''}</button>
+ <div class="c-when" data-d="${p.date?1:0}"><input type="date" data-b="date" aria-label="촬영 날짜" value="${esc(p.date||'')}"><select class="bm" data-b="month" aria-label="예정 월">${monthOpts(p.date?p.date.slice(0,7):p.month||'',-3,12)}</select>${ny?`<button type="button" class="ghost mini" data-bny="${ny}">${ny.slice(0,4)}년으로 바꾸기</button>`:''}</div>
+ <div class="c-shoot" data-n="${k?0:1}"><div class="irow bi bs"><button type="button" class="bk" data-k="${esc(k)}" aria-label="촬영 종류, 눌러서 바꾸기">${k||'종류 선택'}</button><input class="bp" data-b="place" list="blPlaces" aria-label="장소" placeholder="${PLACE[k]||'이름'}" value="${esc(b.place||'')}"><div class="pay"></div></div></div>
+ ${two('costume')}${two('wig')}<div class="c-prop">${blItems(p,'prop').map(x=>blIt(p,x,x.cat)).join('')}<button type="button" class="badd" aria-label="소품 추가">+ 소품</button></div>`}
+function blFill(row,p){row.innerHTML=blCells(p);row._s=blSig(p);payUI(row.querySelector('.bs .pay'),paysOf(p.booking||{}),false);
+ row.querySelectorAll('.bi:not(.bs)').forEach(r=>{const x=items.get(r.dataset.iid);payUI(r.querySelector('.pay'),x?paysOf(x):[],false)});row.querySelectorAll('.pa').forEach(fitPa)}
+/* 화면이 최신이던 줄만 '반영됨'으로 표시. 그 사이 다른 데서 바뀐 줄은 blSync가 다시 그림 */
+const blSame=r=>{const w=r.closest('.bl'),p=w&&plans.get(w.dataset.pid);return !!p&&w._s===blSig(p)};
+const blMark=r=>{const w=r.closest('.bl'),p=w&&plans.get(w.dataset.pid);if(p)w._s=blSig(p)};
+function blDraw(){const A=[...plans.values()].sort(byWhen),old=A.filter(isDone).reverse(),g=new Map();for(const p of A)if(!isDone(p)){const k=p.date?p.date.slice(0,7):p.month||'';g.has(k)||g.set(k,[]);g.get(k).push(p)}
+ const K=[...g.keys()].filter(Boolean).sort();if(g.has(''))K.push('');const sec=(t,L)=>`<h3 class="blm">${t}<small>${L.length}</small></h3>${L.map(p=>`<div class="bl" data-pid="${esc(p.id)}"></div>`).join('')}`;
+ $('#blB').innerHTML=A.length?`<div class="blw"><div class="bl hd" aria-hidden="true"><span>플랜</span><span class="c-when">날짜</span><span class="c-shoot">촬영 · 비용</span><span class="c-costume">의상</span><span class="c-wig">가발</span><span class="c-prop">소품 · 기타</span></div>${K.map(k=>sec(k?ymLabel(k):'언제 할지 미정',g.get(k))).join('')}${old.length?sec('지난 촬영',old):''}</div>`:'<p class="mu">아직 플랜이 없어요</p>';
+ $$('#blB .bl[data-pid]').forEach(w=>blFill(w,plans.get(w.dataset.pid)))}
+function blCol(c){$('#blDlg').dataset.c=c;$('#blTabs').innerHTML=Object.keys(BLC).map(k=>`<button type="button" data-blc="${k}" aria-pressed="${k===c}">${BLC[k]}</button>`).join('')+payKey();$$('#blB .pa').forEach(fitPa)}
+function openBulk(){if(!db)return toast('아직 연결되지 않았어요');hidePop();const c=$('#blDlg').dataset.c;$('#blDlg').showModal();blDraw();blCol(innerWidth<=900&&c==='all'?'shoot':c);$('#blB').scrollTop=0}
+/* 다른 사람이나 플랜 카드에서 바뀐 줄만 다시 그림. 지금 적고 있는 줄은 건드리지 않음 */
+const blBusy=w=>blT.has(w)||(w.contains(document.activeElement)&&document.activeElement.matches('input,select'))||[...iTimers.keys()].some(r=>w.contains(r));
+function blSync(){const W=$$('#blB .bl[data-pid]'),ids=new Set(W.map(w=>w.dataset.pid));if([...plans.keys()].some(i=>!ids.has(i))&&!W.some(blBusy)){const y=$('#blB').scrollTop,x=$('#blB').scrollLeft;blDraw();$('#blB').scrollTo(x,y);return}
+ for(const w of W){const p=plans.get(w.dataset.pid);if(!p){if(!blBusy(w))w.remove();continue}if(w._s!==blSig(p)&&!blBusy(w))blFill(w,p)}}
+function blSave(w){clearTimeout(blT.get(w));blT.delete(w);const id=w.dataset.pid,p=plans.get(id);if(!db||!p)return;const q=k=>w.querySelector(`[data-b=${k}]`).value.trim(),k=w.querySelector('.bk').dataset.k||'',o=p.booking||{};
+ let date=q('date');if(date&&date<'2000')date=p.date||'';const bk={place:q('place'),start:o.start||'',end:o.end||'',pays:readPay(w.querySelector('.bs .pay')),link:o.link||'',addr:o.addr||'',text:o.text||'',travel:o.travel||[]};
+ if(bk.place&&bk.place!==o.place){const src=[...plans.values()].filter(x=>x.id!==id&&x.booking?.place===bk.place&&(x.kind||'')===k&&(x.booking.link||x.booking.addr)).sort((a,b)=>(b.updated||0)-(a.updated||0))[0];if(src){bk.link=bk.link||src.booking.link||'';bk.addr=bk.addr||src.booking.addr||''}}
+ const empty=!bk.place&&!bk.start&&!bk.end&&!bk.pays.length&&!bk.link&&!bk.addr&&!bk.text.trim()&&!bk.travel.length,ev=p.eventId&&findEv(p.eventId);
+ const d={date,month:date?date.slice(0,7):q('month'),kind:k,eventId:k==='행사'&&!(ev&&(date<ev.start||date>ev.end))?p.eventId||'':'',booking:empty?null:bk,updated:Date.now()};
+ const ok=blSame(w);plans.set(id,{...p,...d});if(ok)w._s=blSig(plans.get(id));return db.doc('plans/'+id).update(d).then(flash).catch(fail)}
+const blSoon=(w,ms)=>{clearTimeout(blT.get(w));blT.set(w,setTimeout(()=>blSave(w),ms))};
+const blFlush=()=>{for(const w of[...blT.keys()])blSave(w);flushItems()};
+const blEdit=ms=>e=>{if(e.target.matches('select.ir'))e.target.classList.toggle('no',!e.target.value);const r=e.target.closest('.bi[data-cat]');if(r)return soonRow(r,ms);const w=e.target.closest('.bl');if(!w)return;if(e.target.dataset.b==='date')w.querySelector('.c-when').dataset.d=e.target.value?1:0;blSoon(w,ms)};
+$('#blB').addEventListener('input',blEdit(900));$('#blB').addEventListener('change',blEdit(400));
+$('#blB').addEventListener('focusout',()=>setTimeout(()=>{if($('#blDlg').open)blSync()},300));
+$('#blB').addEventListener('focusin',e=>{
+ if(e.target.matches('.bp')){const k=e.target.closest('.bs').querySelector('.bk').dataset.k||'';$('#blPlaces').innerHTML=[...new Set([...plans.values()].filter(x=>(x.kind||'')===k).map(x=>x.booking?.place).filter(Boolean).concat(k==='스튜디오'?['RZ 스튜디오','아발론 스튜디오']:[]))].map(v=>`<option value="${esc(v)}">`).join('')}});
+$('#blB').addEventListener('click',e=>{const t=e.target,w=t.closest('.bl');if(!w)return;const st=t.closest('[data-act=stage]');if(st){e.stopPropagation();cycleStage(st.closest('.bi'));return}
+ const k=t.closest('.bk');if(k){const v=KINDS[(KINDS.indexOf(k.dataset.k||'')+1)%KINDS.length];k.dataset.k=v;k.textContent=v;w.querySelector('.c-shoot').dataset.n=0;w.querySelector('.bp').placeholder=PLACE[v];w.querySelectorAll('.bs .pa').forEach(fitPa);blSoon(w,400);return}
+ const ny=t.closest('[data-bny]');if(ny){w.querySelector('[data-b=date]').value=ny.dataset.bny;ny.remove();blSave(w);return}
+ const ad=t.closest('.badd');if(ad){ad.insertAdjacentHTML('beforebegin',blIt(plans.get(w.dataset.pid),null,'prop'));const r=ad.previousElementSibling;payUI(r.querySelector('.pay'),[],false);r.querySelectorAll('.pa').forEach(fitPa);r.querySelector('[data-k=memo]').focus();return}
+ if(t.closest('.bn'))blFlush()});
+/* Enter: 아래 플랜의 같은 칸으로 */
+$('#blB').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing||!e.target.matches('input'))return;e.preventDefault();const c=e.target.closest('[class^=c-]').className,m=e.target.matches('.pa')?'.pa':e.target.dataset.k?`[data-k=${e.target.dataset.k}]`:`[data-b=${e.target.dataset.b}]`;
+ let w=e.target.closest('.bl');do{w=w.nextElementSibling}while(w&&!(w.matches('.bl')&&w.querySelector(`.${c} ${m}`)?.offsetParent));if(w)w.querySelector(`.${c} ${m}`).focus();else e.target.blur()});
+$('#blTabs').onclick=e=>{const b=e.target.closest('[data-blc]');if(b)blCol(b.dataset.blc)};
+$('#blDlg').addEventListener('close',()=>{blFlush();render()});
 
 /* refs — Google Drive (drive.file) */
 const DRIVE='https://www.googleapis.com/drive/v3/files',DSCOPE='https://www.googleapis.com/auth/drive.file';
@@ -1128,8 +1211,9 @@ document.addEventListener('click',async e=>{if(noClick){e.preventDefault();e.sto
    toast(relay()||!(r?.by&&r.by!==me?.email)?'삭제됨':'목록에서 뺐어요 (파일은 올린 사람 드라이브에 남아 있어요)')}catch(er){fail(er)}return}
  const act=t.closest('[data-act]');
  if(act&&!act.closest('#p_items')){const a=act.dataset.act;
-  if(a==='mprev'){off--;render();return}if(a==='mnext'){off++;render();return}if(a==='mnow'){off=0;render();return}if(a==='gcSync'){gcRun();return}if(a==='evEdit'){$('#evDlg').close();openMe(curEv.slice(3));return}if(a==='newCommon'){newCommon();return}
+  if(a==='mprev'){off--;render();return}if(a==='mnext'){off++;render();return}if(a==='mnow'){off=0;render();return}if(a==='gcSync'){gcRun();return}if(a==='evEdit'){$('#evDlg').close();openMe(curEv.slice(3));return}if(a==='bulk'){e.preventDefault();openBulk();return}if(a==='newCommon'){newCommon();return}
   if(a==='arrived'){upd(act.dataset.id,{stage:'done',arr:'done',eta:''});toast('도착');return}}
+ const wp=t.closest('[data-wipe]');if(wp){askWipe(wp.dataset.wipe);return}
  const rs=t.closest('[data-restore]');if(rs){restore(rs.dataset.restore);return}
  const ad=t.closest('[data-add]');if(ad){addRow(ad.dataset.add);return}
  const it=t.closest('[data-item]');if(it){e.preventDefault();openItem(it.dataset.item);return}
@@ -1153,7 +1237,7 @@ let fs=null,groups=new Map(),gid=null,grp=null,unsubG=null,unsubs=[];
 const scoped=id=>{const base='groups/'+id+'/';return{collection:c=>fs.collection(base+c),doc:p=>fs.doc(base+p),batch:()=>fs.batch()}};
 const gate=(msg,mode)=>{$('#gate').hidden=false;$('#gateMsg').textContent=msg;$('#loginBtn').hidden=mode!=='login';$('#newGrp').hidden=mode!=='new';if(mode==='new'){$('#myMail').textContent=me?.email||'';$('#ng_name').focus()}};
 const isOwner=()=>!!grp&&grp.owner===me?.email;
-function stopData(){clearTimeout(bzT);BZ.clear();unsubs.forEach(u=>u());unsubs=[];plans.clear();items.clear();trash.clear();myEvents.clear();db=null;['psDlg','meDlg','planDlg','itemDlg','addDlg','dayDlg','evDlg','gcDlg','cfDlg','txtDlg'].forEach(i=>{if($('#'+i).open)$('#'+i).close()})}
+function stopData(){clearTimeout(bzT);BZ.clear();unsubs.forEach(u=>u());unsubs=[];plans.clear();items.clear();trash.clear();myEvents.clear();db=null;['psDlg','meDlg','planDlg','itemDlg','addDlg','dayDlg','evDlg','gcDlg','wpDlg','blDlg','txtDlg'].forEach(i=>{if($('#'+i).open)$('#'+i).close()})}
 function applyGroup(){if(!grp)return;PAY={...PAY0};for(const k of PK){const v=(grp.payers||{})[k];if(v&&String(v).trim())PAY[k]=String(v).trim()}
  document.title=grp.name||'코스 플랜';$('#gTitle').textContent=grp.name||'코스 플랜';
  const sel=$('#grpSel');sel.hidden=groups.size<2;sel.innerHTML=[...groups.values()].sort((a,b)=>(a.created||0)-(b.created||0)).map(g=>`<option value="${esc(g.id)}"${g.id===gid?' selected':''}>${esc(g.name||'그룹')}</option>`).join('');
