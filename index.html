@@ -779,7 +779,7 @@ async function gcSync(){if(gBusy)return;gBusy=true;const key=gcKey();try{
   if(gcKey()!==key)return;GC={show:old?.show??true,acct:cals.find(c=>c.p)?.id||'',cals,on,list:got.flat().filter(Boolean).sort((a,b)=>a.s+a.h<b.s+b.h?-1:1),at:Date.now()};gcSave();if(db&&bzLive(bzMine()))await bzPush(bzMine().until);render();gcUI()}finally{gBusy=false}}
 async function gcRun(){const b=$('#gcGo');b.disabled=true;try{if(!gTok||Date.now()>gExp-60000){await loadGIS();await gcToken()}await gcSync();toast(`내 구글 일정 ${GC.list.length}개를 불러왔어요`)}catch(e){console.error(e);toast(e?.message||'구글 캘린더에 연결하지 못했어요')}b.disabled=false}
 /* 플랜·개인 일정 → 구글 캘린더: 페이지가 만든 캘린더에만 씀(calendar.app.created). 다시 눌러도 같은 일정을 고침 */
-const WSCOPE='https://www.googleapis.com/auth/calendar.calendarlist.readonly https://www.googleapis.com/auth/calendar.app.created';let wTok=null,wExp=0,gwBusy=false;
+const WSCOPE='https://www.googleapis.com/auth/calendar.calendarlist.readonly https://www.googleapis.com/auth/calendar.app.created';let wTok=null,wExp=0,wAcct='',gwBusy=false;const gwNick=a=>(a||'').split('@')[0];
 const isOurs=c=>(c.description||'').includes(MARK);
 const gwOn=(k='m')=>{try{return localStorage.getItem('cos_gw_'+k)==='1'}catch{return false}};/* m 달만 정한 플랜, p 지난 촬영 */
 const gwList=()=>[...plans.values()].filter(p=>p.date?p.date>=today()||gwOn('p'):gwOn()&&p.month&&p.month>=today().slice(0,7)).sort(byWhen);
@@ -806,12 +806,15 @@ async function gwSync(cal,name,mark,g,L,P,ok,C){const keep=new Set();if(!cal){if
  for(const[id,o]of old)if(o.status!=='cancelled'&&!keep.has(id))jobs.push(async()=>{await gapi(base+'/'+id,{m:'DELETE',ok:[204,404,410]});C.del++});
  let i=0;for(const j of jobs){$('#gwGo').textContent=`${name} ${++i}/${jobs.length}`;await j()}}
 async function gwRun(){if(gwBusy||!db)return;if(!got.p)return toast('플랜을 아직 불러오는 중이에요');gwBusy=true;const B=$('#gwGo'),g0=gid,u0=me.uid;B.disabled=true;const C={n:0,u:0,del:0,same:0};try{
-  if(!wTok||Date.now()>wExp-60000){await loadGIS();await gwToken()}
-  const cals=(await gapiAll('users/me/calendarList?maxResults=250&fields=nextPageToken,items(id,description,accessRole)',{})).filter(c=>isOurs(c)&&c.accessRole==='owner'),ok=()=>gid===g0&&got.p&&me?.uid===u0;if(!ok())return;
+  /* 연결한 계정이 있으면 늘 그 계정에, 없으면 매번 고르게: 전에 쓴 계정에 몰래 들어가지 않게 */
+  if(!GC?.acct||wAcct!==GC.acct)wTok=null;if(!wTok||Date.now()>wExp-60000){await loadGIS();await gwToken()}
+  const all=await gapiAll('users/me/calendarList?maxResults=250&fields=nextPageToken,items(id,description,accessRole,primary)',{});wAcct=all.find(c=>c.primary)?.id||'';
+  if(GC?.acct&&wAcct!==GC.acct){wTok=null;throw new Error(`${gwNick(GC.acct)}에 연결돼 있는데 ${gwNick(wAcct)||'다른'} 계정을 골랐어요 — 다시 눌러 주세요`)}
+  const cals=all.filter(c=>isOurs(c)&&c.accessRole==='owner'),ok=()=>gid===g0&&got.p&&me?.uid===u0;if(!ok())return;
   await gwSync(cals.find(c=>!isPsCal(c))?.id,'코스 플랜',MARK,g0,gwList().map(p=>[gwId(p.id),gwEv(p)]),[...plans.values()].filter(p=>p.date&&p.date<today()).map(p=>[gwId(p.id),gwEv(p)]),ok,C);
   if(psGot&&ok())await gwSync(cals.find(isPsCal)?.id,'개인 일정',PSMARK,'ps',psList().map(x=>[psId(x.id),psEv(x)]),[...personal.values()].filter(x=>x.end<today()).map(x=>[psId(x.id),psEv(x)]),()=>ok()&&psGot,C);
-  toast([C.n&&`${C.n}개 넣음`,C.u&&`${C.u}개 고침`,C.del&&`${C.del}개 뺌`,C.same&&`${C.same}개 그대로`].filter(Boolean).join(' · ')||'넣을 일정이 없어요')}catch(e){console.error(e);const t=C.n+C.u+C.del;toast((t?`${t}개까지 하고 멈췄어요 — `:'')+(e?.message||'구글 캘린더에 넣지 못했어요'))}finally{gwBusy=false;B.textContent='한꺼번에 넣기';gwUI()}}
-function gwUI(){const n=psList().length;$('#gwMonth').checked=gwOn();$('#gwPast').checked=gwOn('p');$('#gwGo').disabled=gwBusy||!db;$('#gwState').textContent=`플랜 ${gwList().length}개${n?` · 개인 일정 ${n}개`:''}를 모두 넣어요.`}
+  toast((wAcct?gwNick(wAcct)+': ':'')+([C.n&&`${C.n}개 넣음`,C.u&&`${C.u}개 고침`,C.del&&`${C.del}개 뺌`,C.same&&`${C.same}개 그대로`].filter(Boolean).join(' · ')||'넣을 일정이 없어요'))}catch(e){console.error(e);const t=C.n+C.u+C.del;toast((t?`${t}개까지 하고 멈췄어요 — `:'')+(e?.message||'구글 캘린더에 넣지 못했어요'))}finally{gwBusy=false;B.textContent='한꺼번에 넣기';gwUI()}}
+function gwUI(){const n=psList().length;$('#gwMonth').checked=gwOn();$('#gwPast').checked=gwOn('p');$('#gwGo').disabled=gwBusy||!db;$('#gwState').innerHTML=`플랜 ${gwList().length}개${n?` · 개인 일정 ${n}개`:''} → <b>${GC?.acct?esc(gwNick(GC.acct)):'누르면 계정 고르기'}</b>`}
 $('#gwGo').onclick=gwRun;for(const[i,k]of[['#gwMonth','m'],['#gwPast','p']])$(i).onchange=e=>{try{localStorage.setItem('cos_gw_'+k,e.target.checked?'1':'0')}catch{}gwUI()};
 const gcWhen=()=>{const d=new Date(GC.at);return md(ymd(d))+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
 function gcUI(){gwUI();const b=bzMine(),on=bzLive(b);$('#bzState').textContent=on?`${b.name} 이름으로 공개 중 · ${bzWhen(b.until)}까지. 상대에게는 일정이 있는 날만 보여요 (${b.days.length}일).`:"상대에게 '일정 있음'만 보여요. 내용은 안 보내요.";$('#bzNew').hidden=on;$('#bzNew').style.display=on?'none':'';$('#bzOff').hidden=!on;$('#bzBox').hidden=!GC&&!on&&!personal.size;if(!$('#bzName').value&&me)$('#bzName').value=(localStorage.getItem('cos_nm_'+me.email)||me.email.split('@')[0]).slice(0,12);
