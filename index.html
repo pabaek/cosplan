@@ -363,6 +363,11 @@ details.more>div{padding-bottom:12px;display:grid;gap:10px}
 #p_refnote{min-height:110px;resize:vertical}
 #refDlg{width:min(1100px,calc(100vw - 16px))}#refDlg .dh{flex-wrap:wrap}#refDlg .db{gap:14px}
 .rv p{margin:0}.rv .inf{color:var(--mute);font-size:14px}.rv .txt{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.7;background:var(--card);border-radius:14px;padding:12px 14px}.rv a{color:var(--lav);font-weight:700;overflow-wrap:anywhere}
+.gst{--g:light-dark(#8d8792,#a7a0ad)}.rv figure.gk::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:var(--h,100%);border-radius:4px;box-shadow:inset 0 0 0 4px #8d8792;pointer-events:none}.rv figure.pk1.gk::before{inset:4px 4px auto;height:calc(var(--h) - 8px)}.rv figure.pk2.gk::before{inset:8px 8px auto;height:calc(var(--h) - 16px)}
+.ga{display:grid;gap:3px;padding:3px 4px 5px;font-size:12px;line-height:1.4}.ga>span{display:flex;align-items:start;gap:4px;border-inline-start:3px solid #8d8792;padding-inline-start:5px;overflow-wrap:anywhere}.ga>span>span{flex:1;white-space:pre-wrap}.ga b{color:var(--mute)}.ga button,.gbar button{min-height:26px;padding:0 7px;font-size:12px;border-radius:7px;flex:none}.ga .gx{background:none;color:var(--mute);padding:0 4px}.gbtn{display:flex;gap:3px}.gbtn button{flex:1;padding:0 2px;background:none;border:1.5px solid var(--line);color:var(--mute);white-space:nowrap}.gbtn button[aria-pressed=true]{background:#8d8792;border-color:#8d8792;color:#fff}.ga input{min-height:32px;padding:3px 7px;font-size:14px;border-radius:8px}
+.gbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:var(--card);border-radius:14px;padding:10px 12px;font-size:13px;color:var(--mute)}.gbar input{flex:0 1 11em;min-height:36px;font-size:15px;padding:4px 10px}.gbar button{min-height:36px;padding:0 14px;font-size:13px}.gbar p{margin:0;flex:1 1 16em}
+body.share>:is(header,main,#appBar,#note){display:none!important}body.share #refDlg{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}body.share #refDlg .dh button:not([data-refv=file]){display:none}body.share #rvB{max-width:1100px;margin-inline:auto;width:100%}
+.shr{display:grid;gap:8px;background:var(--card);border-radius:16px;padding:14px}.shr h3{font-size:18px}.shr p{margin:0;font-size:13px;color:var(--mute)}.shr label{display:flex;align-items:center;gap:8px;font-size:15px;cursor:pointer}.shr [type=checkbox]{width:20px;height:20px;min-height:0;padding:0;flex:none;accent-color:var(--lav)}
 .rv .ph{display:flex;flex-wrap:wrap;gap:3px;align-items:flex-start}.rv figure[class^=pk]{box-shadow:none}.rv figure[class^=pk]::after{content:"";position:absolute;inset:0 0 auto;height:var(--h,100%);pointer-events:none;border-radius:4px;box-shadow:inset 0 0 0 4px var(--k)}.rv figure.pk2::after{box-shadow:inset 0 0 0 4px var(--cpb),inset 0 0 0 8px var(--cneko)}.rv h3{font-size:20px;margin-top:8px;border-bottom:1.5px solid var(--line);padding-bottom:6px}.rv h3 small{color:var(--mute);font-size:14px}.rv .kb{position:absolute;top:8px;left:8px;display:flex;gap:4px;pointer-events:none}.rv .kb b{background:var(--k);color:#2b2131;font-size:12px;line-height:1.5;padding:1px 7px;border-radius:99px;white-space:nowrap}.rv figure{container-type:inline-size}@container (max-width:150px){.rv .kb b{padding:1px 5px}.rv .kb i{display:none}}.rv .kb i{font-style:normal}.rvf{display:flex;gap:6px;flex-wrap:wrap}.rvf button{min-height:36px;padding:0 14px;font-size:14px;background:var(--card);color:var(--mute);border:1.5px solid var(--line)}.rvf button[aria-pressed=true]{background:var(--k,var(--ink));border-color:var(--k,var(--ink));color:var(--card)}.rvf button[class][aria-pressed=true]{color:#2b2131}.rv figure{position:relative;margin:0;background:var(--card);border-radius:4px;overflow:hidden}.rv img{display:block;width:100%;height:auto;min-height:60px;object-fit:cover;cursor:zoom-in}.rv figcaption{padding:4px 6px 6px;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:700px){#refDlg{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}}
 .up{display:grid;place-items:center;aspect-ratio:1;border:1.5px dashed var(--line);border-radius:12px;color:var(--mute);font-size:13px;cursor:pointer;text-align:center;padding:6px}
@@ -442,8 +447,9 @@ details.more>div{padding-bottom:12px;display:grid;gap:10px}
    <div class="addrow"><button type="button" class="ghost mini" data-add="prop">+ 소품</button><button type="button" class="ghost mini" data-add="etc">+ 기타</button><div class="legend2"><div class="flowst" id="flowst"></div><span><b>⋯</b> 메모 · 구매링크 · 삭제</span></div></div>
   </section>
   <section class="box" aria-labelledby="hM" data-sec="memo"><h3 class="bt" id="hM">메모</h3><textarea id="p_memo" rows="2" aria-label="메모" placeholder="자유 메모 — 카드에 마우스를 올리면 같이 보여요"></textarea></section>
-  <details class="more" id="p_refBox"><summary><span id="p_refSum">레퍼런스</span><span class="rbtn"><button type="button" class="go" data-refv="open" aria-label="촬영용으로 보기"><i>촬영용으로 </i>보기</button><button type="button" class="ghost" data-refv="link" aria-label="링크 복사">링크<i> 복사</i></button><button type="button" class="ghost" data-refv="file" aria-label="PDF로 저장">PDF<i>로 저장</i></button></span></summary><div>
+  <details class="more" id="p_refBox"><summary><span id="p_refSum">레퍼런스</span><span class="rbtn"><button type="button" class="go" data-refv="open" aria-label="촬영용으로 보기"><i>촬영용으로 </i>보기</button><button type="button" class="ghost" data-refv="link" aria-label="링크 공유">링크<i> 공유</i></button><button type="button" class="ghost" data-refv="file" aria-label="PDF로 저장">PDF<i>로 저장</i></button></span></summary><div>
    <label>글<textarea id="p_refnote" placeholder="포즈, 구도, 조명처럼 촬영할 때 볼 내용. 링크도 여러 개 적을 수 있어요"></textarea></label>
+   <button type="button" class="ghost mini" id="p_gst" data-refv="open" hidden></button>
    <div class="refs" id="p_refs"></div>
    <p class="hint" id="p_quota"></p>
    <label>레퍼런스 모음 링크 (드라이브·핀터레스트 등)<input id="p_reflink" type="url" placeholder="https://"></label>
@@ -500,7 +506,7 @@ details.more>div{padding-bottom:12px;display:grid;gap:10px}
 </dialog>
 <datalist id="routes"></datalist>
 
-<dialog id="refDlg" aria-labelledby="rvT"><div class="dh"><h2 id="rvT"></h2><div class="rbtn"><button type="button" class="ghost" data-refv="link">링크 복사</button><button type="button" class="ghost" data-refv="file">PDF로 저장</button><button type="button" class="ghost" data-close="refDlg">닫기</button></div></div><div class="db rv" id="rvB"></div></dialog>
+<dialog id="refDlg" aria-labelledby="rvT"><div class="dh"><h2 id="rvT"></h2><div class="rbtn"><button type="button" class="ghost" data-refv="link">링크 공유</button><button type="button" class="ghost" data-refv="file">PDF로 저장</button><button type="button" class="ghost" data-close="refDlg">닫기</button></div></div><div class="db rv" id="rvB"></div></dialog>
 <dialog id="lb" aria-label="레퍼런스 크게 보기"><img id="lbImg" alt="레퍼런스"><button type="button" data-close="lb">닫기</button></dialog>
 <dialog id="psDlg" aria-labelledby="psT">
  <div class="dh"><div><h2 id="psT">개인 일정</h2><span class="w">나한테만 보여요</span></div><button type="button" class="ghost" data-close="psDlg">닫기</button></div>
@@ -529,6 +535,7 @@ details.more>div{padding-bottom:12px;display:grid;gap:10px}
    <button type="button" class="go" id="gwGo">한꺼번에 넣기</button></div>
   <div class="row" style="justify-content:flex-end"><button type="button" class="ghost" id="gcOff" hidden>연결 끊기</button><button type="button" class="go" id="gcGo">구글 캘린더 연결</button></div></div>
 </dialog>
+<dialog id="shDlg" aria-labelledby="shT"><div class="dh"><h2 id="shT">링크 공유</h2><button type="button" class="ghost" data-close="shDlg">닫기</button></div><div class="db" id="shB"></div></dialog>
 <dialog id="colDlg" aria-labelledby="coT"><div class="dh"><h2 id="coT">색 바꾸기</h2><button type="button" class="ghost" data-close="colDlg">닫기</button></div><div class="db" id="colB"></div></dialog>
 <dialog id="grpDlg" aria-labelledby="gdT">
  <div class="dh"><h2 id="gdT">그룹 설정</h2><button type="button" class="ghost" data-close="grpDlg">닫기</button></div>
@@ -935,7 +942,7 @@ async function dropTo(id,t){const p=plans.get(id);if(!p||!db)return;let data;
  try{await db.doc('plans/'+id).update({...data,updated:Date.now()});toast(`${label(p)} → ${data.date?md(data.date):data.month?ymLabel(data.month)+' 미정':'미정'}`)}catch(er){plans.set(id,{...p,...before});render();fail(er)}}
 
 /* ---------- other tabs ---------- */
-const getP=id=>plans.get(id)||trash.get(id);
+const getP=id=>(SHAREID&&id==='share'?SH?.p:0)||plans.get(id)||trash.get(id);
 const pname=id=>{const p=getP(id);return p?esc(label(p))+(trash.has(id)?' (폐기)':''):'공통'};
 const openLink=x=>`data-${x.planId&&plans.has(x.planId)?'plan':'item'}="${esc(x.planId&&plans.has(x.planId)?x.planId:x.id)}"`;
 function vArrive(){const L=[...items.values()].filter(x=>stageOf(x)==='ship').sort((a,b)=>(a.eta||'9')<(b.eta||'9')?-1:1);
@@ -991,7 +998,7 @@ function openPlan(id){const p=plans.get(id);if(!p)return;hidePop();curPlan=id;sE
  payUI($('#s_pay'),paysOf(b),false);$$('#s_pay .pa').forEach(fitPa);$('#s_link').value=b.link||'';$('#s_addr').value=b.addr||'';$('#s_text').value=b.text||'';tEdit=false;lEdit=false;aEdit=false;
  $('#p_title').value=p.title||'';$('#p_work').value=p.work||'';$('#p_short').value=p.short||'';$('#p_memo').value=p.memo||'';$('#p_reflink').value=p.refLink||'';$('#p_refnote').value=p.refNote||'';
  $('#hEdit').hidden=true;$('#hView').hidden=false;$('#p_refBox').open=false;openX.clear();
- syncShoot();renderPlanLive(true);quota();$('#planDlg').showModal();$('#planDlg .db').scrollTop=0;$('#planDlg').scrollTop=0}
+ syncShoot();renderPlanLive(true);quota();gWatch(p);gNote();$('#planDlg').showModal();$('#planDlg .db').scrollTop=0;$('#planDlg').scrollTop=0}
 /* 두 달 넘게 지난 날짜면 연도를 잘못 적었을 수 있어 다음 해 날짜를 제안 */
 const nextYr=d=>{if(!d||(new Date(today()+'T12:00')-new Date(d+'T12:00'))/864e5<=60)return '';const n=(+d.slice(0,4)+1)+d.slice(4);return n>=today()&&!isNaN(new Date(n+'T12:00'))?n:''};
 $('#s_yrHint').onclick=e=>{const b=e.target.closest('[data-ny]');if(!b)return;$('#s_date').value=b.dataset.ny;syncShoot();soon(150)};
@@ -1084,6 +1091,7 @@ function askWipe(id){const p=trash.get(id);if(!p)return;wipeId=id;const s=pstat(
 $('#wpNo').onclick=()=>$('#wpDlg').close();
 $('#wpYes').onclick=async()=>{const id=wipeId,at=db,p=trash.get(id);$('#wpDlg').close();if(!at||!p)return toast('이미 되살렸거나 지운 플랜이에요');
  const R=refsOf(p);try{const b=fs.batch();for(const x of itemsOf(id))b.delete(at.doc('items/'+x.id));b.delete(at.doc('plans/'+id));await b.commit();
+  if(p.share?.id)(async()=>{const a=await fs.collection('shares/'+p.share.id+'/adds').get(),c=fs.batch();a.docs.slice(0,400).forEach(d=>c.delete(fs.doc('shares/'+p.share.id+'/adds/'+d.id)));c.delete(fs.doc('shares/'+p.share.id));await c.commit()})().catch(er=>console.error('share',er));
   for(const r of R)if(relay())relayCall({action:'delete',id:r.id}).catch(()=>{});else if(driveReady())dfetch(`${DRIVE}/${encodeURIComponent(r.id)}`,{method:'DELETE'}).catch(()=>{});
   toast('완전히 삭제했어요')}catch(er){fail(er)}};
 async function restore(id){if(!db)return;try{await db.doc('plans/'+id).update({trashed:false,updated:Date.now()});toast('되살렸어요')}catch(er){fail(er)}}
@@ -1277,10 +1285,63 @@ function refBody(p,src,f){const R=refsOf(p),C=p.refCap||{},u=safeUrl(p.refLink),
  (()=>{const G=refGroups(p);G.push(G.shift());const many=G.length>1;return G.map(g=>{const L=f?g.L.filter(r=>picksOf(p,r.id).includes(f)):g.L;return L.length?(many?`<h3>${esc(g.id?g.n||'이름 없음':'그 외')} <small>${L.length}장</small></h3>`:'')+`<div class="ph">${L.map(r=>{const K=picksOf(p,r.id);return `<figure class="${K.length>1?'pk2':K.length?'pk1 k-'+K[0]:''}"><img src="${esc(src(r.id))}" alt="레퍼런스" referrerpolicy="no-referrer" data-zoom="${esc(r.id)}">${K.length?`<span class="kb">${K.map(k=>`<b class="k-${k}">★<i> ${esc(PAY[k])}</i></b>`).join('')}</span>`:''}${C[r.id]?`<figcaption>${linkify(C[r.id])}</figcaption>`:''}</figure>`}).join('')}</div>`:''}).join('')})()+(R.length||p.refNote||u?'':'<p class="inf">아직 레퍼런스가 없어요</p>')}
 let refId='';const rHash=()=>{const m=location.hash.match(/^#ref=([\w-]+)(?:&g=([\w-]+))?/);return m&&{p:m[1],g:m[2]||''}};
 const refUrl=id=>location.origin+location.pathname+'#ref='+id+'&g='+gid;
+/* ---------- 레퍼런스 공유 · 게스트 ----------
+   shares/{sid} = {gid,on,add,j}: j는 공개해도 되는 것만 담은 사본(JSON). 비용·메모·사진사·다른 플랜은 넣지 않음
+   shares/{sid}/adds/{id} = {n 닉네임,k 종류,r 사진 id,t 글,d 사진,h 취소용 해시,at}. 게스트는 추가만 */
+const SHAREID=(location.hash.match(/^#share=([\w-]{16,40})$/)||[])[1]||'';let SH=null,gAdds=[],gUn=null,gSid='';
+addEventListener('hashchange',()=>{const v=(location.hash.match(/^#share=([\w-]{16,40})$/)||[])[1]||'';if(v!==SHAREID)location.reload()});
+const shUrl=id=>location.origin+location.pathname+'#share='+id;
+function pubOf(p){const R=refsOf(p),b=p.booking||{},ev=p.eventId&&findEv(p.eventId),pick=o=>Object.fromEntries(R.filter(r=>o?.[r.id]!==undefined).map(r=>[r.id,o[r.id]]));
+ return{title:p.title||'',work:p.work||'',kind:p.kind||'',date:p.date||'',month:p.month||'',booking:{place:b.place||ev?.name||'',start:b.start||'',end:b.end||'',addr:b.addr||''},refs:R.map(r=>({id:r.id,t:r.t||0})),refCap:pick(p.refCap),refTag:pick(p.refTag),refOrd:pick(p.refOrd),refPick:Object.fromEntries(PICK.map(k=>[k,pick(p.refPick?.[k])])),refGrp:refGrps(p),refNote:p.refNote||'',refLink:p.refLink||'',names:Object.fromEntries(PICK.map(k=>[k,PAY[k]])),col:Object.fromEntries(PICK.map(k=>[k,colOf(k)]))}}
+/* 공유를 켠 플랜이 바뀌면 사본도 맞춤. 폐기한 플랜은 잠시 닫음 */
+const shPub=new Map();let shT=null;
+const shDoc=p=>({gid,on:!!p.share.on&&plans.has(p.id),add:!!p.share.add,j:JSON.stringify(pubOf(p))});
+async function shareOne(p){const id=p.share.id,d=shDoc(p),k=JSON.stringify(d);if(shPub.get(id)===k)return;if(!shPub.has(id)&&!shareOne.force){const o=await fs.doc('shares/'+id).get().then(x=>x.exists?x.data():null).catch(()=>null);if(o&&JSON.stringify({gid:o.gid,on:o.on,add:o.add,j:o.j})===k){shPub.set(id,k);return}}
+ shPub.set(id,k);try{await fs.doc('shares/'+id).set(d)}catch(er){shPub.delete(id);throw er}}
+function shareSync(){if(SHAREID)return;clearTimeout(shT);shT=setTimeout(()=>{if(!db||!got.p)return;for(const p of[...plans.values(),...trash.values()])if(p.share?.id)shareOne(p).catch(er=>console.error('share',er))},700)}
+let shPid='';
+function drawShare(){const p=plans.get(shPid);if(!p)return;const h=p.share||{};$('#shB').innerHTML=`<section class="shr"><h3>게스트 링크</h3><p>로그인하지 않은 사람도 이 레퍼런스만 볼 수 있어요. 날짜·장소·글·사진이 보이고, 비용·메모·사진사 연락처는 안 보여요.</p>
+ <label><input type="checkbox" data-shon${h.on?' checked':''}>공유 켜기</label>${h.on?`<label><input type="checkbox" data-shadd${h.add?' checked':''}>게스트가 픽·한마디·사진을 더할 수 있게</label><p>더한 것은 회색으로 보이고, 원본은 바뀌지 않아요. 링크를 가진 사람은 누구나 볼 수 있으니 다 쓰면 꺼 주세요.</p><button type="button" class="go" data-shcopy="g">게스트 링크 복사</button>`:''}</section>
+ <section class="shr"><h3>우리끼리 링크</h3><p>로그인한 그룹 멤버만 열 수 있어요.</p><button type="button" class="ghost" data-shcopy="m">멤버용 링크 복사</button></section>`}
+function openShareDlg(id){shPid=id;drawShare();$('#shDlg').showModal()}
+const rnd=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>'abcdefghijkmnpqrstuvwxyz23456789'[x&31]).join('');
+$('#shB').addEventListener('change',async e=>{const p=plans.get(shPid),t=e.target;if(!db||!p)return;const h={id:p.share?.id||rnd(24),on:!!p.share?.on,add:!!p.share?.add};if('shon'in t.dataset)h.on=t.checked;else if('shadd'in t.dataset)h.add=t.checked;else return;
+ const old=p.share||null;p.share=h;t.disabled=true;try{shPub.delete(h.id);shareOne.force=true;await shareOne(p);await db.doc('plans/'+p.id).update({share:h,updated:Date.now()});toast('shon'in t.dataset?(h.on?'공유를 켰어요 · 링크를 복사해 보내 주세요':'공유를 껐어요 · 링크가 더 이상 열리지 않아요'):h.add?'게스트가 더할 수 있어요':'게스트는 보기만 할 수 있어요');gWatch(p)}catch(er){p.share=old;fail(er)}finally{shareOne.force=false;drawShare()}});
+$('#shB').addEventListener('click',async e=>{const k=e.target.closest('[data-shcopy]')?.dataset.shcopy;if(!k)return;const u=k==='g'?shUrl(plans.get(shPid)?.share?.id):refUrl(shPid);try{await navigator.clipboard.writeText(u);toast(k==='g'?'게스트 링크 복사됨 · 로그인 없이 열려요':'링크 복사됨 · 그룹 멤버만 열 수 있어요')}catch{prompt('이 링크를 복사해 주세요',u)}});
+/* 더한 것 받아 보기 (멤버·게스트 공통) */
+function gWatch(p){const id=SHAREID||(p?.share?.id&&p.share.on?p.share.id:'');if(id===gSid)return;gUn?.();gUn=null;gSid=id;gAdds=[];if(!id)return;gUn=fs.collection('shares/'+id+'/adds').onSnapshot(s=>{gAdds=s.docs.map(d=>({...d.data(),id:d.id})).filter(x=>!x.x).sort((a,b)=>(a.at||0)-(b.at||0));if($('#refDlg').open)drawRef();gNote()},er=>console.error('adds',er))}
+function gNote(){const e=$('#p_gst');if(e){e.hidden=!gAdds.length||SHAREID;e.textContent=`게스트가 더한 것 ${gAdds.length}개 보기`}}
+const gMine=()=>{try{return JSON.parse(localStorage.getItem('cos_g')||'{}')}catch{return{}}},gSave=(id,v)=>{const m=gMine();if(v)m[id]=v;else delete m[id];try{localStorage.setItem('cos_g',JSON.stringify(m))}catch{}};
+let gNick='';try{gNick=localStorage.getItem('cos_gn')||''}catch{}
+function guestDeco(p,B){const can=!!SHAREID&&!!SH?.add,mem=!SHAREID&&!!db,M=gMine(),by=(id,k)=>gAdds.filter(x=>x.r===id&&x.k===k),x1=x=>(mem&&x.k!=='pick'?`<button type="button" class="go" data-gin="${esc(x.id)}">가져오기</button>`:'')+(mem||M[x.id]?`<button type="button" class="gx" data-gdelx="${esc(x.id)}" aria-label="지우기">✕</button>`:'');
+ for(const f of B.querySelectorAll('.ph figure')){const id=f.querySelector('img').dataset.zoom,K=by(id,'pick'),T=by(id,'cap');if(K.length)f.classList.add('gk');const mine=K.find(x=>M[x.id]);
+  const h=K.filter(x=>!can||x!==mine).map(x=>`<span><span>★ <b>${esc(x.n)}</b></span>${x1(x)}</span>`).join('')+T.map(x=>`<span><span><b>${esc(x.n)}</b> ${linkify(x.t)}</span>${x1(x)}</span>`).join('')+(can?`<div class="gbtn"><button type="button" data-gpick="${esc(id)}" aria-pressed="${!!mine}">★ 픽</button><button type="button" data-gcap="${esc(id)}">한마디</button></div>`:'');if(h)f.insertAdjacentHTML('beforeend',`<div class="ga">${h}</div>`)}
+ const P=gAdds.filter(x=>x.k==='photo'&&/^data:image\/(jpeg|png|webp);base64,/.test(x.d));if(P.length)B.insertAdjacentHTML('beforeend',`<h3>게스트가 더한 사진 <small>${P.length}장</small></h3><div class="ph">${P.map(x=>`<figure class="gk"><img src="${esc(x.d)}" alt="게스트가 더한 사진" data-zoom="g:${esc(x.id)}"><div class="ga"><span><span><b>${esc(x.n)}</b>${x.t?' '+linkify(x.t):''}</span>${x1(x)}</span></div></figure>`).join('')}</div>`);
+ if(can)B.insertAdjacentHTML('afterbegin',`<div class="gbar"><input type="text" id="gNick" maxlength="20" placeholder="닉네임" aria-label="닉네임" value="${esc(gNick)}"><button type="button" class="go" data-gphoto>+ 사진 더하기</button><input type="file" id="gFile" accept="image/*" multiple hidden><p>마음에 드는 사진에 ★ 픽을 누르거나 한마디를 남겨 주세요. 회색으로 표시돼요.</p></div>`)}
+const gHex=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+async function gAdd(o){const s=rnd(32),ref=fs.collection('shares/'+SHAREID+'/adds').doc();gSave(ref.id,s);try{await ref.set({n:gNick,k:o.k,r:o.r||'',t:(o.t||'').slice(0,300),d:o.d||'',h:await gHex(s),at:Date.now()});return true}catch(er){gSave(ref.id,'');console.error(er);toast(er?.code==='permission-denied'?'지금은 더할 수 없어요 · 공유한 사람에게 물어봐 주세요':'저장하지 못했어요 · 잠시 후 다시 해 주세요');return false}}
+const gCheck=()=>{const v=($('#gNick')?.value||'').trim().slice(0,20);if(v){gNick=v;try{localStorage.setItem('cos_gn',v)}catch{}return true}$('#refDlg').scrollTo?.(0,0);$('#gNick')?.focus();toast('먼저 닉네임을 적어 주세요');return false};
+/* 게스트 사진은 문서 안에 담으므로 400KB 아래로 줄임 */
+async function gShrink(f){const b=await createImageBitmap(f);for(const[m,q]of[[1300,.8],[1100,.72],[900,.65],[700,.55]]){const k=Math.min(1,m/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(b,0,0,c.width,c.height);const d=c.toDataURL('image/jpeg',q);if(d.length<390000)return d}throw new Error('사진이 너무 커요')}
+async function gDrop(x){if(!SHAREID)return fs.doc(`shares/${gSid}/adds/${x.id}`).delete();const s=gMine()[x.id];if(!s)return;await fs.doc(`shares/${gSid}/adds/${x.id}`).update({s,x:true});gSave(x.id,'')}
+$('#rvB').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset,find=i=>gAdds.find(x=>x.id===i);
+ if(D.gpick){const M=gMine(),m=gAdds.find(x=>x.k==='pick'&&x.r===D.gpick&&M[x.id]);if(m)return gDrop(m).catch(fail);if(gCheck())gAdd({k:'pick',r:D.gpick});return}
+ if(D.gcap){if(!gCheck())return;const g=b.closest('.ga');g.insertAdjacentHTML('beforeend',`<input type="text" data-gsay="${esc(D.gcap)}" maxlength="300" placeholder="적고 Enter" aria-label="한마디">`);b.disabled=true;g.lastElementChild.focus();return}
+ if('gphoto'in D){if(gCheck())$('#gFile').click();return}
+ if(D.gdelx){const x=find(D.gdelx);if(!x)return;if(!SHAREID&&!b.classList.contains('arm')){b.classList.add('arm');b.textContent='삭제?';setTimeout(()=>{b.classList.remove('arm');b.textContent='✕'},3000);return}gDrop(x).catch(fail);return}
+ if(D.gin){const x=find(D.gin),p=plans.get(refId);if(!x||!p)return;b.disabled=true;try{if(x.k==='photo'){if(!relay()&&!driveReady()){await driveConnect();b.disabled=false;toast('드라이브 연결됨 · 가져오기를 한 번 더 눌러 주세요');return}toast('드라이브로 가져오는 중');const id=await addRef(refId,await(await fetch(x.d)).blob(),`${label(p)}_${x.n}_${Date.now()}.jpg`.replace(/[\\/]/g,' '));await db.doc('plans/'+refId).update({['refCap.'+id]:x.t||x.n+' 추천'})}
+   else{const o=plans.get(refId).refCap?.[x.r]||'';await db.doc('plans/'+refId).update({['refCap.'+x.r]:(o?o+'\n':'')+x.n+': '+x.t,updated:Date.now()})}await gDrop(x);toast('원본에 넣었어요')}catch(er){b.disabled=false;fail(er)}}});
+$('#rvB').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.matches('input[type=text]')){e.preventDefault();e.target.blur()}});
+$('#rvB').addEventListener('focusout',e=>{const t=e.target,r=t.dataset?.gsay;if(t.id==='gNick'){gNick=t.value.trim().slice(0,20);try{localStorage.setItem('cos_gn',gNick)}catch{}}if(r&&!t._d){t._d=1;const v=t.value.trim(),B=$('#rvB');(v?gAdd({k:'cap',r,t:v}):Promise.resolve()).then(()=>{B._h='';drawRef()})}else if(t.matches?.('input[type=text]'))setTimeout(drawRef,250)});
+$('#rvB').addEventListener('change',async e=>{if(e.target.id!=='gFile')return;const F=[...e.target.files].slice(0,10);let n=0;for(const f of F){toast(`사진 더하는 중 ${++n}/${F.length}`);try{if(!await gAdd({k:'photo',d:await gShrink(f)}))return}catch(er){console.error(er);toast('이 사진은 넣을 수 없어요')}}if(F.length)toast('사진을 더했어요')});
+/* 게스트 화면: 로그인 없이 이 레퍼런스만 */
+function startShare(){document.body.classList.add('share');gate('불러오는 중…','none');const off=()=>{gUn?.();gUn=null;gSid='';SH=null;if($('#refDlg').open)$('#refDlg').close();gate('공유가 꺼졌거나 없는 링크예요. 보내 준 사람에게 확인해 주세요.','none')};
+ fs.doc('shares/'+SHAREID).onSnapshot(d=>{if(!d.exists||!d.data().on)return off();let v;try{v=JSON.parse(d.data().j)}catch{return off()}SH={add:!!d.data().add,p:{...v,id:'share'}};for(const k of PICK)PAY[k]=v.names?.[k]||PAY0[k];grp={owner:'-',colors:v.col||{}};applyCol();document.title=refTitle(SH.p);$('#gate').hidden=true;if(!$('#refDlg').open)openRef('share');else{gWatch();drawRef()}},er=>{console.error(er);off()})}
+$('#refDlg').addEventListener('cancel',e=>{if(SHAREID)e.preventDefault()});
 let rvF='';function drawRef(){const p=getP(refId);if(!p)return;const N=k=>refsOf(p).filter(r=>picksOf(p,r.id).includes(k)).length,K=PICK.filter(N);if(!K.includes(rvF))rvF='';
- const h=(K.length?`<div class="rvf"><button type="button" data-rvf="" aria-pressed="${!rvF}">전체 ${refsOf(p).length}</button>${K.map(k=>`<button type="button" class="k-${k}" data-rvf="${k}" aria-pressed="${rvF===k}">★ ${esc(PAY[k])} 픽 ${N(k)}</button>`).join('')}</div>`:'')+refBody(p,i=>thumb(i,1600),rvF),B=$('#rvB');$('#rvT').textContent=refTitle(p);if(B._h!==h){B._h=h;B.innerHTML=h}layRef()}
+ const h=(K.length?`<div class="rvf"><button type="button" data-rvf="" aria-pressed="${!rvF}">전체 ${refsOf(p).length}</button>${K.map(k=>`<button type="button" class="k-${k}" data-rvf="${k}" aria-pressed="${rvF===k}">★ ${esc(PAY[k])} 픽 ${N(k)}</button>`).join('')}</div>`:'')+refBody(p,i=>thumb(i,1600),rvF),B=$('#rvB'),hk=h+JSON.stringify([gAdds.map(x=>x.id+(x.x?1:0)),SH?.add,SH?SHAREID:0]);$('#rvT').textContent=refTitle(p);if(B.contains(document.activeElement)&&document.activeElement.matches('input[type=text]'))return;if(B._h!==hk){B._h=hk;B.innerHTML=h;guestDeco(p,B)}layRef()}
 $('#rvB').addEventListener('click',e=>{const b=e.target.closest('[data-rvf]');if(b){rvF=b.dataset.rvf;drawRef()}});
-function openRef(id){refId=id;rvF='';drawRef();if(!$('#refDlg').open)$('#refDlg').showModal();layRef();$('#refDlg').scrollTop=0}
+function openRef(id){refId=id;rvF='';gWatch(getP(id));drawRef();if(!$('#refDlg').open)$('#refDlg').showModal();layRef();$('#refDlg').scrollTop=0}
 function refSync(){const h=rHash();if(h&&!$('#refDlg').open){if(getP(h.p))openRef(h.p);else if(got.p){rClear();toast('그 플랜의 레퍼런스를 찾을 수 없어요')}}else if($('#refDlg').open)drawRef()}
 const rClear=()=>{if(rHash())history.replaceState(null,'',location.pathname+location.search)};
 $('#refDlg').addEventListener('close',rClear);addEventListener('hashchange',()=>{if(db)refSync()});
@@ -1334,7 +1395,7 @@ async function refFile(id){const p=getP(id);if(!p||refFile.on)return;refFile.on=
  const a=document.createElement('a');a.href=URL.createObjectURL(D.blob());a.download=t.replace(/[^\p{L}\p{N} ._-]/gu,' ').replace(/ +/g,' ').trim()+' 레퍼런스.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),20000);
  toast(bad?`저장했어요 · 사진 ${bad}장은 못 불러왔어요`:'PDF로 저장했어요')}catch(er){fail(er)}finally{refFile.on=false}}
 document.addEventListener('click',async e=>{const v=e.target.closest('[data-refv]')?.dataset.refv;if(!v)return;e.preventDefault();const id=e.target.closest('#refDlg')?refId:curPlan;if(saveT)savePlan();
- if(v==='open')openRef(id);else if(v==='file')refFile(id);else try{await navigator.clipboard.writeText(refUrl(id));toast('링크 복사됨 · 그룹 멤버만 열 수 있어요')}catch{prompt('이 링크를 복사해 주세요',refUrl(id))}});
+ if(v==='open')openRef(id);else if(v==='file')refFile(id);else openShareDlg(id)});
 function quota(){$('#p_quota').textContent=relay()?"누가 올리든 그룹 저장소(만든 사람 드라이브)의 '코스 플랜 레퍼런스' 폴더에 플랜별로 저장돼요 · 올릴 때 자동으로 줄여서 저장":"올린 사람 구글 드라이브의 '코스 플랜 레퍼런스' 폴더에 플랜별로 저장돼요 · 올릴 때 자동으로 줄여서 저장"}
 async function shrink(f){if(f.type==='image/gif'||f.type==='image/svg+xml')return f;try{const bm=await createImageBitmap(f);const k=Math.min(1,1800/Math.max(bm.width,bm.height));
  if(k===1&&f.size<600000&&/jpeg|png|webp/.test(f.type))return f;const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
@@ -1377,7 +1438,7 @@ async function upd(id,data){if(!db)return;const d={};for(const[k,v]of Object.ent
 document.addEventListener('click',async e=>{if(noClick){e.preventDefault();e.stopPropagation();return}const t=e.target;
  const tb=t.closest('[data-tab]');if(tb){tab=tb.dataset.tab;$$('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b===tb));render();return}
  const cl=t.closest('[data-close]');if(cl){$('#'+cl.dataset.close).close();return}
- const zm=t.closest('[data-zoom]');if(zm){$('#lbImg').src=thumb(zm.dataset.zoom,2000);$('#lb').showModal();return}
+ const zm=t.closest('[data-zoom]');if(zm){$('#lbImg').src=zm.dataset.zoom.startsWith('g:')?zm.src:thumb(zm.dataset.zoom,2000);$('#lb').showModal();return}
  const dr=t.closest('[data-delref]');if(dr){if(!dr.classList.contains('arm')){dr.classList.add('arm');dr.textContent='삭제?';setTimeout(()=>{dr.classList.remove('arm');dr.textContent='✕'},3000);return}
   const id=dr.dataset.delref,p=plans.get(curPlan),r=refsOf(p).find(x=>x.id===id);try{await db.doc('plans/'+curPlan).update({refs:FV().arrayRemove(r),updated:Date.now()});
    if(relay())relayCall({action:'delete',id}).catch(()=>{});else if(driveReady())dfetch(`${DRIVE}/${encodeURIComponent(id)}`,{method:'DELETE'}).catch(()=>{});
@@ -1425,7 +1486,7 @@ $('#appNo').onclick=()=>appHide(14);$('#appBtn').onclick=()=>{$('#acct').classLi
 if('serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{});
 const gate=(msg,mode)=>{$('#gate').hidden=false;$('#gateMsg').textContent=msg;$('#loginBtn').hidden=mode!=='login';$('#newGrp').hidden=mode!=='new';if(mode==='new'){$('#myMail').textContent=me?.email||'';$('#ng_name').focus()}};
 const isOwner=()=>!!grp&&grp.owner===me?.email;
-function stopData(){clearTimeout(bzT);BZ.clear();unsubs.forEach(u=>u());unsubs=[];plans.clear();items.clear();trash.clear();myEvents.clear();db=null;['psDlg','meDlg','planDlg','itemDlg','addDlg','dayDlg','evDlg','gcDlg','wpDlg','blDlg','txtDlg','refDlg','colDlg'].forEach(i=>{if($('#'+i).open)$('#'+i).close()})}
+function stopData(){clearTimeout(bzT);BZ.clear();unsubs.forEach(u=>u());unsubs=[];plans.clear();items.clear();trash.clear();myEvents.clear();db=null;['psDlg','meDlg','planDlg','itemDlg','addDlg','dayDlg','evDlg','gcDlg','wpDlg','blDlg','txtDlg','refDlg','colDlg','shDlg'].forEach(i=>{if($('#'+i).open)$('#'+i).close()})}
 /* 사람별 색: 모임통장은 누구나, 나머지는 본인 것만 바꿈. 그룹을 만든 계정이 결제자 1, 초대된 계정이 결제자 2 */
 const COL={rose:['분홍','#ec86aa'],coral:['산호','#f08f87'],peach:['살구','#f0a972'],lemon:['레몬','#e5c86e'],lime:['연두','#afcf76'],mint:['민트','#6acaa7'],aqua:['물빛','#6bc8d3'],sky:['하늘','#69b7e9'],blue:['파랑','#809be6'],lav:['라벤더','#ab94e7'],orchid:['연보라','#d692d9'],gray:['회보라','#aaa0b3']},COL0={pool:'mint',pb:'rose',neko:'lav'};
 const colOf=k=>COL[grp?.colors?.[k]]?grp.colors[k]:COL0[k],colHex=k=>COL[colOf(k)][1],myPk=()=>isOwner()?'pb':'neko';
@@ -1433,13 +1494,13 @@ const applyCol=()=>{for(const k of PK)document.documentElement.style.setProperty
 function drawCol(){$('#colB').innerHTML=PK.map(k=>{const can=k==='pool'||k===myPk();return `<section class="cr y-${k}"><h3><i></i>${esc(PAY[k])}<small>${k==='pool'?'둘 다 바꿀 수 있어요':can?'내 색':'본인만 바꿀 수 있어요'}</small></h3>${can?`<div class="sw">${Object.keys(COL).map(c=>{const u=PK.find(x=>x!==k&&colOf(x)===c),on=colOf(k)===c;return `<button type="button" style="--s:${COL[c][1]}" data-col="${k}:${c}" aria-pressed="${on}" aria-label="${COL[c][0]}${u?' ('+esc(PAY[u])+' 사용 중)':''}" title="${COL[c][0]}${u?' · '+esc(PAY[u])+' 사용 중':''}"${u?' disabled':''}>${on?'✓':u?esc([...PAY[u]][0]):''}</button>`}).join('')}</div>`:''}</section>`}).join('')}
 document.addEventListener('click',e=>{if(e.target.closest('[data-colopen]')&&grp){e.preventDefault();drawCol();$('#colDlg').showModal();return}
  const b=e.target.closest('[data-col]');if(!b||!grp)return;const[k,c]=b.dataset.col.split(':');if(k!=='pool'&&k!==myPk())return;if(PK.some(x=>x!==k&&colOf(x)===c))return;const id=gid;grp.colors={...grp.colors,[k]:c};applyCol();drawCol();$(`[data-col="${k}:${c}"]`)?.focus();fs.doc('groups/'+id).update({['colors.'+k]:c}).catch(fail)});
-function applyGroup(){if(!grp)return;applyCol();if($('#colDlg').open)drawCol();PAY={...PAY0};for(const k of PK){const v=(grp.payers||{})[k];if(v&&String(v).trim())PAY[k]=String(v).trim()}
+function applyGroup(){if(!grp)return;applyCol();shareSync();if($('#colDlg').open)drawCol();PAY={...PAY0};for(const k of PK){const v=(grp.payers||{})[k];if(v&&String(v).trim())PAY[k]=String(v).trim()}
  document.title=grp.name||'코스 플랜';$('#gTitle').textContent=grp.name||'코스 플랜';
  const sel=$('#grpSel');sel.hidden=groups.size<2;sel.innerHTML=[...groups.values()].sort((a,b)=>(a.created||0)-(b.created||0)).map(g=>`<option value="${esc(g.id)}"${g.id===gid?' selected':''}>${esc(g.name||'그룹')}</option>`).join('');
  render();if($('#grpDlg').open)renderGrpDlg()}
 function startData(){unsubs.forEach(u=>u());got={p:false,i:false};note('불러오는 중…');clearTimeout(timer);
  timer=setTimeout(()=>{if(!(got.p&&got.i))note('데이터에 아직 연결되지 않았어요. 인터넷 연결을 확인해 주세요.')},10000);
- const sub=(col,map,key)=>db.collection(col).onSnapshot({includeMetadataChanges:true},s=>{map.clear();if(col==='plans')trash.clear();s.docs.forEach(d=>{const v={...d.data(),id:d.id};(col==='plans'&&v.trashed?trash:map).set(d.id,v)});if(!s.metadata.fromCache)got[key]=true;if(got.p&&got.i){clearTimeout(timer);note('')}render();if(col==='plans')refSync()},
+ const sub=(col,map,key)=>db.collection(col).onSnapshot({includeMetadataChanges:true},s=>{map.clear();if(col==='plans')trash.clear();s.docs.forEach(d=>{const v={...d.data(),id:d.id};(col==='plans'&&v.trashed?trash:map).set(d.id,v)});if(!s.metadata.fromCache)got[key]=true;if(got.p&&got.i){clearTimeout(timer);note('')}render();if(col==='plans'){refSync();shareSync()}},
   er=>{clearTimeout(timer);console.error(er);note(er?.code==='permission-denied'?'이 그룹의 데이터에 접근할 수 없어요 (멤버인지 확인).':'데이터를 불러오지 못했어요.')});
  unsubs=[sub('plans',plans,'p'),sub('items',items,'i'),sub('myEvents',myEvents,'e'),bzSub()];checkLegacy()}
 function openGroup(id){if(gid===id&&db){grp=groups.get(id);applyGroup();return}stopData();gid=id;grp=groups.get(id);try{localStorage.setItem('cos_gid',id)}catch{}
@@ -1483,7 +1544,7 @@ else{
  const login=()=>auth.signInWithPopup(prov).then(r=>{const t=r.credential?.accessToken;if(t)setTok(t,3500)}).catch(er=>{console.error(er);if(er?.code!=='auth/popup-closed-by-user'&&er?.code!=='auth/cancelled-popup-request')toast('로그인 실패: '+(er?.code||''))});
  $('#loginBtn').onclick=login;$('#gateOut').onclick=()=>auth.signOut().then(login);
  $('#outBtn').onclick=async()=>{if(bzMine())try{await Promise.race([bzStop(),new Promise(z=>setTimeout(z,3000))])}catch{}try{sessionStorage.removeItem('cos_dt')}catch{}dTok=null;gcForget();auth.signOut()};
- auth.onAuthStateChanged(u=>{unsubG?.();unsubG=null;unsubP?.();unsubP=null;personal.clear();stopData();gid=null;grp=null;groups.clear();
+ if(SHAREID)startShare();else auth.onAuthStateChanged(u=>{unsubG?.();unsubG=null;unsubP?.();unsubP=null;personal.clear();stopData();gid=null;grp=null;groups.clear();
   if(!u){me=null;GC=null;gTok=null;wTok=null;gate('구글 계정으로 로그인해 주세요.','login');return}
   me=u;gcLoad();psSub();$('#meMail').textContent=u.email;$('#gate').hidden=true;note('불러오는 중…');watchGroups()})}
 
