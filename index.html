@@ -66,14 +66,15 @@ button.up{background:none;font-weight:400;border-radius:12px;min-height:0;width:
 header{background:var(--pinkbg);padding:18px 16px 0}
 .wrap{max-width:1240px;margin:0 auto}
 header h1{font-size:clamp(30px,4.5vw,44px);color:var(--pink)}
-.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:12px;margin:14px 0}
+.quick{margin:14px 0}
 .qbox{background:var(--card);border-radius:18px;padding:12px 14px;display:grid;gap:8px;align-content:start}
 .qbox h2{font-size:19px}
 .qrow{display:flex;gap:8px}.qrow>input,.qrow>select{flex:1}
 .qplan{display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr) minmax(0,8.5em) auto;gap:8px}
-@media(max-width:560px){.qplan{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.qplan #qp_title{grid-column:1/-1;order:-1}}
-.prev{font-size:14px;color:var(--mute);min-height:1.5em;margin:0}
-.prev b{color:var(--pink)}
+@media(max-width:560px){.qplan{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.qplan #qp_title{grid-column:1/-1;order:-1}.qplan .go{grid-column:1/-1}}
+.prev{font-size:14px;color:var(--mute);margin:0}
+.top{display:flex;align-items:center;gap:8px}.top h1{flex:1;overflow-wrap:anywhere}
+#qpOpen,#moreBtn{display:none}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin:0 0 14px}
 .fig{background:var(--card);border-radius:14px;padding:8px 12px}
 .fig span{display:block;font-size:13px;color:var(--mute)}
@@ -84,28 +85,29 @@ nav button{background:none;border-radius:14px 14px 0 0;color:var(--mute);flex:no
 nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
 #note{margin:0;padding:10px 16px;text-align:center;background:var(--warnbg);color:var(--warn);font-size:14px}
 #note:empty{display:none}
+@media(max-width:700px){
+header{padding:10px 12px 0}
+header .wrap{display:flex;flex-direction:column}.top{order:-1}
+header h1{font-size:26px}
+#qpOpen,#moreBtn{display:block;flex:none;min-height:44px}#qpOpen{padding:0 14px;font-size:15px}
+#moreBtn{width:44px;padding:0;background:var(--card);color:var(--mute);font-size:20px;line-height:1}
+.acct{display:none;justify-content:flex-start}.acct.open{display:flex;margin:8px 0 0}.acct button{min-height:40px;padding:0 12px;font-size:13px}
+.quick{display:none;margin:10px 0 0}.quick.open{display:block}
+.figs{display:flex;gap:6px;overflow-x:auto;margin:10px -12px 6px;padding:0 12px;scrollbar-width:none}.figs::-webkit-scrollbar{display:none}
+.fig{flex:none;display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:10px}.fig:last-child{order:-1}
+.fig span{font-size:12px}.fig b{font-size:14px;white-space:nowrap}
+nav button{padding:0 13px}
+}
 </style>
 <div id="gate"><div style="width:min(420px,100%)"><h1>코스 플랜</h1><p id="gateMsg">구글 계정으로 로그인해 주세요.</p><button type="button" class="go" id="loginBtn">Google로 로그인</button><form id="newGrp" hidden autocomplete="off" style="display:grid;gap:10px;text-align:start"><label>그룹 이름<input id="ng_name" placeholder="예: 파백 × 네코"></label><button class="go" type="submit">새 그룹 만들기</button><p class="hint" style="line-height:1.7">초대를 기다리는 중이면, 초대할 사람에게 이 이메일을 알려 주세요: <b id="myMail"></b><br>초대되면 이 화면이 자동으로 바뀌어요.</p><button type="button" class="ghost" id="gateOut">다른 계정으로 로그인</button></form></div></div>
 <header><div class="wrap">
  <div class="acct" id="acct"><select id="grpSel" aria-label="그룹 전환" hidden style="width:auto;min-height:32px;padding:2px 8px;font-size:13px"></select><button type="button" id="grpBtn">그룹 설정</button><span id="meMail"></span><button type="button" id="legBtn" class="leg" hidden></button><button type="button" id="expBtn">백업 받기</button><button type="button" id="impBtn">백업 불러오기</button><input type="file" id="impFile" accept="application/json,.json" hidden><button type="button" id="outBtn">로그아웃</button></div>
- <h1 id="gTitle">코스 플랜</h1>
+ <div class="top"><h1 id="gTitle">코스 플랜</h1><button type="button" class="go" id="qpOpen" aria-expanded="false" aria-controls="qp">+ 플랜 추가</button><button type="button" id="moreBtn" aria-expanded="false" aria-controls="acct" aria-label="설정·백업·로그아웃">⋯</button></div>
  <div class="quick">
   <form class="qbox" id="qp" autocomplete="off">
    <h2>플랜 추가</h2>
    <div class="qplan"><input id="qp_work" aria-label="장르" placeholder="장르 (선택)"><input id="qp_title" aria-label="캐릭터·플랜 이름" placeholder="캐릭터 · 플랜 이름 (필수)"><select id="qp_month" aria-label="예정 월"></select><button class="go" type="submit">추가</button></div>
    <p class="prev">예정 월을 안 고르면 '미정'으로 들어가요. 날짜는 달력에서 카드를 끌어다 놓으면 돼요.</p>
-  </form>
-  <form class="qbox" id="qx" autocomplete="off">
-   <h2>빠른 지출 기록</h2>
-   <div class="pay" id="qx_pay"></div>
-   <div class="seg" role="radiogroup" aria-label="분류">
-    <label><input type="radio" name="qx_cat" value="costume">의상</label><label><input type="radio" name="qx_cat" value="wig">가발</label><label><input type="radio" name="qx_cat" value="prop">소품</label><label><input type="radio" name="qx_cat" value="etc">기타</label>
-   </div>
-   <div id="qx_more" hidden style="display:grid;gap:8px">
-    <div class="qrow"><select id="qx_plan" aria-label="어느 플랜"></select><button class="go" type="submit">기록</button></div>
-    <input id="qx_route" aria-label="경로·샵" placeholder="경로 · 샵 (선택)" list="routes">
-   </div>
-   <p class="prev" id="qx_prev">금액 → 분류 → 플랜. 결제 칸을 누르면 결제 주체가 바뀌어요.</p>
   </form>
  </div>
  <div class="figs" id="figs"></div>
@@ -154,7 +156,13 @@ body.dnd .calbar [data-act=mprev],body.dnd .calbar [data-act=mnext]{border-color
 .undated h2{font-size:22px;margin-bottom:6px}
 .undated.none{display:none}body.dnd .undated.none{display:block}
 .hidden-note{font-size:13px;color:var(--mute);margin:0 0 10px}
-@media(max-width:700px){.grid{gap:2px}.day{min-height:64px;padding:2px}.chip{font-size:12px;padding:3px 4px;word-break:break-all}.day .chip i{display:none}.dn{font-size:12px}.month{padding:10px}}
+@media(max-width:700px){.grid{gap:2px}.day{min-height:64px;padding:2px}.chip{font-size:12px;padding:3px 4px;word-break:break-all}.day .chip i{display:none}.dn{font-size:12px}.month{padding:10px}
+main{padding:6px 10px 60px;display:flex;flex-direction:column}.hidden-note{order:1;margin:0}
+.calbar{padding:6px 0;margin-bottom:4px;gap:6px;justify-content:flex-start}.calbar .row{width:100%}.calbar .row button{flex:1;min-height:40px;padding:0 6px;font-size:14px}
+.legend{flex-wrap:nowrap;overflow-x:auto;width:100%;white-space:nowrap;font-size:12px;gap:10px;scrollbar-width:none}.legend::-webkit-scrollbar{display:none}.legend span{flex:none}
+.undated{padding:8px 10px;margin-bottom:10px;border-radius:16px}.undated h2{font-size:17px}
+.undated .tbd{flex-wrap:nowrap;overflow-x:auto;padding:5px 6px;min-height:46px}.undated .tbd .chip{flex:none;white-space:nowrap}
+.month h2{font-size:22px;margin-bottom:6px}.month{margin-bottom:12px}}
 #pop{position:fixed;z-index:20;width:min(300px,92vw);background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px #3a103040;pointer-events:none;font-size:14px}
 </style>
 <main id="view"></main>
@@ -505,35 +513,18 @@ function renderFigs(){const t=totals();const q=[...plans.values()].filter(needBo
 function monthOpts(sel,from=0,to=12){const base=thisYM();const L=[];for(let k=from;k<=to;k++)L.push(addM(base,k));if(sel&&!L.includes(sel))L.push(sel);L.sort();
  return `<option value="">미정</option>`+L.map(m=>`<option value="${m}" ${m===sel?'selected':''}>${ymLabel(m)}</option>`).join('')}
 $('#qp_month').innerHTML=monthOpts('');
+const narrow=()=>matchMedia('(max-width:700px)').matches;
+function openAdd(on){document.querySelector('.quick').classList.toggle('open',on);const b=$('#qpOpen');b.setAttribute('aria-expanded',on);b.textContent=on?'닫기':'+ 플랜 추가';if(on)$('#qp_title').focus()}
+$('#qpOpen').onclick=()=>openAdd($('#qpOpen').getAttribute('aria-expanded')!=='true');
+$('#moreBtn').onclick=()=>{const on=$('#acct').classList.toggle('open');$('#moreBtn').setAttribute('aria-expanded',on)};
 $('#qp').addEventListener('submit',async e=>{e.preventDefault();if(!db)return toast('아직 연결되지 않았어요');
  const title=$('#qp_title').value.trim();if(!title){toast('캐릭터·플랜 이름을 적어 주세요');$('#qp_title').focus();return}
  const month=$('#qp_month').value,now=Date.now();
  try{await db.collection('plans').doc().set({title,work:$('#qp_work').value.trim(),short:'',month,date:'',kind:'',memo:'',refs:[],refLink:'',booking:null,created:now,updated:now});
-  toast(`${title} 추가됨 · ${month?ymLabel(month):'미정'}`);$('#qp_title').value='';$('#qp_title').focus();
+  toast(`${title} 추가됨 · ${month?ymLabel(month):'미정'}`);$('#qp_title').value='';if(narrow())openAdd(false);else $('#qp_title').focus();
   if(month){const k=monthsBetween(thisYM(),month);if(k<off||k>off+2){off=Math.max(0,k);render()}}}catch(er){fail(er)}});
 
-/* quick expense */
-payUI($('#qx_pay'),[],true);
-function qxPlanOpts(){const sel=$('#qx_plan');if(document.activeElement===sel)return;const cat=document.querySelector('input[name=qx_cat]:checked')?.value;if(!cat)return;const keep=sel.value;
- const act=[...plans.values()].filter(p=>!isDone(p)).sort(byWhen);const has=p=>itemsOf(p.id).some(x=>x.cat===cat&&stageOf(x)!=='none');
- const o=p=>`<option value="${esc(p.id)}">${esc(label(p))} · ${p.date?md(p.date):p.month?(+p.month.slice(5))+'월':'미정'}</option>`;
- const no=act.filter(p=>!has(p)),yes=act.filter(has);
- sel.innerHTML=(no.length?`<optgroup label="아직 ${CAT[cat]} 없음">${no.map(o).join('')}</optgroup>`:'')+(yes.length?`<optgroup label="이미 ${CAT[cat]} 있음">${yes.map(o).join('')}</optgroup>`:'')+`<option value="">공통 (플랜 없음)</option>`;
- if(keep&&[...sel.options].some(x=>x.value===keep))sel.value=keep;$('#routes').innerHTML=(ROUTES[cat]||[]).map(r=>`<option value="${esc(r)}">`).join('');qxPrev()}
-function qxPrev(){const a=sumP(readPay($('#qx_pay'))),cat=document.querySelector('input[name=qx_cat]:checked')?.value,pid=$('#qx_plan').value;
- $('#qx_more').hidden=!cat;
- $('#qx_prev').innerHTML=!a?'금액 → 분류 → 플랜. 결제 칸을 누르면 '+PK.map(k=>PAY[k]).join('·')+'가 바뀌어요.':!cat?`<b>${won(a)}</b> · 분류를 골라 주세요`:`<b>${won(a)}</b> · ${CAT[cat]} → ${esc(pid&&plans.get(pid)?label(plans.get(pid)):'공통')} · 배송 중으로 기록`}
-$('#qx').addEventListener('input',qxPrev);
-$('#qx').addEventListener('change',e=>{if(e.target.name==='qx_cat')qxPlanOpts();qxPrev()});
 function newItem(o){const now=Date.now();const pays=o.pays||[];return{planId:o.planId||'',cat:o.cat,name:CAT[o.cat],route:o.route||'',link:'',memo:'',pays,cost:sumP(pays),payer:pays[0]?.payer||'pool',date:today(),stage:o.stage||'none',eta:'',sale:{state:'plan',price:0,ship:'',paid:false,pool:false},created:now,updated:now}}
-$('#qx').addEventListener('submit',async e=>{e.preventDefault();if(!db)return toast('아직 연결되지 않았어요');
- const pays=readPay($('#qx_pay')),cat=document.querySelector('input[name=qx_cat]:checked')?.value;if(!pays.length)return toast('금액을 적어 주세요');if(!cat)return toast('분류를 골라 주세요');
- const pid=$('#qx_plan').value;
- try{const ph=pid?itemsOf(pid).find(x=>x.cat===cat&&stageOf(x)==='none'&&!sumP(paysOf(x))):null;
-  if(ph)await db.doc('items/'+ph.id).update({pays,cost:sumP(pays),payer:pays[0].payer,route:$('#qx_route').value.trim()||ph.route||'',stage:'ship',date:today(),updated:Date.now()});
-  else await db.collection('items').doc().set(newItem({planId:pid,cat,pays,route:$('#qx_route').value.trim(),stage:'ship'}));
-  toast(`${pid&&plans.get(pid)?label(plans.get(pid)):'공통'} ${CAT[cat]} ${won(sumP(pays))} · 배송 중`);payUI($('#qx_pay'),[],true);$('#qx_route').value='';$$('input[name=qx_cat]').forEach(r=>r.checked=false);qxPrev();$('#qx_pay .pa').focus()}catch(er){fail(er)}});
-
 /* ---------- calendar ---------- */
 function chip(p){const nb=needBook(p),b=p.booking||{};const sub=p.date?[b.start?esc(b.start)+'~'+esc(b.end||''):'',esc(b.place||'')].filter(Boolean).join(' · '):'';
  return `<button type="button" class="chip ${status(p)}${nb?' q':''}" data-pid="${esc(p.id)}" data-plan="${esc(p.id)}">${nb?'<i aria-label="미정">?</i>':''}<span>${esc(label(p))}${sub?`<small class="ct">${sub}</small>`:''}</span></button>`}
@@ -615,10 +606,11 @@ function vCost(){const t=totals();const cats={costume:0,wig:0,prop:0,etc:0,studi
  ${ks.length?`<div class="scroll"><table class="stack"><thead><tr><th>월</th><th class="n">${PAY.pool}</th><th class="n">${PAY.pb}</th><th class="n">${PAY.neko}</th><th class="n">합계</th></tr></thead><tbody>${mrow('지금까지 총계',tot,'totrow')}${ks.map(k=>mrow(k==='날짜 없음'?k:ymLabel(k),M[k])).join('')}</tbody></table></div>`:'<div class="empty">아직 기록이 없어요</div>'}
  <div class="flow" style="margin-top:14px"><div><span>판매 대금 → ${PAY.pool}</span><b style="color:var(--mint)">+${won(t.backPool)}</b></div><div><span>${PAY.pool} 순지출</span><b>${won(t.pool-t.backPool)}</b></div><div><span>회수 예정</span><b>${won(t.backPlan)}</b></div></div></div>
  <div class="sec"><h2>플랜별 비용</h2><p>돈이 들어간 플랜만 보여요. 순비용 = 총 비용 − 받은 판매 대금.</p>${rows.length||com.L.length?`<div class="scroll"><table class="stack"><thead><tr><th>플랜</th><th class="n">총 비용</th><th class="n">회수</th><th class="n">순비용</th></tr></thead><tbody>${rows.map(({p,s})=>tr(esc(label(p))+(trash.has(p.id)?' <small style="color:var(--mute)">(폐기)</small>':isDone(p)?' <small style="color:var(--mute)">(끝)</small>':''),s,trash.has(p.id)?'':p.id)).join('')}${com.L.length?tr('공통 (플랜 없음)',com):''}</tbody></table></div>`:'<div class="empty">아직 기록이 없어요</div>'}
- ${com.L.length?`<h3 style="font-size:18px;margin:16px 0 6px">공통 지출</h3><div class="scroll"><table class="stack"><thead><tr><th>분류</th><th>경로·샵</th><th class="n">금액</th><th>결제</th><th>상태</th></tr></thead><tbody>${com.L.map(x=>`<tr data-item="${esc(x.id)}"><td>${CAT[x.cat]}</td><td>${esc(x.route||'')}</td><td class="n">${won(sumP(paysOf(x)))}</td><td>${payTags(paysOf(x))}</td><td>${STW[stageOf(x)]}</td></tr>`).join('')}</tbody></table></div>`:''}</div>
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:18px 0 6px"><h3 style="font-size:18px">공통 지출</h3><button type="button" class="mini" data-act="newCommon">+ 공통 지출 추가</button></div>
+ ${com.L.length?`<div class="scroll"><table class="stack"><thead><tr><th>분류</th><th>경로·샵</th><th class="n">금액</th><th>결제</th><th>상태</th></tr></thead><tbody>${com.L.map(x=>`<tr data-item="${esc(x.id)}"><td>${CAT[x.cat]}</td><td>${esc(x.route||'')}</td><td class="n">${won(sumP(paysOf(x)))}</td><td>${payTags(paysOf(x))}</td><td>${STW[stageOf(x)]}</td></tr>`).join('')}</tbody></table></div>`:'<p style="margin:0">렌즈·실핀처럼 특정 플랜에 안 묶이는 지출을 여기에 적어요.</p>'}</div>
  <div class="sec"><h2>분류별</h2>${Object.keys(CL).map(k=>`<div class="rowbar"><span>${CL[k]}</span><div><i style="width:${cats[k]/mx*100}%"></i></div><b>${won(cats[k])}</b></div>`).join('')}</div>`}
 function render(force){if(drag?.on&&!force)return;const a=document.activeElement;if(!force&&a&&a.closest&&a.closest('#view')&&a.matches('input,select')){pending=true;return}pending=false;
- renderFigs();qxPlanOpts();$('#view').innerHTML={cal:vCal,arrive:vArrive,sales:vSales,cost:vCost}[tab]();if(popFor&&!document.contains(popFor))hidePop();
+ renderFigs();$('#view').innerHTML={cal:vCal,arrive:vArrive,sales:vSales,cost:vCost}[tab]();if(popFor&&!document.contains(popFor))hidePop();
  if(drag?.on){const n=document.querySelector(`.chip[data-pid="${CSS.escape(drag.id)}"]`);if(n){drag.el=n;n.classList.add('dragging')}drag.tgt=null}
  if($('#planDlg').open)renderPlanLive()}
 document.addEventListener('focusout',()=>setTimeout(()=>{if(pending)render()},50));
@@ -806,12 +798,16 @@ document.addEventListener('change',async e=>{if(e.target.id!=='p_up')return;cons
 
 /* ---------- item dialog (공통 지출) ---------- */
 function planOptions(sel){return `<option value="">공통 (플랜 없음)</option>`+(sel&&trash.has(sel)?`<option value="${esc(sel)}" selected>${esc(label(trash.get(sel)))} (폐기)</option>`:'')+[...plans.values()].sort(byWhen).map(p=>`<option value="${esc(p.id)}" ${p.id===sel?'selected':''}>${esc(label(p))}${isDone(p)?' (끝)':''}</option>`).join('')}
-function openItem(id){const x=items.get(id);if(!x)return;if(x.planId&&plans.has(x.planId))return openPlan(x.planId);curItem=id;
+const itemRoutes=()=>$('#routes').innerHTML=(ROUTES[$('#i_cat').value]||[]).map(v=>`<option value="${esc(v)}">`).join('');
+$('#i_cat').addEventListener('change',itemRoutes);
+function newCommon(){if(!db)return toast('아직 연결되지 않았어요');curItem=null;$('#idT').textContent='공통 지출 추가';$('#i_cat').value='etc';itemRoutes();$('#i_plan').innerHTML=planOptions('');$('#i_route').value='';$('#i_date').value=today();$('#i_stage').value='done';
+ payUI($('#i_pay'),[],false);$('#i_memo').value='';$('#i_del').hidden=true;$('#itemDlg').showModal();$('#i_pay .pa').focus()}
+function openItem(id){const x=items.get(id);if(!x)return;if(x.planId&&plans.has(x.planId))return openPlan(x.planId);curItem=id;$('#idT').textContent='공통 지출';$('#i_del').hidden=false;
  $('#i_cat').value=x.cat||'etc';$('#i_plan').innerHTML=planOptions(x.planId||'');$('#i_route').value=x.route||'';$('#i_date').value=x.date||today();$('#i_stage').value=stageOf(x);
  payUI($('#i_pay'),paysOf(x),false);$('#i_memo').value=x.memo||'';resetDel($('#i_del'),'삭제');$('#itemDlg').showModal()}
-$('#i_save').onclick=async()=>{if(!db)return;const pays=readPay($('#i_pay')),st=$('#i_stage').value;
+$('#i_save').onclick=async()=>{if(!db)return;const pays=readPay($('#i_pay')),st=$('#i_stage').value;if(!curItem&&!pays.length){toast('금액을 적어 주세요');$('#i_pay .pa').focus();return}
  const d={planId:$('#i_plan').value,cat:$('#i_cat').value,route:$('#i_route').value.trim(),pays,cost:sumP(pays),payer:pays[0]?.payer||'pool',date:$('#i_date').value,stage:st,arr:['done','sell','keep'].includes(st)?'done':'ship',memo:$('#i_memo').value.trim(),updated:Date.now()};
- try{await db.doc('items/'+curItem).update(d);$('#itemDlg').close();toast('저장됨')}catch(e){fail(e)}};
+ try{if(curItem)await db.doc('items/'+curItem).update(d);else await db.collection('items').doc().set({...newItem({cat:d.cat}),...d});$('#itemDlg').close();toast(curItem?'저장됨':'공통 지출 추가됨')}catch(e){fail(e)}};
 $('#i_del').onclick=async e=>{if(!armed(e.currentTarget,'정말 삭제 — 한 번 더'))return;try{await db.doc('items/'+curItem).delete();$('#itemDlg').close();toast('삭제됨')}catch(er){fail(er)}};
 
 /* ---------- events ---------- */
@@ -829,7 +825,7 @@ document.addEventListener('click',async e=>{if(noClick){e.preventDefault();e.sto
    toast(relay()||!(r?.by&&r.by!==me?.email)?'삭제됨':'목록에서 뺐어요 (파일은 올린 사람 드라이브에 남아 있어요)')}catch(er){fail(er)}return}
  const act=t.closest('[data-act]');
  if(act&&!act.closest('#p_items')){const a=act.dataset.act;
-  if(a==='mprev'){off--;render();return}if(a==='mnext'){off++;render();return}if(a==='mnow'){off=0;render();return}
+  if(a==='mprev'){off--;render();return}if(a==='mnext'){off++;render();return}if(a==='mnow'){off=0;render();return}if(a==='newCommon'){newCommon();return}
   if(a==='arrived'){upd(act.dataset.id,{stage:'done',arr:'done',eta:''});toast('도착');return}}
  const rs=t.closest('[data-restore]');if(rs){restore(rs.dataset.restore);return}
  const ad=t.closest('[data-add]');if(ad){addRow(ad.dataset.add);return}
@@ -854,7 +850,7 @@ function stopData(){unsubs.forEach(u=>u());unsubs=[];plans.clear();items.clear()
 function applyGroup(){if(!grp)return;PAY={...PAY0};for(const k of PK){const v=(grp.payers||{})[k];if(v&&String(v).trim())PAY[k]=String(v).trim()}
  document.title=grp.name||'코스 플랜';$('#gTitle').textContent=grp.name||'코스 플랜';
  const sel=$('#grpSel');sel.hidden=groups.size<2;sel.innerHTML=[...groups.values()].sort((a,b)=>(a.created||0)-(b.created||0)).map(g=>`<option value="${esc(g.id)}"${g.id===gid?' selected':''}>${esc(g.name||'그룹')}</option>`).join('');
- qxPrev();render();if($('#grpDlg').open)renderGrpDlg()}
+ render();if($('#grpDlg').open)renderGrpDlg()}
 function startData(){unsubs.forEach(u=>u());got={p:false,i:false};note('불러오는 중…');clearTimeout(timer);
  timer=setTimeout(()=>{if(!(got.p&&got.i))note('데이터에 아직 연결되지 않았어요. 인터넷 연결을 확인해 주세요.')},10000);
  const sub=(col,map,key)=>db.collection(col).onSnapshot({includeMetadataChanges:true},s=>{map.clear();if(col==='plans')trash.clear();s.docs.forEach(d=>{const v={...d.data(),id:d.id};(col==='plans'&&v.trashed?trash:map).set(d.id,v)});if(!s.metadata.fromCache)got[key]=true;if(got.p&&got.i){clearTimeout(timer);note('')}render()},
