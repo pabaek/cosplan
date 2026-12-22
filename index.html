@@ -679,13 +679,13 @@ function gcLoad(){gTok=null;gExp=0;try{GC=JSON.parse(localStorage.getItem(gcKey(
  if(GC&&gTok&&Date.now()-GC.at>600000)gcSync().catch(e=>console.error(e))}
 function gcForget(){GC=null;gTok=null;wTok=null;gcSave();try{sessionStorage.removeItem('cos_gt')}catch{}}
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-/* 한시 공개: 날짜 목록만 그룹에 저장. 제목·시간·장소는 보내지 않음 */
+/* 한시 공개: 날짜 목록만 그룹에 저장. 제목·시간·장소는 보내지 않음. 구글 휴일·생일(f)은 내 일정이 아니라서 뺌 */
 let BZ=new Map(),bzT=0;const bzId=()=>me.email.replace(/[^\w.@+-]/g,'_'),bzMine=()=>me?BZ.get(bzId()):null;
 const bzLive=b=>b&&b.until>Date.now();
 const bzOn=k=>me?[...BZ.values()].filter(b=>b.id!==bzId()&&bzLive(b)&&(b.days||[]).includes(k)).map(b=>({name:String(b.name||'멤버').slice(0,12)})):[];
 /* 다른 기기에서 구글 일정까지 공개 중이면 그 날짜는 남기고 개인 일정만 더함 */
 const bzMerge=async()=>{const b=bzMine(),n=bzDays(),days=GC?n:[...new Set([...(b.days||[]),...n])].sort();if(days.join()!==(b.days||[]).join())await db.doc('busy/'+bzId()).update({days})};
-function bzDays(){const a=today(),S=new Set();for(const x of[...(GC?.list||[]),...[...personal.values()].map(x=>({s:x.start,e:x.end}))]){const d=new Date((x.s>a?x.s:a)+'T12:00');for(let i=0;i<370&&ymd(d)<=x.e;i++){S.add(ymd(d));d.setDate(d.getDate()+1)}}return[...S].sort()}
+function bzDays(){const a=today(),S=new Set();for(const x of[...(GC?.list||[]).filter(x=>!x.f),...[...personal.values()].map(x=>({s:x.start,e:x.end}))]){const d=new Date((x.s>a?x.s:a)+'T12:00');for(let i=0;i<370&&ymd(d)<=x.e;i++){S.add(ymd(d));d.setDate(d.getDate()+1)}}return[...S].sort()}
 function bzSub(){BZ.clear();const at=db;return at.collection('busy').onSnapshot(s=>{BZ.clear();s.docs.forEach(d=>BZ.set(d.id,{...d.data(),id:d.id}));bzTick();if($('#gcDlg').open)gcUI()},e=>console.error('busy',e))}
 function bzTick(){clearTimeout(bzT);if(!db)return;const now=Date.now();let nx=0;for(const[id,b]of BZ){if(bzLive(b)){nx=nx?Math.min(nx,b.until):b.until}else{BZ.delete(id);db.doc('busy/'+id).delete().catch(()=>{})}}
  if(nx)bzT=setTimeout(()=>{bzTick();if($('#gcDlg').open)gcUI()},Math.min(nx-now+500,3600000));render()}
@@ -695,7 +695,7 @@ const bzWhen=t=>{const d=new Date(t);return md(ymd(d))+' '+pad(d.getHours())+':'
 const gcOn=k=>GC&&GC.show?GC.list.filter(x=>k>=x.s&&k<=x.e):[];
 const gcTime=(x,k)=>x.h&&x.s===k?x.h+' ':'';
 function gcCells(k){const L=gcOn(k);return L.slice(0,2).map(x=>`<div class="gce" title="${esc(x.t)} (나만 보임)"><span class="gh">${esc(gcTime(x,k))}</span>${esc(x.t)}</div>`).join('')+(L.length>2?`<div class="gce">+${L.length-2}</div>`:'')+bzOn(k).map(b=>`<div class="gce bz" title="${esc(b.name)} 일정 있음">${esc(b.name)}<span class="gh"> 일정 있음</span></div>`).join('')}
-const gcRows=k=>gcOn(k).map(x=>`<div class="dl" style="cursor:default"><b>${esc(x.t)}</b><small>내 구글 일정${x.h&&x.s===k?' · '+esc(x.h):''} · 나만 보임</small></div>`).join('')+bzOn(k).map(b=>`<div class="dl" style="cursor:default"><b>${esc(b.name)}</b><small>일정 있음</small></div>`).join('');
+const gcRows=k=>gcOn(k).map(x=>`<div class="dl" style="cursor:default"><b>${esc(x.t)}</b><small>${x.f?esc(x.f):`내 구글 일정${x.h&&x.s===k?' · '+esc(x.h):''} · 나만 보임`}</small></div>`).join('')+bzOn(k).map(b=>`<div class="dl" style="cursor:default"><b>${esc(b.name)}</b><small>일정 있음</small></div>`).join('');
 function gcToken(){return new Promise((res,rej)=>{const g=window.google?.accounts?.oauth2;if(!g)return rej(new Error('구글 연결 준비가 안 됐어요 — 새로고침 후 다시'));
  g.initTokenClient({client_id:COSPLAN.googleClientId,scope:GSCOPE,include_granted_scopes:false,callback:r=>{if(r.error)return rej(new Error('구글 연결을 취소했어요'));
   if(!g.hasGrantedAllScopes(r,...GSCOPE.split(' ')))return rej(new Error('캘린더 보기 권한을 모두 체크해 주세요'));
@@ -710,9 +710,9 @@ function gcPick(v){if(v.status==='cancelled'||v.eventType==='workingLocation'||(
 async function gcSync(){if(gBusy)return;gBusy=true;const key=gcKey();try{
   const cals=(await gapiAll('users/me/calendarList?maxResults=250&fields=nextPageToken,items(id,summary,summaryOverride,primary,description)')).filter(c=>!isOurs(c)).map(c=>({id:c.id,n:c.summaryOverride||c.summary||c.id,p:!!c.primary}));
   const old=GC,on=old?old.on.filter(i=>cals.some(c=>c.id===i)):cals.filter(c=>c.p).map(c=>c.id);
-  const n=new Date(),q=new URLSearchParams({singleEvents:'true',orderBy:'startTime',maxResults:'2500',timeMin:new Date(n.getFullYear(),n.getMonth()-2,1).toISOString(),timeMax:new Date(n.getFullYear()+1,n.getMonth()+1,1).toISOString(),fields:'nextPageToken,items(summary,description,status,eventType,start,end,attendees(self,responseStatus))'});
-  const got=await Promise.all(on.map(i=>gapiAll('calendars/'+encodeURIComponent(i)+'/events?'+q)));
-  if(gcKey()!==key)return;GC={show:old?.show??true,acct:cals.find(c=>c.p)?.id||'',cals,on,list:got.flat().map(gcPick).filter(Boolean).sort((a,b)=>a.s+a.h<b.s+b.h?-1:1),at:Date.now()};gcSave();if(db&&bzLive(bzMine()))await bzPush(bzMine().until);render();gcUI()}finally{gBusy=false}}
+  const n=new Date(),q=new URLSearchParams({singleEvents:'true',orderBy:'startTime',maxResults:'2500',timeMin:new Date(n.getFullYear(),n.getMonth()-2,1).toISOString(),timeMax:new Date(n.getFullYear()+1,n.getMonth()+1,1).toISOString(),fields:'nextPageToken,items(summary,description,status,eventType,birthdayProperties(type),start,end,attendees(self,responseStatus))'});
+  const got=await Promise.all(on.map(async i=>{const h=i.includes('#holiday@');return(await gapiAll('calendars/'+encodeURIComponent(i)+'/events?'+q)).map(v=>{const x=gcPick(v);if(x&&h)x.f='휴일';else if(x&&v.eventType==='birthday'){x.f='생일';if(v.birthdayProperties?.type==='self'||/^생일 축하합니다|^happy birthday!?$/i.test(x.t))x.t='내 생일'}return x})}));
+  if(gcKey()!==key)return;GC={show:old?.show??true,acct:cals.find(c=>c.p)?.id||'',cals,on,list:got.flat().filter(Boolean).sort((a,b)=>a.s+a.h<b.s+b.h?-1:1),at:Date.now()};gcSave();if(db&&bzLive(bzMine()))await bzPush(bzMine().until);render();gcUI()}finally{gBusy=false}}
 async function gcRun(){const b=$('#gcGo');b.disabled=true;try{if(!gTok||Date.now()>gExp-60000){await loadGIS();await gcToken()}await gcSync();toast(`내 구글 일정 ${GC.list.length}개를 불러왔어요`)}catch(e){console.error(e);toast(e?.message||'구글 캘린더에 연결하지 못했어요')}b.disabled=false}
 /* 플랜·개인 일정 → 구글 캘린더: 페이지가 만든 캘린더에만 씀(calendar.app.created). 다시 눌러도 같은 일정을 고침 */
 const WSCOPE='https://www.googleapis.com/auth/calendar.calendarlist.readonly https://www.googleapis.com/auth/calendar.app.created';let wTok=null,wExp=0,gwBusy=false;
