@@ -94,7 +94,7 @@ nav button{padding:0 13px}
 </style>
 <div id="gate"><div style="width:min(420px,100%)"><h1>코스 플랜</h1><p id="gateMsg">구글 계정으로 로그인해 주세요.</p><button type="button" class="go" id="loginBtn">Google로 로그인</button><form id="newGrp" hidden autocomplete="off" style="display:grid;gap:10px;text-align:start"><label>그룹 이름<input id="ng_name" placeholder="예: 파백 × 네코"></label><button class="go" type="submit">새 그룹 만들기</button><p class="hint" style="line-height:1.7">초대를 기다리는 중이면, 초대할 사람에게 이 이메일을 알려 주세요: <b id="myMail"></b><br>초대되면 이 화면이 자동으로 바뀌어요.</p><button type="button" class="ghost" id="gateOut">다른 계정으로 로그인</button></form></div></div>
 <header><div class="wrap">
- <div class="acct" id="acct"><select id="grpSel" aria-label="그룹 전환" hidden style="width:auto;min-height:32px;padding:2px 8px;font-size:13px"></select><button type="button" id="grpBtn">그룹 설정</button><span id="meMail"></span><button type="button" id="legBtn" class="leg" hidden></button><button type="button" id="expBtn">백업 받기</button><button type="button" id="impBtn">백업 불러오기</button><input type="file" id="impFile" accept="application/json,.json" hidden><button type="button" id="outBtn">로그아웃</button></div>
+ <div class="acct" id="acct"><select id="grpSel" aria-label="그룹 전환" hidden style="width:auto;min-height:32px;padding:2px 8px;font-size:13px"></select><button type="button" id="grpBtn">그룹 설정</button><span id="meMail"></span><button type="button" id="legBtn" class="leg" hidden></button><button type="button" id="gcBtn">내 구글 일정</button><button type="button" id="expBtn">백업 받기</button><button type="button" id="impBtn">백업 불러오기</button><input type="file" id="impFile" accept="application/json,.json" hidden><button type="button" id="outBtn">로그아웃</button></div>
  <div class="top"><h1 id="gTitle">코스 플랜</h1><button type="button" id="moreBtn" aria-expanded="false" aria-controls="acct" aria-label="설정·백업·로그아웃">⋯</button></div>
  <div class="figs" id="figs"></div>
  <nav role="tablist">
@@ -152,12 +152,17 @@ main{padding:6px 10px 60px;display:flex;flex-direction:column}.hidden-note{order
 .undated{padding:8px 10px;margin-bottom:10px;border-radius:16px}.undated h2{font-size:17px}
 .undated .tbd{flex-wrap:nowrap;overflow-x:auto;padding:5px 6px;min-height:46px}.undated .tbd .chip{flex:none;white-space:nowrap}.undated .tbd{scrollbar-width:none}.undated .tbd::-webkit-scrollbar{display:none}
 .month h2{font-size:22px;margin-bottom:6px}.month{margin-bottom:12px}}
+.gce{font-size:12px;line-height:1.35;color:var(--mute);border-inline-start:2.5px solid var(--mute);padding:0 5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bzState{color:var(--mute)}.bzb{display:grid;gap:8px;margin-top:12px;padding:12px;border-radius:14px;background:var(--card)}#bzName,#bzFor{min-width:0;flex:1 1 0}
+.gce.bz{color:var(--ink);border:0;border-radius:6px;background:repeating-linear-gradient(135deg,var(--line) 0 5px,transparent 5px 10px) var(--card);font-weight:700}
+#gcDlg{width:min(440px,calc(100vw - 24px))}#gcDlg p{margin:0;font-size:14px;line-height:1.65}.gcl{display:grid;gap:2px}.gcl label{display:flex;align-items:center;gap:8px;min-height:38px;font-size:15px;overflow-wrap:anywhere}.gcl input{width:20px;height:20px;min-height:0;flex:none}
+@media(max-width:700px){.gce{font-size:10px;padding:0 2px;border-width:0 0 0 2px;text-overflow:clip}.gh{display:none}}
 .dtop{display:flex;align-items:baseline;gap:4px;min-height:22px}
 button.dn{min-height:0;padding:0 4px;border-radius:6px;background:none;font-weight:500;flex:none}
-.day.hol .dn,.hn{color:var(--pink)}
-.hn{font-size:12px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.day.hol .dn{color:var(--pink)}
+.hn{color:var(--mute);font-size:11px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .evs{display:flex;gap:6px;flex:1;align-items:baseline;overflow:hidden}
-.ev{min-height:0;padding:0;border-radius:4px;background:none;color:var(--mute);font-size:12px;font-weight:400;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 1 auto}
+.ev{min-height:0;padding:0;border-radius:4px;background:none;color:var(--ink);font-size:13px;font-weight:700;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 1 auto}
 .ev:hover{color:var(--ink);text-decoration:underline}.ev.on{color:var(--lav);font-weight:700}
 .em{font-size:11px;color:var(--mute);flex:none}
 .bt.plain{cursor:default}.bt.plain::after{display:none}
@@ -307,6 +312,7 @@ select.fl{text-align:center;padding:2px 6px}
 .imore[aria-expanded=true]{color:var(--pink)}
 .ix{flex-basis:100%;display:flex;gap:6px;flex-wrap:wrap;padding-inline-start:calc(2.6em + 6px)}
 .ix input{flex:1 1 10em;min-height:38px;padding:6px 10px;font-size:15px}
+.ix .pd{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);flex:none}.ix .pd input{flex:none;width:auto}
 .ix .idel{min-height:38px;padding:0 10px;font-size:13px;background:none;color:var(--warn)}
 .ix .idel.arm{background:var(--warnbg)}
 @media(max-width:560px){.ix{padding-inline-start:0}}
@@ -426,6 +432,16 @@ details.more>div{padding-bottom:12px;display:grid;gap:10px}
 <datalist id="routes"></datalist>
 
 <dialog id="lb" aria-label="레퍼런스 크게 보기"><img id="lbImg" alt="레퍼런스"><button type="button" data-close="lb">닫기</button></dialog>
+<dialog id="gcDlg" aria-labelledby="gcT">
+ <div class="dh"><h2 id="gcT">내 구글 일정</h2><button type="button" class="ghost" data-close="gcDlg">닫기</button></div>
+ <div class="db"><p><b>나한테만 보여요.</b> 구글 캘린더의 일정을 이 기기 화면에만 띄워요. 여기서 구글 캘린더로 보낸 플랜은 겹치지 않게 빼고 가져와요.</p>
+  <p id="gcState" style="color:var(--mute)"></p>
+  <div id="gcOn" hidden><div class="gcl"><label><input type="checkbox" id="gcShow">달력에 보이기</label></div><h3 style="font-size:17px;margin:8px 0 2px">가져올 캘린더</h3><div class="gcl" id="gcCals"></div></div>
+   <div class="bzb" id="bzBox" hidden><h3 style="font-size:17px">일정 맞추기</h3><p id="bzState"></p>
+    <div class="row" id="bzNew" style="flex-wrap:nowrap"><input id="bzName" aria-label="표시할 이름" maxlength="12" placeholder="표시할 이름"><select id="bzFor" aria-label="공개 기간"><option value="1">1일 동안</option><option value="3" selected>3일 동안</option><option value="7">7일 동안</option></select><button type="button" class="go" id="bzGo" style="flex:none">공개</button></div>
+    <button type="button" class="ghost" id="bzOff" hidden>지금 공개 끄기</button></div>
+  <div class="row" style="justify-content:flex-end"><button type="button" class="ghost" id="gcOff" hidden>연결 끊기</button><button type="button" class="go" id="gcGo">구글 캘린더 연결</button></div></div>
+</dialog>
 <dialog id="grpDlg" aria-labelledby="gdT">
  <div class="dh"><h2 id="gdT">그룹 설정</h2><button type="button" class="ghost" data-close="grpDlg">닫기</button></div>
  <div class="db">
@@ -560,7 +576,7 @@ const planKind=k=>({kind:k});
 const evFields=(e,date,p)=>{const o=p?.booking||{};return{kind:'행사',date,month:date.slice(0,7),eventId:e.id,booking:{start:'',end:'',pays:[],text:'',travel:[],...o,place:e.name,link:o.link||e.link||'',addr:o.addr||e.place||''}}};
 const allEv=()=>CAL.events.map(e=>({...e,link:e.source||''}));
 const evShown=()=>true;
-const dayExtra=()=>({badge:'',cards:''}),dayRows=()=>'',evExtra=()=>'';
+const dayExtra=k=>({badge:'',cards:gcCells(k)}),dayRows=k=>gcRows(k),evExtra=()=>'';
 /* ---------- 여기까지 ---------- */
 
 /* ---------- 공휴일·행사 (calendar-data.json) ---------- */
@@ -571,6 +587,61 @@ const findEv=id=>allEv().find(e=>e.id===id);
 const inRange=(k,e)=>k>=e.start&&k<=(e.end||e.start);
 const goers=e=>[...plans.values()].filter(p=>p.eventId===e.id&&p.date&&inRange(p.date,e));
 const span=(a,b)=>!b||a===b?md(a):md(a)+' ~ '+md(b);
+
+/* ---------- 내 구글 일정: 읽기 전용, 이 기기에만 보관하고 저장소(Firestore)에는 쓰지 않음 ---------- */
+const MARK='코스플랜#';/* 구글 캘린더로 보낸 플랜 표식: 가져올 때 개인 일정과 구분 */
+const GSCOPE='https://www.googleapis.com/auth/calendar.calendarlist.readonly https://www.googleapis.com/auth/calendar.events.readonly',GAPI='https://www.googleapis.com/calendar/v3/';
+let GC=null,gTok=null,gExp=0,gBusy=false;
+const gcKey=()=>'cos_gc_'+(me?.email||''),gcSave=()=>{try{GC?localStorage.setItem(gcKey(),JSON.stringify(GC)):localStorage.removeItem(gcKey())}catch{}};
+function gcLoad(){gTok=null;gExp=0;try{GC=JSON.parse(localStorage.getItem(gcKey())||'null')}catch{GC=null}
+ try{const[k,t,x]=JSON.parse(sessionStorage.getItem('cos_gt')||'[]');if(k===gcKey()&&x>Date.now()+60000){gTok=t;gExp=x}}catch{}
+ if(GC&&gTok&&Date.now()-GC.at>600000)gcSync().catch(e=>console.error(e))}
+function gcForget(){GC=null;gTok=null;gcSave();try{sessionStorage.removeItem('cos_gt')}catch{}}
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+/* 한시 공개: 날짜 목록만 그룹에 저장. 제목·시간·장소는 보내지 않음 */
+let BZ=new Map(),bzT=0;const bzId=()=>me.email.replace(/[^\w.@+-]/g,'_'),bzMine=()=>me?BZ.get(bzId()):null;
+const bzLive=b=>b&&b.until>Date.now();
+const bzOn=k=>me?[...BZ.values()].filter(b=>b.id!==bzId()&&bzLive(b)&&(b.days||[]).includes(k)).map(b=>({name:String(b.name||'멤버').slice(0,12)})):[];
+function bzDays(){const a=today(),S=new Set();for(const x of GC?.list||[]){const d=new Date((x.s>a?x.s:a)+'T12:00');for(let i=0;i<370&&ymd(d)<=x.e;i++){S.add(ymd(d));d.setDate(d.getDate()+1)}}return[...S].sort()}
+function bzSub(){BZ.clear();const at=db;return at.collection('busy').onSnapshot(s=>{BZ.clear();s.docs.forEach(d=>BZ.set(d.id,{...d.data(),id:d.id}));bzTick();if($('#gcDlg').open)gcUI()},e=>console.error('busy',e))}
+function bzTick(){clearTimeout(bzT);if(!db)return;const now=Date.now();let nx=0;for(const[id,b]of BZ){if(bzLive(b)){nx=nx?Math.min(nx,b.until):b.until}else{BZ.delete(id);db.doc('busy/'+id).delete().catch(()=>{})}}
+ if(nx)bzT=setTimeout(()=>{bzTick();if($('#gcDlg').open)gcUI()},Math.min(nx-now+500,3600000));render()}
+const bzPush=until=>db.doc('busy/'+bzId()).set({name:($('#bzName').value.trim()||bzMine()?.name||me.email.split('@')[0]).slice(0,12),until,days:bzDays()});
+async function bzStop(){if(db&&me&&bzMine()){await db.doc('busy/'+bzId()).delete();return true}}
+const bzWhen=t=>{const d=new Date(t);return md(ymd(d))+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
+const gcOn=k=>GC&&GC.show?GC.list.filter(x=>k>=x.s&&k<=x.e):[];
+const gcTime=(x,k)=>x.h&&x.s===k?x.h+' ':'';
+function gcCells(k){const L=gcOn(k);return L.slice(0,2).map(x=>`<div class="gce" title="${esc(x.t)} (나만 보임)"><span class="gh">${esc(gcTime(x,k))}</span>${esc(x.t)}</div>`).join('')+(L.length>2?`<div class="gce">+${L.length-2}</div>`:'')+bzOn(k).map(b=>`<div class="gce bz" title="${esc(b.name)} 일정 있음">${esc(b.name)}<span class="gh"> 일정 있음</span></div>`).join('')}
+const gcRows=k=>gcOn(k).map(x=>`<div class="dl" style="cursor:default"><b>${esc(x.t)}</b><small>내 구글 일정${x.h&&x.s===k?' · '+esc(x.h):''} · 나만 보임</small></div>`).join('')+bzOn(k).map(b=>`<div class="dl" style="cursor:default"><b>${esc(b.name)}</b><small>일정 있음</small></div>`).join('');
+function gcToken(){return new Promise((res,rej)=>{const g=window.google?.accounts?.oauth2;if(!g)return rej(new Error('구글 연결 준비가 안 됐어요 — 새로고침 후 다시'));
+ g.initTokenClient({client_id:COSPLAN.googleClientId,scope:GSCOPE,include_granted_scopes:false,callback:r=>{if(r.error)return rej(new Error('구글 연결을 취소했어요'));
+  if(!g.hasGrantedAllScopes(r,...GSCOPE.split(' ')))return rej(new Error('캘린더 보기 권한을 모두 체크해 주세요'));
+  gTok=r.access_token;gExp=Date.now()+r.expires_in*1000;try{sessionStorage.setItem('cos_gt',JSON.stringify([gcKey(),gTok,gExp]))}catch{}res()},error_callback:()=>rej(new Error('구글 창이 닫혔어요 — 팝업 차단을 확인해 주세요'))}).requestAccessToken(GC?.acct?{prompt:'',login_hint:GC.acct}:{prompt:'select_account'})})}
+async function gapi(path){const r=await fetch(GAPI+path,{headers:{Authorization:'Bearer '+gTok}});if(r.status===401){gTok=null;throw new Error('구글 연결이 풀렸어요 — 다시 불러와 주세요')}
+ if(!r.ok){console.error('calendar',r.status,await r.text().catch(()=>''));throw new Error(r.status===403?'구글 캘린더 사용 설정이 아직이에요 (403)':'구글 캘린더 오류 '+r.status)}return r.json()}
+async function gapiAll(path){const L=[];let t='';do{const j=await gapi(path+(t?'&pageToken='+encodeURIComponent(t):''));L.push(...(j.items||[]));t=j.nextPageToken}while(t);return L}
+function gcPick(v){if(v.status==='cancelled'||v.eventType==='workingLocation'||(v.attendees||[]).some(a=>a.self&&a.responseStatus==='declined'))return null;
+ const t=(v.summary||'(제목 없음)').trim();if(t.startsWith('[코스]')||(v.description||'').includes(MARK))return null;
+ if(v.start?.date){const z=new Date((v.end?.date||v.start.date)+'T12:00');if(v.end?.date>v.start.date)z.setDate(z.getDate()-1);return{t,s:v.start.date,e:ymd(z),h:''}}
+ if(!v.start?.dateTime)return null;const a=new Date(v.start.dateTime),b=new Date(v.end?.dateTime||v.start.dateTime),z=b>a?new Date(b-1):a;return{t,s:ymd(a),e:ymd(z),h:pad(a.getHours())+':'+pad(a.getMinutes())}}
+async function gcSync(){if(gBusy)return;gBusy=true;const key=gcKey();try{
+  const cals=(await gapiAll('users/me/calendarList?maxResults=250&fields=nextPageToken,items(id,summary,summaryOverride,primary)')).map(c=>({id:c.id,n:c.summaryOverride||c.summary||c.id,p:!!c.primary}));
+  const old=GC,on=old?old.on.filter(i=>cals.some(c=>c.id===i)):cals.filter(c=>c.p).map(c=>c.id);
+  const n=new Date(),q=new URLSearchParams({singleEvents:'true',orderBy:'startTime',maxResults:'2500',timeMin:new Date(n.getFullYear(),n.getMonth()-2,1).toISOString(),timeMax:new Date(n.getFullYear()+1,n.getMonth()+1,1).toISOString(),fields:'nextPageToken,items(summary,description,status,eventType,start,end,attendees(self,responseStatus))'});
+  const got=await Promise.all(on.map(i=>gapiAll('calendars/'+encodeURIComponent(i)+'/events?'+q)));
+  if(gcKey()!==key)return;GC={show:old?.show??true,acct:cals.find(c=>c.p)?.id||'',cals,on,list:got.flat().map(gcPick).filter(Boolean).sort((a,b)=>a.s+a.h<b.s+b.h?-1:1),at:Date.now()};gcSave();if(db&&bzLive(bzMine()))await bzPush(bzMine().until);render();gcUI()}finally{gBusy=false}}
+async function gcRun(){const b=$('#gcGo');b.disabled=true;try{if(!gTok||Date.now()>gExp-60000){await loadGIS();await gcToken()}await gcSync();toast(`내 구글 일정 ${GC.list.length}개를 불러왔어요`)}catch(e){console.error(e);toast(e?.message||'구글 캘린더에 연결하지 못했어요')}b.disabled=false}
+const gcWhen=()=>{const d=new Date(GC.at);return md(ymd(d))+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
+function gcUI(){const b=bzMine(),on=bzLive(b);$('#bzState').textContent=on?`${b.name} 이름으로 공개 중 · ${bzWhen(b.until)}까지. 상대에게는 일정이 있는 날만 보여요 (${b.days.length}일).`:"정한 기간 동안만, 일정이 있는 날에 '일정 있음'이라고만 보여 줘요. 제목·시간·장소는 보내지 않아요.";$('#bzNew').hidden=on;$('#bzNew').style.display=on?'none':'';$('#bzOff').hidden=!on;$('#bzBox').hidden=!GC&&!on;if(!$('#bzName').value&&me)$('#bzName').value=(localStorage.getItem('cos_nm_'+me.email)||me.email.split('@')[0]).slice(0,12);
+ $('#gcState').textContent=GC?`${GC.acct} · 일정 ${GC.list.length}개 · ${gcWhen()} 기준`:'아직 연결하지 않았어요. 로그인한 계정과 다른 구글 계정의 캘린더도 고를 수 있어요.';$('#gcOn').hidden=$('#gcOff').hidden=!GC;$('#gcGo').textContent=GC?'다시 불러오기':'구글 캘린더 연결';
+ if(GC){$('#gcShow').checked=GC.show;$('#gcCals').innerHTML=GC.cals.map(c=>`<label><input type="checkbox" data-gcal="${esc(c.id)}"${GC.on.includes(c.id)?' checked':''}>${esc(c.n)}</label>`).join('')}}
+if($('#gcBtn'))$('#gcBtn').onclick=()=>{gcUI();$('#gcDlg').showModal();loadGIS().catch(()=>{})};
+$('#bzGo').onclick=async()=>{if(!db||!GC)return;try{try{localStorage.setItem('cos_nm_'+me.email,$('#bzName').value.trim())}catch{}const u=Date.now()+(+$('#bzFor').value)*864e5;await bzPush(u);toast(`${bzWhen(u)}까지 '일정 있음'만 공개해요`)}catch(e){fail(e)}};
+$('#bzOff').onclick=async()=>{try{await bzStop();toast('공개를 껐어요')}catch(e){fail(e)}};
+$('#gcGo').onclick=gcRun;
+$('#gcOff').onclick=async()=>{try{await bzStop()}catch(e){return fail(e)}gcForget();gcUI();render();toast('연결을 끊고 이 기기에서 일정을 지웠어요')};
+$('#gcShow').onchange=e=>{GC.show=e.target.checked;gcSave();render()};
+$('#gcCals').onchange=e=>{const id=e.target.dataset.gcal;if(!id)return;GC.on=e.target.checked?[...GC.on,id]:GC.on.filter(i=>i!==id);gcSave();gcRun()};
 
 /* ---------- calendar ---------- */
 const byStart=(a,b)=>(bk(a).start||'99')<(bk(b).start||'99')?-1:1;
@@ -600,7 +671,7 @@ function vCal(){const base=addM(thisYM(),off);const ms=[0,1,2].map(k=>addM(base,
  <p class="hidden-note">날짜 빈 곳을 누르면 그날 플랜을 추가해요. 날짜 옆 작은 글씨는 행사예요 (보라색은 플랜을 넣은 행사). 카드를 끌어서 다른 날짜나 '날짜 미정' 칸에 놓으면 옮겨져요${matchMedia('(hover:none)').matches?' (휴대폰은 카드를 길게 누른 뒤 끌기)':''}. 끄는 중에 ◀ ▶ 버튼 위에 잠깐 올리면 달이 넘어가요.${before?` · 앞쪽 달에 안 끝난 플랜 ${before}개`:''}${after?` · 뒤쪽 달에 플랜 ${after}개`:''}</p>
  <div class="undated"><h2>언제 할지 미정 <small style="font:500 14px 'IBM Plex Sans KR',sans-serif;color:var(--mute)">${nodate.length}개</small></h2><div class="tbd" style="margin:0" data-drop="none"><button type="button" class="addp" data-addp="none">+ 플랜 추가</button>${nodate.map(chip).join('')}</div></div>
  ${ms.map(monthHTML).join('')}
- <p class="src">${CAL.failed?'공휴일·행사 자료를 불러오지 못했어요. 새로고침해 주세요.':CAL.updated?`공휴일·행사 자료 ${esc(CAL.updated)} 기준`:''}</p>
+ <p class="src">${CAL.failed?'공휴일·행사 자료를 불러오지 못했어요. 새로고침해 주세요.':CAL.updated?`공휴일·행사 자료 ${esc(CAL.updated)} 기준`:''}${GC?.show?` · 내 구글 일정 ${gcWhen()} 기준 <button type="button" class="ghost mini" data-act="gcSync">새로고침</button>`:''}${me&&bzLive(bzMine())?` · <b>내 일정 '있음'만 공개 중 (${bzWhen(bzMine().until)}까지)</b>`:''}</p>
  ${trash.size?`<details class="trashbox" id="trashBox"${trashOpen?' open':''}><summary>폐기함 · ${trash.size}개</summary><div class="tlist">${[...trash.values()].sort((a,b)=>(b.trashedAt||0)-(a.trashedAt||0)).map(p=>`<div class="tl"><span><b>${esc(p.title)}</b> <small>${p.date?md(p.date):p.month?ymLabel(p.month):'날짜 미정'} · ${new Date(p.trashedAt||0).toLocaleDateString('ko-KR')} 폐기</small></span><button type="button" class="ghost mini" data-restore="${esc(p.id)}">되살리기</button></div>`).join('')}</div></details>`:''}`}
 /* ---------- 날짜 창 ---------- */
 let curDay='';
@@ -639,7 +710,7 @@ $('#s_evW').addEventListener('change',e=>{const id=e.target.dataset.evlink;if(!i
 function gcal(){const d=$('#s_date').value,a=getT('#s_sh','#s_sm'),b=getT('#s_eh','#s_em'),c=k=>k.replace(/-/g,''),nx=k=>{const t=new Date(k+'T12:00');t.setDate(t.getDate()+1);return t.getFullYear()+pad(t.getMonth()+1)+pad(t.getDate())};
  const plus1=t=>{const h=+t.slice(0,2)+1;return h>23?[nx(d),'00'+t.slice(3)]:[c(d),pad(h)+t.slice(3)]};
  const[ed,et]=b?[b>a?c(d):nx(d),b.replace(':','')]:a?plus1(a):[];
- const q=new URLSearchParams({action:'TEMPLATE',text:'[코스] '+($('#p_title').value.trim()||'촬영'),dates:a?`${c(d)}T${a.replace(':','')}00/${ed}T${et}00`:`${c(d)}/${nx(d)}`,ctz:'Asia/Seoul',location:[$('#s_place').value.trim(),$('#s_addr').value.trim()].filter(Boolean).join(', '),details:[$('#p_work').value.trim(),$('#s_link').value.trim()].filter(Boolean).join('\n')});
+ const q=new URLSearchParams({action:'TEMPLATE',text:'[코스] '+($('#p_title').value.trim()||'촬영'),dates:a?`${c(d)}T${a.replace(':','')}00/${ed}T${et}00`:`${c(d)}/${nx(d)}`,ctz:'Asia/Seoul',location:[$('#s_place').value.trim(),$('#s_addr').value.trim()].filter(Boolean).join(', '),details:[$('#p_work').value.trim(),$('#s_link').value.trim(),MARK+curPlan].filter(Boolean).join('\n')});
  return 'https://calendar.google.com/calendar/render?'+q}
 for(const ev of ['pointerdown','click','focus'])$('#s_gcal').addEventListener(ev,e=>{e.currentTarget.href=gcal()});
 
@@ -808,7 +879,7 @@ function itemRow(x,cat){const id=x?.id||'',st=x?stageOf(x):'none',ex=x&&(openX.h
  <span class="sep" aria-hidden="true"></span><input class="ir" data-k="route" list="routes" aria-label="${CAT[cat]} 경로·샵" placeholder="경로 · 샵 입력" value="${esc(x?.route||'')}">
  <button type="button" class="stg st-${st}" data-act="stage" aria-label="${CAT[cat]} 상태: ${STW[st]}, 눌러서 다음 단계">${SICON[st]}${STW[st]}</button>
  <button type="button" class="imore" data-act="imore" aria-label="메모·링크·삭제" aria-expanded="${ex?'true':'false'}">⋯</button>
- <div class="ix"${ex?'':' hidden'}><input data-k="memo" aria-label="부연 설명" placeholder="부연 설명" value="${esc(x?.memo||'')}"><input data-k="link" type="url" aria-label="구매 링크" placeholder="구매 링크 https://" value="${esc(x?.link||'')}">${safeUrl(x?.link)?`<a class="lnk" href="${esc(safeUrl(x.link))}" target="_blank" rel="noopener" style="min-height:38px">열기 ↗</a>`:''}${id?'<button type="button" class="idel" data-act="idel">삭제</button>':''}</div></div>`}
+ <div class="ix"${ex?'':' hidden'}><label class="pd">결제일<input type="date" data-k="date" value="${esc(x?.date||(x?.created?ymd(new Date(x.created)):today()))}"></label><input data-k="memo" aria-label="부연 설명" placeholder="부연 설명" value="${esc(x?.memo||'')}"><input data-k="link" type="url" aria-label="구매 링크" placeholder="구매 링크 https://" value="${esc(x?.link||'')}">${safeUrl(x?.link)?`<a class="lnk" href="${esc(safeUrl(x.link))}" target="_blank" rel="noopener" style="min-height:38px">열기 ↗</a>`:''}${id?'<button type="button" class="idel" data-act="idel">삭제</button>':''}</div></div>`}
 function renderPlanLive(forceItems){const p=plans.get(curPlan);if(!p)return;const s=pstat(p);
  $('#pdT').textContent=p.title||'이름 없음';$('#pdW').textContent=[p.work,p.short&&p.short!==p.title?'달력: '+p.short:''].filter(Boolean).join(' · ');
  $('#p_sum').innerHTML=`합계 <b>${won(s.goods)}</b>`;
@@ -820,7 +891,7 @@ function renderItems(){itemsDirty=false;const p=plans.get(curPlan);if(!p)return;
  box.querySelectorAll('.irow').forEach((r,i)=>payUI(r.querySelector('.pay'),rows[i][0]?paysOf(rows[i][0]):[],false));box.querySelectorAll('.pa').forEach(fitPa)}
 $('#p_items').addEventListener('focusout',()=>setTimeout(()=>{if(itemsDirty&&!$('#p_items').contains(document.activeElement))renderItems()},80));
 const iTimers=new Map(),iQueue=new Map();
-function rowData(r){const pays=readPay(r.querySelector('.pay'));const g=k=>r.querySelector(`[data-k="${k}"]`)?.value.trim()||'';return{pays,cost:sumP(pays),payer:pays[0]?.payer||'pool',route:g('route'),memo:g('memo'),link:g('link')}}
+function rowData(r){const pays=readPay(r.querySelector('.pay'));const g=k=>r.querySelector(`[data-k="${k}"]`)?.value.trim()||'';return{pays,cost:sumP(pays),payer:pays[0]?.payer||'pool',route:g('route'),memo:g('memo'),link:g('link'),...(g('date')?{date:g('date')}:{})}}
 function queue(id,fn){const prev=iQueue.get(id)||Promise.resolve();const n=prev.then(fn).catch(fail);iQueue.set(id,n);return n}
 function saveRow(r,extra={}){if(!db)return;let id=r.dataset.iid;const d={...rowData(r),...extra,updated:Date.now()};
  if(!id){id=db.collection('items').doc().id;r.dataset.iid=id;const doc={...newItem({planId:curPlan,cat:r.dataset.cat}),...d};if(!extra.stage&&doc.cost)doc.stage='ship';
@@ -838,7 +909,7 @@ async function cycleStage(r){const id=r.dataset.iid,cur=id?items.get(id):null;co
  const p=plans.get(curPlan);if(p)$('#p_sum').innerHTML=$('#p_sum').innerHTML;if(nx==='sell')toast('판매·회수 탭에서 판매가·입금을 관리해요')}
 $('#p_items').addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const r=b.closest('.irow');e.stopPropagation();
  if(b.dataset.act==='stage')return cycleStage(r);
- if(b.dataset.act==='imore'){const ix=r.querySelector('.ix'),on=ix.hidden;ix.hidden=!on;b.setAttribute('aria-expanded',on);const id=r.dataset.iid;if(id){on?openX.add(id):openX.delete(id)}if(on)ix.querySelector('input').focus();return}
+ if(b.dataset.act==='imore'){const ix=r.querySelector('.ix'),on=ix.hidden;ix.hidden=!on;b.setAttribute('aria-expanded',on);const id=r.dataset.iid;if(id){on?openX.add(id):openX.delete(id)}if(on)ix.querySelector('[data-k=memo]').focus();return}
  if(b.dataset.act==='idel'){if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='정말 삭제?';setTimeout(()=>{b.classList.remove('arm');b.textContent='삭제'},3000);return}
   const id=r.dataset.iid;try{clearTimeout(iTimers.get(r));iTimers.delete(r);await db.doc('items/'+id).delete();items.delete(id);renderItems();toast('삭제됨')}catch(er){fail(er)}}});
 $('#p_items').addEventListener('focusin',e=>{const r=e.target.closest('.irow');if(r)$('#routes').innerHTML=(ROUTES[r.dataset.cat]||[]).map(v=>`<option value="${esc(v)}">`).join('')});
@@ -923,7 +994,7 @@ document.addEventListener('click',async e=>{if(noClick){e.preventDefault();e.sto
    toast(relay()||!(r?.by&&r.by!==me?.email)?'삭제됨':'목록에서 뺐어요 (파일은 올린 사람 드라이브에 남아 있어요)')}catch(er){fail(er)}return}
  const act=t.closest('[data-act]');
  if(act&&!act.closest('#p_items')){const a=act.dataset.act;
-  if(a==='mprev'){off--;render();return}if(a==='mnext'){off++;render();return}if(a==='mnow'){off=0;render();return}if(a==='newCommon'){newCommon();return}
+  if(a==='mprev'){off--;render();return}if(a==='mnext'){off++;render();return}if(a==='mnow'){off=0;render();return}if(a==='gcSync'){gcRun();return}if(a==='newCommon'){newCommon();return}
   if(a==='arrived'){upd(act.dataset.id,{stage:'done',arr:'done',eta:''});toast('도착');return}}
  const rs=t.closest('[data-restore]');if(rs){restore(rs.dataset.restore);return}
  const ad=t.closest('[data-add]');if(ad){addRow(ad.dataset.add);return}
@@ -947,7 +1018,7 @@ let fs=null,groups=new Map(),gid=null,grp=null,unsubG=null,unsubs=[];
 const scoped=id=>{const base='groups/'+id+'/';return{collection:c=>fs.collection(base+c),doc:p=>fs.doc(base+p),batch:()=>fs.batch()}};
 const gate=(msg,mode)=>{$('#gate').hidden=false;$('#gateMsg').textContent=msg;$('#loginBtn').hidden=mode!=='login';$('#newGrp').hidden=mode!=='new';if(mode==='new'){$('#myMail').textContent=me?.email||'';$('#ng_name').focus()}};
 const isOwner=()=>!!grp&&grp.owner===me?.email;
-function stopData(){unsubs.forEach(u=>u());unsubs=[];plans.clear();items.clear();trash.clear();db=null;['planDlg','itemDlg','addDlg','dayDlg','evDlg','cfDlg','txtDlg'].forEach(i=>{if($('#'+i).open)$('#'+i).close()})}
+function stopData(){clearTimeout(bzT);BZ.clear();unsubs.forEach(u=>u());unsubs=[];plans.clear();items.clear();trash.clear();db=null;['planDlg','itemDlg','addDlg','dayDlg','evDlg','gcDlg','cfDlg','txtDlg'].forEach(i=>{if($('#'+i).open)$('#'+i).close()})}
 function applyGroup(){if(!grp)return;PAY={...PAY0};for(const k of PK){const v=(grp.payers||{})[k];if(v&&String(v).trim())PAY[k]=String(v).trim()}
  document.title=grp.name||'코스 플랜';$('#gTitle').textContent=grp.name||'코스 플랜';
  const sel=$('#grpSel');sel.hidden=groups.size<2;sel.innerHTML=[...groups.values()].sort((a,b)=>(a.created||0)-(b.created||0)).map(g=>`<option value="${esc(g.id)}"${g.id===gid?' selected':''}>${esc(g.name||'그룹')}</option>`).join('');
@@ -956,7 +1027,7 @@ function startData(){unsubs.forEach(u=>u());got={p:false,i:false};note('불러�
  timer=setTimeout(()=>{if(!(got.p&&got.i))note('데이터에 아직 연결되지 않았어요. 인터넷 연결을 확인해 주세요.')},10000);
  const sub=(col,map,key)=>db.collection(col).onSnapshot({includeMetadataChanges:true},s=>{map.clear();if(col==='plans')trash.clear();s.docs.forEach(d=>{const v={...d.data(),id:d.id};(col==='plans'&&v.trashed?trash:map).set(d.id,v)});if(!s.metadata.fromCache)got[key]=true;if(got.p&&got.i){clearTimeout(timer);note('')}render()},
   er=>{clearTimeout(timer);console.error(er);note(er?.code==='permission-denied'?'이 그룹의 데이터에 접근할 수 없어요 (멤버인지 확인).':'데이터를 불러오지 못했어요.')});
- unsubs=[sub('plans',plans,'p'),sub('items',items,'i')];checkLegacy()}
+ unsubs=[sub('plans',plans,'p'),sub('items',items,'i'),bzSub()];checkLegacy()}
 function openGroup(id){if(gid===id&&db){grp=groups.get(id);applyGroup();return}stopData();gid=id;grp=groups.get(id);try{localStorage.setItem('cos_gid',id)}catch{}
  db=scoped(id);$('#gate').hidden=true;off=0;applyGroup();startData()}
 function watchGroups(){unsubG?.();unsubG=fs.collection('groups').where('members','array-contains',me.email).onSnapshot(s=>{groups.clear();s.docs.forEach(d=>groups.set(d.id,{...d.data(),id:d.id}));
@@ -997,10 +1068,10 @@ else{
  const auth=firebase.auth(),prov=new firebase.auth.GoogleAuthProvider();prov.setCustomParameters({prompt:'select_account'});
  const login=()=>auth.signInWithPopup(prov).then(r=>{const t=r.credential?.accessToken;if(t)setTok(t,3500)}).catch(er=>{console.error(er);if(er?.code!=='auth/popup-closed-by-user'&&er?.code!=='auth/cancelled-popup-request')toast('로그인 실패: '+(er?.code||''))});
  $('#loginBtn').onclick=login;$('#gateOut').onclick=()=>auth.signOut().then(login);
- $('#outBtn').onclick=()=>{try{sessionStorage.removeItem('cos_dt')}catch{}dTok=null;auth.signOut()};
+ $('#outBtn').onclick=async()=>{if(bzMine())try{await Promise.race([bzStop(),new Promise(z=>setTimeout(z,3000))])}catch{}try{sessionStorage.removeItem('cos_dt')}catch{}dTok=null;gcForget();auth.signOut()};
  auth.onAuthStateChanged(u=>{unsubG?.();unsubG=null;stopData();gid=null;grp=null;groups.clear();
-  if(!u){me=null;gate('구글 계정으로 로그인해 주세요.','login');return}
-  me=u;$('#meMail').textContent=u.email;$('#gate').hidden=true;note('불러오는 중…');watchGroups()})}
+  if(!u){me=null;GC=null;gTok=null;gate('구글 계정으로 로그인해 주세요.','login');return}
+  me=u;gcLoad();$('#meMail').textContent=u.email;$('#gate').hidden=true;note('불러오는 중…');watchGroups()})}
 
 /* ---------- backup ---------- */
 $('#expBtn').onclick=()=>{const strip=m=>[...m.values()].map(v=>({...v}));const data={app:'cosplan',version:1,exported:new Date().toISOString(),plans:[...strip(plans),...strip(trash)],items:strip(items)};
