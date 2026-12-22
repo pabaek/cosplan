@@ -307,16 +307,16 @@ select.fl{text-align:center;padding:2px 6px}
 .tbox .tprev{flex:1;border-radius:0}
 .ted{flex:none;border-radius:0;background:none;color:var(--mute);font-size:13px;min-height:0;padding:0 14px;border-left:1.5px solid var(--line)}
 .ted:hover{color:var(--pink)}
-.flowst{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:8px 10px;background:var(--bg);border-radius:10px}
-.flowst .cap{flex-basis:100%;font-size:13px;color:var(--mute);margin-bottom:2px}.flowst .cap b{color:var(--ink)}
-.flowst .stg{min-height:28px;padding:0 8px;font-size:12px;cursor:default}.flowst .stg svg{width:16px;height:14px}
-.flowst .ar{color:var(--mute);font-size:12px}
+/* 상태 설명: 입력 줄과 헷갈리지 않게 배경·버튼 모양 없이 오른쪽에 작게 */
+.addrow{align-items:flex-start}.legend2{flex:1 1 280px;display:grid;justify-items:end;gap:1px;padding:0 4px;background:none;font-size:11px;line-height:1.5;color:var(--mute);text-align:end}
+.flowst{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:0 4px}.flowst .cap{flex-basis:100%}.flowst .cap b,.legend2 b{font-weight:500;color:inherit}
+.flowst .stg{min-height:18px;padding:0;gap:2px;font-size:11px;font-weight:400;cursor:default;background:none;box-shadow:none}.flowst .stg svg{width:13px;height:11px}.flowst .st-keep{color:var(--lav)}.flowst .ar{opacity:.6}
 .bt{cursor:pointer;display:flex;align-items:center;gap:6px;user-select:none}
 .bt::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;rotate:45deg;translate:0 -2px;transition:rotate .15s}
 .box.closed .bt::after{rotate:-45deg;translate:0 0}
 .box.closed>*:not(.bt):not(.bh),.box.closed>.bh>.sum{display:none!important}
 .box.closed{padding-block:10px}
-.legend2{display:grid;gap:4px;font-size:13px;color:var(--mute)}.legend2>span{display:block;padding:6px 10px;background:var(--bg);border-radius:10px}.legend2>span>b{color:var(--ink);margin-inline-end:6px}.bh .bt{color:var(--pink)}
+.bh .bt{color:var(--pink)}
 .ssum{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:10px 12px;background:var(--bg);border-radius:12px;cursor:pointer;font-size:16px}
 .ssum:hover{box-shadow:inset 0 0 0 1.5px var(--pink)}
 .ssum .kind{font-size:13px}.ssum .ed{margin-inline-start:auto;color:var(--mute);font-size:13px}
@@ -395,7 +395,6 @@ details.more>div{padding-bottom:12px;display:grid;gap:10px}
    </div><datalist id="places"></datalist>
    <div class="opts" id="s_evW" hidden></div>
    <p class="hint" id="s_yrHint" hidden></p><p class="hint" id="s_kindHint"></p>
-   <div id="s_gcalW" hidden><a class="lnk" id="s_gcal" target="_blank" rel="noopener">구글 캘린더에 추가 ↗</a></div>
   </section>
   <section class="box" aria-labelledby="hB" id="s_bookBox" data-sec="book">
    <h3 class="bt" id="hB">예약 · 안내</h3>
@@ -411,8 +410,7 @@ details.more>div{padding-bottom:12px;display:grid;gap:10px}
   <section class="box" aria-label="준비물" data-sec="items">
    <div class="bh"><h3 class="bt">준비물</h3><span class="sum" id="p_sum"></span></div>
    <div id="p_items" class="ilist"></div>
-   <div class="addrow"><button type="button" class="ghost mini" data-add="prop">+ 소품</button><button type="button" class="ghost mini" data-add="etc">+ 기타</button></div>
-   <div class="legend2"><div class="flowst" id="flowst"></div><span><b>⋯</b> 메모 · 구매링크 · 삭제</span></div>
+   <div class="addrow"><button type="button" class="ghost mini" data-add="prop">+ 소품</button><button type="button" class="ghost mini" data-add="etc">+ 기타</button><div class="legend2"><div class="flowst" id="flowst"></div><span><b>⋯</b> 메모 · 구매링크 · 삭제</span></div></div>
   </section>
   <section class="box" aria-labelledby="hM" data-sec="memo"><h3 class="bt" id="hM">메모</h3><textarea id="p_memo" rows="2" aria-label="메모" placeholder="자유 메모 — 카드에 마우스를 올리면 같이 보여요"></textarea></section>
   <details class="more" id="p_refBox"><summary id="p_refSum">레퍼런스</summary><div>
@@ -858,17 +856,9 @@ $('#evAdd').onsubmit=async ev=>{ev.preventDefault();const e=findEv(curEv);if(!e|
  try{$('#evDlg').close();if(pid)await db.doc('plans/'+pid).update({...d,updated:Date.now()});else await db.collection('plans').doc().set(planDoc({...d,title,work:$('#ev_genre').value.trim()}));toast(`${md(date)} ${e.short||e.name}에 넣었어요`)}catch(er){fail(er)}};
 /* 플랜 창: 그날 행사 연결 */
 function syncEv(){const d=$('#s_date').value,L=getKind()==='행사'&&d?allEv().filter(e=>inRange(d,e)):[];$('#s_evW').hidden=!L.length;
- $('#s_evW').innerHTML=L.map(e=>`<label><input type="checkbox" data-evlink="${esc(e.id)}"${e.id===sEv?' checked':''}>${esc(e.name)}</label>`).join('');
- $('#s_gcalW').hidden=!d;if(d)$('#s_gcal').href=gcal()}
+ $('#s_evW').innerHTML=L.map(e=>`<label><input type="checkbox" data-evlink="${esc(e.id)}"${e.id===sEv?' checked':''}>${esc(e.name)}</label>`).join('');}
 $('#s_evW').addEventListener('change',e=>{const id=e.target.dataset.evlink;if(!id)return;sEv=e.target.checked?id:'';const v=sEv&&findEv(sEv);
  if(v){$('#s_place').value=v.name;if(!$('#s_addr').value.trim())$('#s_addr').value=v.place||'';if(!$('#s_link').value.trim())$('#s_link').value=v.link||''}syncShoot()});
-/* 구글 캘린더 추가 링크 (권한 불필요) */
-function gcal(){const d=$('#s_date').value,a=getT('#s_sh','#s_sm'),b=getT('#s_eh','#s_em'),c=k=>k.replace(/-/g,''),nx=k=>{const t=new Date(k+'T12:00');t.setDate(t.getDate()+1);return t.getFullYear()+pad(t.getMonth()+1)+pad(t.getDate())};
- const plus1=t=>{const h=+t.slice(0,2)+1;return h>23?[nx(d),'00'+t.slice(3)]:[c(d),pad(h)+t.slice(3)]};
- const[ed,et]=b?[b>a?c(d):nx(d),b.replace(':','')]:a?plus1(a):[];
- const q=new URLSearchParams({action:'TEMPLATE',text:'[코스] '+($('#p_title').value.trim()||'촬영'),dates:a?`${c(d)}T${a.replace(':','')}00/${ed}T${et}00`:`${c(d)}/${nx(d)}`,ctz:'Asia/Seoul',location:[$('#s_place').value.trim(),$('#s_addr').value.trim()].filter(Boolean).join(', '),details:[$('#p_work').value.trim(),$('#s_link').value.trim(),MARK+curPlan].filter(Boolean).join('\n')});
- return 'https://calendar.google.com/calendar/render?'+q}
-for(const ev of ['pointerdown','click','focus'])$('#s_gcal').addEventListener(ev,e=>{e.currentTarget.href=gcal()});
 
 let trashOpen=false;document.addEventListener('toggle',e=>{const o=e.target.open;if(e.target.id==='trashBox')trashOpen=o;if(e.target.id==='oldBox')oldOpen=o;if(e.target.id==='allBox'){allOpen=o;try{localStorage.setItem('cos_all',o?'1':'0')}catch{}}},true);
 
@@ -1032,7 +1022,7 @@ $('#wpYes').onclick=async()=>{const id=wipeId,at=db,p=trash.get(id);$('#wpDlg').
 async function restore(id){if(!db)return;try{await db.doc('plans/'+id).update({trashed:false,updated:Date.now()});toast('되살렸어요')}catch(er){fail(er)}}
 
 /* ---------- section fold ---------- */
-$('#flowst').innerHTML='<span class="cap"><b>상태 버튼</b>을 누를 때마다 다음 단계로 넘어가요 (끝에서 누르면 처음으로)</span>'+STAGES.map((k,i)=>`<span class="stg st-${k}">${SICON[k]}${STW[k]}</span>${i<STAGES.length-1?'<span class="ar">›</span>':''}`).join('');
+$('#flowst').innerHTML='<span class="cap"><b>상태 버튼</b>을 누를 때마다 다음 단계로 (끝 다음은 처음)</span>'+STAGES.map((k,i)=>`<span class="stg st-${k}">${SICON[k]}${STW[k]}</span>${i<STAGES.length-1?'<span class="ar">›</span>':''}`).join('');
 let closedSecs=new Set();try{closedSecs=new Set(JSON.parse(localStorage.getItem('cos_closed')||'[]'))}catch{}
 function applyFold(){$$('#planDlg .box[data-sec]').forEach(b=>{const c=closedSecs.has(b.dataset.sec);b.classList.toggle('closed',c);const h=b.querySelector('.bt');if(h){h.setAttribute('role','button');h.tabIndex=0;h.setAttribute('aria-expanded',String(!c))}})}
 function toggleFold(b){const k=b.dataset.sec;closedSecs.has(k)?closedSecs.delete(k):closedSecs.add(k);try{localStorage.setItem('cos_closed',JSON.stringify([...closedSecs]))}catch{}applyFold()}
