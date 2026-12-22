@@ -127,8 +127,11 @@ main{max-width:1240px;margin:0 auto;padding:16px 16px 60px}
 .day[data-drop]{cursor:pointer;position:relative}
 @media(hover:hover){body:not(.dnd) .day[data-drop]:hover:not(:has(:is(.chip,.ev):hover))::after{content:"+";position:absolute;bottom:1px;right:8px;font-size:18px;line-height:1.3;font-weight:700;color:var(--pink)}}
 .addp{min-height:36px;padding:0 12px;border-radius:9px;font-size:14px;background:none;border:1.5px dashed var(--pink);color:var(--pink);flex:none}
-#addDlg{width:min(400px,calc(100vw - 24px))}.adw{display:grid;grid-template-columns:1fr 1fr;gap:8px}.adw label,.adw input,.adw select{min-width:0;width:100%}.dh button{white-space:nowrap;flex:none}.tlink{margin-inline-start:auto;min-height:36px;padding:0 4px;background:none;color:var(--mute);font-size:12px;font-weight:400;text-decoration:underline}button.gce{display:block;width:100%;min-height:0;background:none;font-weight:500;text-align:start;border-radius:0}#psDlg,#meDlg{width:min(440px,calc(100vw - 24px))}.foot.end{align-items:center;flex-wrap:nowrap}.foot .go{margin-inline-start:auto;flex:none}input.nm{font-size:19px;font-weight:700;min-height:54px;width:100%}input.nm::placeholder{font-weight:500}input.gen{flex:0 1 10em;width:10em;min-width:0;min-height:34px;padding:4px 10px;font-size:13px;background:none}
-.opts label.evo{border-color:var(--lav);color:var(--lav);font-weight:700}.opts label.evo small{font-weight:500}.opts label:has(:checked){background:var(--lavbg)}.evl{margin:0;font-size:13px;color:var(--mute)}.dlist h3{font-size:14px;margin:4px 0 0;color:var(--mute)}
+#addDlg{width:min(400px,calc(100vw - 24px))}.adw{display:grid;grid-template-columns:1fr 1fr;gap:8px}.adw label,.adw input,.adw select{min-width:0;width:100%}.dh button{white-space:nowrap;flex:none}.tlink{min-height:36px;padding:0 4px;background:none;color:var(--mute);font-size:12px;font-weight:400;text-decoration:underline}button.gce{display:block;width:100%;min-height:0;background:none;font-weight:500;text-align:start;border-radius:0}#psDlg,#meDlg{width:min(440px,calc(100vw - 24px))}.foot.end{align-items:center;flex-wrap:nowrap}.foot .go{margin-inline-start:auto;flex:none}input.nm{font-size:19px;font-weight:700;min-height:54px;width:100%}input.nm::placeholder{font-weight:500}.when{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-weight:500;text-align:start}.when span{color:var(--mute);font-size:13px}.when b{flex:1;font-weight:700}.when::after{content:'';width:7px;height:7px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);rotate:45deg;translate:0 -2px}.when[aria-expanded=true]{border-color:var(--pink)}.when[aria-expanded=true]::after{rotate:-135deg;translate:0 2px}
+.mcal{margin-top:6px;padding:10px;border-radius:14px;background:var(--card);border:1.5px solid var(--line)}.mcal[hidden]{display:none}.mch{display:flex;align-items:center;justify-content:space-between}.mch b{font-size:16px}.mch button{min-height:36px;width:44px;padding:0;background:none;color:var(--ink)}
+.mcm{width:100%;min-height:38px;margin:4px 0 8px;padding:0 10px;font-size:14px;background:var(--lavbg);color:var(--lav)}.mcm.on{background:var(--lav);color:#fff}.mcg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}.mcg i{font-style:normal;font-size:12px;color:var(--mute)}.mcg button{position:relative;min-height:36px;padding:0;border-radius:10px;background:none;color:var(--ink);font-weight:500;font-size:14px}.mcg .sun{color:var(--pink)}.mcg .sat{color:var(--lav)}.mcg .td{box-shadow:inset 0 0 0 1.5px var(--line)}.mcg .on{background:var(--pink);color:#fff}.mcg .e::after{content:'';position:absolute;bottom:3px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:currentColor;opacity:.75}.mcn{display:block;margin:8px auto 0;min-height:32px;background:none;color:var(--mute);font-size:13px;font-weight:400;text-decoration:underline}
+.nr{display:flex;gap:8px}.nr .nm{flex:1 1 0;min-width:0}input.gen{flex:0 0 6.5em;width:6.5em;min-width:0;padding:4px 10px;font-size:14px}.foot .mini{flex:none}@media(max-width:380px){.nr .nm{font-size:16px}input.gen{flex-basis:5em;width:5em}}
+.opts label.evo{border-color:var(--lav);color:var(--lav);font-weight:700}.opts label.evo small{font-weight:500}.opts label:has(:checked){background:var(--lavbg)}.evl{margin:0;font-size:13px;color:var(--mute)}.tmt{margin-inline-start:8px;font-size:13px;font-weight:500;color:var(--pink)}.dlist h3{font-size:14px;margin:4px 0 0;color:var(--mute)}
 .day.today{box-shadow:inset 0 0 0 2px var(--pink)}
 .dn{font-size:14px;color:var(--mute);padding-inline-start:4px;line-height:1.3}
 .chip{display:flex;align-items:flex-start;gap:4px;width:100%;min-height:30px;padding:4px 8px;border-radius:9px;font-size:14px;line-height:1.3;font-weight:700;text-align:start;white-space:normal;overflow-wrap:anywhere;word-break:keep-all;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -395,20 +398,19 @@ details.more>div{padding-bottom:12px;display:grid;gap:10px}
 <dialog id="txtDlg" aria-labelledby="txT"><div class="dh"><div><h2 id="txT">예약 문자·안내사항</h2><span class="w" id="txW"></span></div><div class="row"><button type="button" class="ghost" id="t_copy">복사</button><button type="button" class="ghost" data-close="txtDlg">닫기</button></div></div><div id="txtBody"></div></dialog>
 
 <dialog id="addDlg" aria-labelledby="adT"><form id="adF" autocomplete="off">
- <div class="dh"><div><h2 id="adT">플랜 추가</h2><span class="w" id="adW"></span></div><button type="button" class="ghost" data-close="addDlg">닫기</button></div>
- <div class="db"><input class="nm" id="ad_title" aria-label="캐릭터·플랜 이름" placeholder="캐릭터 · 플랜 이름"><div class="adw"><label>월 (선택)<select id="ad_month"></select></label><label>날짜 (선택)<input type="date" id="ad_date"></label></div>
+ <div class="dh"><h2 id="adT">플랜 추가</h2><button type="button" class="ghost" data-close="addDlg">닫기</button></div>
+ <div class="db"><div class="nr"><input class="nm" id="ad_title" aria-label="캐릭터·플랜 이름" placeholder="캐릭터 · 플랜 이름"><input class="gen" id="ad_work" aria-label="장르 (선택)" placeholder="장르"></div><div class="whw"><button type="button" class="when" id="ad_when" aria-expanded="false" aria-controls="ad_cal"><span>언제</span><b id="adW"></b></button><div class="mcal" id="ad_cal" hidden></div><input type="hidden" id="ad_month"><input type="hidden" id="ad_date"></div>
   <div class="opts" id="adWhere" role="group" aria-label="어디서 (선택)"></div></div>
- <div class="foot end"><input class="gen" id="ad_work" form="adF" aria-label="장르" placeholder="장르 (선택)"><button class="go" type="submit">플랜 추가</button></div></form></dialog>
+ <div class="foot end"><button class="go" type="submit">플랜 추가</button></div></form></dialog>
 <dialog id="dayDlg" aria-labelledby="dyT">
  <div class="dh"><h2 id="dyT"></h2><button type="button" class="ghost" data-close="dayDlg">닫기</button></div>
  <div class="db">
-  <form class="box" id="dyAdd" autocomplete="off"><h3 class="bt plain">플랜 추가</h3><input class="nm" id="dy_title" aria-label="캐릭터·플랜 이름" placeholder="캐릭터 · 플랜 이름">
+  <form class="box" id="dyAdd" autocomplete="off"><h3 class="bt plain">플랜 추가</h3><div class="nr"><input class="nm" id="dy_title" aria-label="캐릭터·플랜 이름" placeholder="캐릭터 · 플랜 이름"><input class="gen" id="dy_genre" aria-label="장르 (선택)" placeholder="장르"></div>
    <div class="opts" id="dyWhere" role="group" aria-label="어디서 (선택)"></div>
    <p class="evl" id="dyEvL" hidden></p></form>
   <div class="dlist" id="dyList"></div>
-  <div class="row"><button type="button" class="ghost mini" id="dyPs">+ 개인 일정</button><button type="button" class="tlink" id="dyEv">목록에 없는 행사 추가</button></div>
  </div>
- <div class="foot end"><input class="gen" id="dy_genre" form="dyAdd" aria-label="장르" placeholder="장르 (선택)"><button class="go" type="submit" form="dyAdd">플랜 추가</button></div>
+ <div class="foot end"><button type="button" class="ghost mini" id="dyPs">+ 개인 일정</button><button type="button" class="tlink" id="dyEv">목록에 없는 행사 추가</button><button class="go" type="submit" form="dyAdd">플랜 추가</button></div>
 </dialog>
 <dialog id="evDlg" aria-labelledby="evT">
  <div class="dh"><div><h2 id="evT"></h2><span class="w" id="evW"></span></div><button type="button" class="ghost" data-close="evDlg">닫기</button></div>
@@ -416,9 +418,9 @@ details.more>div{padding-bottom:12px;display:grid;gap:10px}
   <form class="box" id="evAdd" autocomplete="off"><h3 class="bt plain">이 행사에 플랜 추가</h3>
    <label>가는 날<select id="ev_day"></select></label>
    <label>플랜<select id="ev_pick"></select></label>
-   <input class="nm" id="ev_title" aria-label="캐릭터·플랜 이름" placeholder="캐릭터 · 플랜 이름"></form>
+   <div class="nr"><input class="nm" id="ev_title" aria-label="캐릭터·플랜 이름" placeholder="캐릭터 · 플랜 이름"><input class="gen" id="ev_genre" aria-label="장르 (선택)" placeholder="장르"></div></form>
  </div>
- <div class="foot end"><input class="gen" id="ev_genre" form="evAdd" aria-label="장르" placeholder="장르 (선택)"><button class="go" type="submit" form="evAdd">플랜 추가</button></div>
+ <div class="foot end"><button class="go" type="submit" form="evAdd">플랜 추가</button></div>
 </dialog>
 <dialog id="itemDlg" aria-labelledby="idT">
  <div class="dh"><h2 id="idT">공통 지출</h2><button type="button" class="ghost" data-close="itemDlg">닫기</button></div>
@@ -583,16 +585,21 @@ function renderFigs(){const t=totals();const q=[...plans.values()].filter(needBo
  .map(([c,l,v])=>`<div class="fig ${c}"><span>${l}</span><b>${v}</b></div>`).join('')}
 function monthOpts(sel,from=0,to=12){const base=thisYM();const L=[];for(let k=from;k<=to;k++)L.push(addM(base,k));if(sel&&!L.includes(sel))L.push(sel);L.sort();
  return `<option value="">미정</option>`+L.map(m=>`<option value="${m}" ${m===sel?'selected':''}>${ymLabel(m)}</option>`).join('')}
-const whereHTML=(L,n,v)=>[...L.map(e=>['ev:'+e.id,esc(e.short||e.name),e.sub?` <small>${esc(e.sub)}</small>`:'']),['스튜디오','스튜디오',''],['야외','야외','']].map(([k,t,x])=>`<label${k.startsWith('ev:')?' class="evo"':''}><input type="checkbox" name="${n}" value="${esc(k)}"${k===v?' checked':''}><span>${t}${x}</span></label>`).join('');
+const whereHTML=(L,n,v)=>[...L.map(e=>['ev:'+e.id,esc(e.short||e.name),e.sub?` <small>${esc(e.sub)}</small>`:'']),['행사',L.length?'다른 행사':'행사',''],['스튜디오','스튜디오',''],['야외','야외','']].map(([k,t,x])=>`<label${k.startsWith('ev:')?' class="evo"':''}><input type="checkbox" name="${n}" value="${esc(k)}"${k===v?' checked':''}><span>${t}${x}</span></label>`).join('');
 const wherePick=(box,t)=>box.querySelectorAll('input').forEach(i=>{if(i!==t)i.checked=false});
 function adWhere(){const v=$('#adWhere input:checked')?.value||'',d=$('#ad_date').value,m=$('#ad_month').value;
  const L=d?allEv().filter(e=>inRange(d,e)&&evShown(e)):m?allEv().filter(e=>e.start.slice(0,7)===m&&evShown(e)).map(e=>({...e,sub:md(e.start)})):[];$('#adWhere').innerHTML=whereHTML(L,'ad_w',v)}
-const adHead=()=>{const d=$('#ad_date').value,m=$('#ad_month').value;$('#adW').textContent=d?md(d):m?ymLabel(m)+' · 날짜 미정':'언제 할지 미정';adWhere()};
-const adMonth=m=>{$('#ad_month').innerHTML=monthOpts(m);$('#ad_month').value=m};
-function openAdd(at){if(!db)return toast('아직 연결되지 않았어요');const d=at.startsWith('d:')?at.slice(2):'';$('#ad_date').value=d;adMonth(d?d.slice(0,7):at.startsWith('m:')?at.slice(2):'');$('#adWhere').innerHTML='';adHead();$('#ad_title').value='';$('#ad_work').value='';$('#addDlg').showModal();$('#ad_title').focus()}
-$('#ad_date').onchange=e=>{if(e.target.value)adMonth(e.target.value.slice(0,7));adHead()};
-$('#adWhere').onchange=e=>{wherePick($('#adWhere'),e.target);const v=e.target.value,ev=e.target.checked&&v.startsWith('ev:')&&findEv(v.slice(3));if(ev&&!$('#ad_date').value){$('#ad_date').value=ev.start;adMonth(ev.start.slice(0,7));adHead()}};
-$('#ad_month').onchange=e=>{if($('#ad_date').value.slice(0,7)!==e.target.value)$('#ad_date').value='';adHead()};
+const adHead=()=>{const d=$('#ad_date').value,m=$('#ad_month').value;$('#adW').textContent=d?md(d):m?ymLabel(m)+' 중 (날짜 미정)':'미정';adWhere()};
+const adMonth=m=>{$('#ad_month').value=m};
+/* 언제: 한 칸에서 달만 고르거나 날짜까지 고름 */
+let adCm='';const adOpen=on=>{$('#ad_cal').hidden=!on;$('#ad_when').setAttribute('aria-expanded',on);if(on){adCm=$('#ad_month').value||thisYM();adCal()}};
+function adCal(){const ym=adCm,[y,m]=ym.split('-').map(Number),f=new Date(y,m-1,1).getDay(),n=new Date(y,m,0).getDate(),D=$('#ad_date').value,M=$('#ad_month').value,E=allEv().filter(evShown);let g=WD.split('').map(d=>`<i>${d}</i>`).join('')+'<i></i>'.repeat(f);
+ for(let d=1;d<=n;d++){const k=ym+'-'+pad(d),w=(f+d-1)%7,ev=E.filter(e=>inRange(k,e)).map(e=>e.short||e.name);g+=`<button type="button" data-ad="${k}" class="${w===0||HOL.get(k)?'sun ':w===6?'sat ':''}${k===today()?'td ':''}${k===D?'on ':''}${ev.length?'e':''}" aria-label="${esc(md(k)+(ev.length?' '+ev.join(', '):''))}" title="${esc(ev.join(', '))}">${d}</button>`}
+ $('#ad_cal').innerHTML=`<div class="mch"><button type="button" data-adm="-1" aria-label="이전 달">◀</button><b>${ymLabel(ym)}</b><button type="button" data-adm="1" aria-label="다음 달">▶</button></div><button type="button" class="mcm${!D&&M===ym?' on':''}" data-ad="${ym}">${m}월 중으로만 정하기</button><div class="mcg">${g}</div><button type="button" class="mcn" data-ad="">언제 할지 미정으로 두기</button>`}
+function openAdd(at){if(!db)return toast('아직 연결되지 않았어요');const d=at.startsWith('d:')?at.slice(2):'';$('#ad_date').value=d;adMonth(d?d.slice(0,7):at.startsWith('m:')?at.slice(2):'');$('#adWhere').innerHTML='';adHead();adOpen(false);$('#ad_title').value='';$('#ad_work').value='';$('#addDlg').showModal();$('#ad_title').focus()}
+$('#ad_when').onclick=()=>adOpen($('#ad_cal').hidden);
+$('#ad_cal').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.adm){adCm=addM(adCm,+b.dataset.adm);adCal();$(`#ad_cal [data-adm="${b.dataset.adm}"]`).focus();return}const v=b.dataset.ad;$('#ad_date').value=v.length>7?v:'';adMonth(v.slice(0,7));adHead();adOpen(false);$('#ad_when').focus()};
+$('#adWhere').onchange=e=>{wherePick($('#adWhere'),e.target);const v=e.target.value,ev=e.target.checked&&v.startsWith('ev:')&&findEv(v.slice(3));if(ev&&!$('#ad_date').value){$('#ad_date').value=ev.start;adMonth(ev.start.slice(0,7));adHead();if(!$('#ad_cal').hidden)adOpen(true)}};
 /* 창 바깥을 누르면 닫기. 바로 저장되지 않는 창에 적던 내용이 있으면 닫지 않음 */
 const outOf=(d,e)=>{const r=d.getBoundingClientRect();return e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)};
 $$('dialog').forEach(d=>{let dn=false,dirty=false;const auto=d.id==='planDlg'||d.id==='gcDlg';
@@ -774,10 +781,12 @@ function vCal(){const base=addM(thisYM(),off);const ms=[0,1,2].map(k=>addM(base,
  ${trash.size?`<details class="trashbox" id="trashBox"${trashOpen?' open':''}><summary>폐기함 · ${trash.size}개</summary><div class="tlist">${[...trash.values()].sort((a,b)=>(b.trashedAt||0)-(a.trashedAt||0)).map(p=>`<div class="tl"><span><b>${esc(p.title)}</b> <small>${p.date?md(p.date):p.month?ymLabel(p.month):'날짜 미정'} · ${new Date(p.trashedAt||0).toLocaleDateString('ko-KR')} 폐기</small></span><button type="button" class="ghost mini" data-restore="${esc(p.id)}">되살리기</button></div>`).join('')}</div></details>`:''}`}
 /* ---------- 날짜 창 ---------- */
 let curDay='';
+const tmTag=p=>bk(p).start?`<span class="tmt">${esc(bk(p).start)}${bk(p).end?'–'+esc(bk(p).end):''}</span>`:'';
+const whereOf=p=>(bk(p).place||'').trim()||p.kind||'-';
 function openDay(k){curDay=k;$('#dyT').textContent=md(k)+(HOL.get(k)?' · '+HOL.get(k):'');$('#dy_title').value='';$('#dy_genre').value='';
  const E=allEv().filter(e=>inRange(k,e)&&evShown(e));$('#dyWhere').innerHTML=whereHTML(E,'dy_w','');$('#dyEvL').hidden=true;
  const P=[...plans.values()].filter(p=>p.date===k).sort(byStart),row=(attr,t,s)=>`<button type="button" class="dl" ${attr}><b>${t}</b><small>${s}</small></button>`;
- const X=dayRows(k);$('#dyList').innerHTML=(P.length?'<h3>이날 넣은 플랜</h3>':'')+[...P.map(p=>row(`data-plan="${esc(p.id)}"`,esc(label(p)),[p.kind||'종류 미정',bk(p).start,bk(p).place].filter(Boolean).map(esc).join(' · ')))].join('')+(X?'<h3>다른 일정</h3>'+X:'');$('#dyList').hidden=!$('#dyList').innerHTML;
+ const X=dayRows(k);$('#dyList').innerHTML=(P.length?'<h3>플랜</h3>':'')+[...P.map(p=>row(`data-plan="${esc(p.id)}"`,esc(label(p))+tmTag(p),esc(whereOf(p))))].join('')+(X?'<h3>다른 일정</h3>'+X:'');$('#dyList').hidden=!$('#dyList').innerHTML;
  hidePop();$('#dayDlg').showModal();if(canHover)$('#dy_title').focus()}
 $('#dyWhere').onchange=e=>{wherePick($('#dyWhere'),e.target);const v=$('#dyWhere input:checked')?.value||'',ev=v.startsWith('ev:')&&findEv(v.slice(3));$('#dyEvL').hidden=!ev;if(ev)$('#dyEvL').innerHTML=`${esc(ev.name)}${ev.place?' · '+esc(ev.place):''} <button type="button" class="ghost mini" data-ev="${esc(ev.id)}">행사 정보</button>`};
 $('#dyAdd').onsubmit=async e=>{e.preventDefault();const title=$('#dy_title').value.trim();if(!title)return $('#dy_title').focus();if(!db)return toast('아직 연결되지 않았어요');
@@ -790,11 +799,11 @@ function openEv(id,day){const e=findEv(id);if(!e)return;curEv=id;if($('#dayDlg')
  $('#evT').textContent=e.name;$('#evW').textContent=span(e.start,e.end);const u=safeUrl(e.link);
  $('#evInfo').innerHTML=`<p style="margin:0 0 8px">${e.place?esc(e.place):'장소 미정'}</p>${e.status==='check'?'<p class="late" style="margin:0 0 8px">날짜·장소 확인이 더 필요해요. 가기 전에 안내 페이지를 봐 주세요.</p>':''}${u?`<a class="lnk" href="${esc(u)}" target="_blank" rel="noopener">행사 안내 · ${esc(host(u))} ↗</a>`:''}`;
  $('#evInfo').insertAdjacentHTML('beforeend',evExtra(e));
- $('#evPlans').innerHTML=goers(e).sort(byWhen).map(p=>`<button type="button" class="dl" data-plan="${esc(p.id)}"><b>${esc(label(p))}</b><small>${md(p.date)} · 가는 플랜</small></button>`).join('');
+ $('#evPlans').innerHTML=goers(e).sort(byWhen).map(p=>`<button type="button" class="dl" data-plan="${esc(p.id)}"><b>${esc(label(p))}${tmTag(p)}</b><small>${md(p.date)}</small></button>`).join('');
  $('#ev_day').innerHTML=daysOf(e).map(k=>`<option value="${k}"${k===day?' selected':''}>${md(k)}</option>`).join('');
  $('#ev_pick').innerHTML='<option value="">새 플랜 만들기</option>'+[...plans.values()].filter(p=>!p.date||(inRange(p.date,e)&&p.eventId!==e.id)).sort(byWhen).map(p=>`<option value="${esc(p.id)}">${esc(label(p))} · ${p.date?md(p.date):p.month?ymLabel(p.month):'미정'}</option>`).join('');
  evNew();$('#ev_title').value='';$('#ev_genre').value='';$('#evDlg').showModal()}
-const evNew=()=>{const h=!!$('#ev_pick').value;$('#ev_title').hidden=h;$('#ev_genre').style.visibility=h?'hidden':''};$('#ev_pick').onchange=evNew;
+const evNew=()=>{const h=!!$('#ev_pick').value;$('#ev_title').parentNode.style.display=h?'none':''};$('#ev_pick').onchange=evNew;
 $('#evAdd').onsubmit=async ev=>{ev.preventDefault();const e=findEv(curEv);if(!e||!db)return;const date=$('#ev_day').value,pid=$('#ev_pick').value,title=$('#ev_title').value.trim();
  if(!pid&&!title){toast('캐릭터·플랜 이름을 적어 주세요');return $('#ev_title').focus()}
  const d=evFields(e,date,plans.get(pid));
