@@ -8,7 +8,7 @@
 <link rel="icon" href="favicon.svg?v=1" type="image/svg+xml">
 <link rel="icon" href="icon-192.png?v=1" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#ffe1ee">
+<link rel="manifest" href="manifest.webmanifest?v=1"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="코스 플랜"><meta name="theme-color" content="#ffe1ee">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -94,7 +94,7 @@ nav button{padding:0 13px}
 </style>
 <div id="gate"><div style="width:min(420px,100%)"><h1>코스 플랜</h1><p id="gateMsg">구글 계정으로 로그인해 주세요.</p><button type="button" class="go" id="loginBtn">Google로 로그인</button><form id="newGrp" hidden autocomplete="off" style="display:grid;gap:10px;text-align:start"><label>그룹 이름<input id="ng_name" placeholder="예: 파백 × 네코"></label><button class="go" type="submit">새 그룹 만들기</button><p class="hint" style="line-height:1.7">초대를 기다리는 중이면, 초대할 사람에게 이 이메일을 알려 주세요: <b id="myMail"></b><br>초대되면 이 화면이 자동으로 바뀌어요.</p><button type="button" class="ghost" id="gateOut">다른 계정으로 로그인</button></form></div></div>
 <header><div class="wrap">
- <div class="acct" id="acct"><select id="grpSel" aria-label="그룹 전환" hidden style="width:auto;min-height:32px;padding:2px 8px;font-size:13px"></select><button type="button" id="grpBtn">그룹 설정</button><span id="meMail"></span><button type="button" id="legBtn" class="leg" hidden></button><button type="button" id="gcBtn">내 구글 일정</button><button type="button" id="expBtn">백업 받기</button><button type="button" id="impBtn">백업 불러오기</button><input type="file" id="impFile" accept="application/json,.json" hidden><button type="button" id="outBtn">로그아웃</button></div>
+ <div class="acct" id="acct"><select id="grpSel" aria-label="그룹 전환" hidden style="width:auto;min-height:32px;padding:2px 8px;font-size:13px"></select><button type="button" id="grpBtn">그룹 설정</button><span id="meMail"></span><button type="button" id="legBtn" class="leg" hidden></button><button type="button" id="appBtn" hidden>앱으로 설치</button><button type="button" id="gcBtn">내 구글 일정</button><button type="button" id="expBtn">백업 받기</button><button type="button" id="impBtn">백업 불러오기</button><input type="file" id="impFile" accept="application/json,.json" hidden><button type="button" id="outBtn">로그아웃</button></div>
  <div class="top"><h1 id="gTitle">코스 플랜</h1><button type="button" id="moreBtn" aria-expanded="false" aria-controls="acct" aria-label="설정·백업·로그아웃">⋯</button></div>
  <div class="figs" id="figs"></div>
  <nav role="tablist">
@@ -383,6 +383,8 @@ details.more>div{padding-bottom:12px;display:grid;gap:10px}
 #txtBody{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;line-height:1.75;padding:16px 20px 24px;overflow:auto;flex:1}
 #lb{background:#000;width:auto;max-width:96vw}#lb img{display:block;max-width:96vw;max-height:88dvh}
 #lb button{position:absolute;top:8px;right:8px;background:#000a;color:#fff}
+#appBar{position:fixed;inset:auto 10px calc(10px + env(safe-area-inset-bottom));z-index:15;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:0 10px 30px #3a103040;display:flex;align-items:center;gap:12px;max-width:520px;margin-inline:auto}#appBar[hidden]{display:none}
+#appBar img{width:44px;height:44px;border-radius:11px;flex:none}#appBar p{margin:0;flex:1;font-size:13px;color:var(--mute);line-height:1.45}#appBar p b{display:block;font-size:15px;color:var(--ink)}#appBar .ab{display:grid;gap:4px;flex:none}#appBar button{min-height:36px;padding:0 14px;font-size:14px}
 #toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50;max-width:90vw;text-align:center}
 #toast.on{opacity:1}
 </style>
@@ -529,6 +531,7 @@ details.more>div{padding-bottom:12px;display:grid;gap:10px}
   <div class="row" style="justify-content:space-between"><button type="button" class="ghost mini" id="g_new">+ 새 그룹 만들기</button><button type="button" class="danger mini" id="g_leave">이 그룹에서 나가기</button></div>
  </div>
 </dialog>
+<div id="appBar" role="region" aria-label="앱 설치" hidden><img src="icon-192.png?v=1" alt=""><p id="appMsg"></p><div class="ab"><button type="button" class="go" id="appGo">설치</button><button type="button" class="ghost" id="appNo">나중에</button></div></div>
 <div id="toast" role="status"></div>
 
 <script>
@@ -1278,6 +1281,19 @@ render();loadCal();
 const CFG=window.COSPLAN||{};
 let fs=null,groups=new Map(),gid=null,grp=null,unsubG=null,unsubs=[];
 const scoped=id=>{const base='groups/'+id+'/';return{collection:c=>fs.collection(base+c),doc:p=>fs.doc(base+p),batch:()=>fs.batch()}};
+/* 앱처럼 설치: 폰에서만 추천, '나중에'를 누르면 2주 동안 안 뜸 */
+let insEv=null,appAsk=false;const UA=navigator.userAgent,isIOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),isPhone=isIOS||/Android/.test(UA),inApp=/KAKAOTALK|NAVER\(|Instagram|FBA[NV]|Twitter|Line\//i.test(UA);
+const isApp=()=>matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
+const appHide=d=>{$('#appBar').hidden=true;if(d)try{localStorage.setItem('cos_app',Date.now()+d*864e5)}catch{}};
+function appBar(force){const later=(()=>{try{return +localStorage.getItem('cos_app')||0}catch{return 0}})();$('#appBtn').hidden=isApp()||!(isPhone||insEv);
+ if(isApp()||(!force&&(!isPhone||later>Date.now())))return;
+ $('#appMsg').innerHTML='<b>앱처럼 설치할 수 있어요</b>'+(inApp?"지금은 다른 앱 안에서 열려 있어요. 메뉴에서 '다른 브라우저로 열기'를 누른 뒤 설치해 주세요":insEv?'홈 화면에서 바로 열려요':isIOS?"공유 버튼을 누르고 '홈 화면에 추가'를 골라 주세요":"브라우저 메뉴에서 '홈 화면에 추가'를 골라 주세요");
+ $('#appGo').hidden=!insEv||inApp;$('#appNo').textContent=insEv&&!inApp?'나중에':'닫기';$('#appBar').hidden=false}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();insEv=e;$('#appBtn').hidden=isApp();if(appAsk)appBar()});
+addEventListener('appinstalled',()=>{insEv=null;appHide(0);$('#appBtn').hidden=true;toast('설치했어요 · 홈 화면에서 열어 주세요')});
+$('#appGo').onclick=async()=>{const e=insEv;if(!e)return;insEv=null;$('#appBar').hidden=true;e.prompt();const c=await e.userChoice.catch(()=>null);if(c?.outcome!=='accepted')appHide(14)};
+$('#appNo').onclick=()=>appHide(14);$('#appBtn').onclick=()=>{$('#acct').classList.remove('open');$('#moreBtn').setAttribute('aria-expanded',false);appBar(true)};
+if('serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{});
 const gate=(msg,mode)=>{$('#gate').hidden=false;$('#gateMsg').textContent=msg;$('#loginBtn').hidden=mode!=='login';$('#newGrp').hidden=mode!=='new';if(mode==='new'){$('#myMail').textContent=me?.email||'';$('#ng_name').focus()}};
 const isOwner=()=>!!grp&&grp.owner===me?.email;
 function stopData(){clearTimeout(bzT);BZ.clear();unsubs.forEach(u=>u());unsubs=[];plans.clear();items.clear();trash.clear();myEvents.clear();db=null;['psDlg','meDlg','planDlg','itemDlg','addDlg','dayDlg','evDlg','gcDlg','wpDlg','blDlg','txtDlg','refDlg'].forEach(i=>{if($('#'+i).open)$('#'+i).close()})}
@@ -1291,7 +1307,7 @@ function startData(){unsubs.forEach(u=>u());got={p:false,i:false};note('불러�
   er=>{clearTimeout(timer);console.error(er);note(er?.code==='permission-denied'?'이 그룹의 데이터에 접근할 수 없어요 (멤버인지 확인).':'데이터를 불러오지 못했어요.')});
  unsubs=[sub('plans',plans,'p'),sub('items',items,'i'),sub('myEvents',myEvents,'e'),bzSub()];checkLegacy()}
 function openGroup(id){if(gid===id&&db){grp=groups.get(id);applyGroup();return}stopData();gid=id;grp=groups.get(id);try{localStorage.setItem('cos_gid',id)}catch{}
- db=scoped(id);$('#gate').hidden=true;off=0;applyGroup();startData()}
+ db=scoped(id);$('#gate').hidden=true;off=0;applyGroup();startData();if(!appAsk){appAsk=true;setTimeout(()=>{if($('#gate').hidden)appBar()},1500)}}
 function watchGroups(){unsubG?.();unsubG=fs.collection('groups').where('members','array-contains',me.email).onSnapshot(s=>{groups.clear();s.docs.forEach(d=>groups.set(d.id,{...d.data(),id:d.id}));
   if(!groups.size){stopData();gid=null;grp=null;if($('#grpDlg').open)$('#grpDlg').close();gate('아직 그룹이 없어요. 새 그룹을 만들거나, 초대받을 때까지 기다려 주세요.','new');return}
   let saved='';try{saved=localStorage.getItem('cos_gid')||''}catch{}
