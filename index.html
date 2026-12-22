@@ -64,13 +64,11 @@ button.up{background:none;font-weight:400;border-radius:12px;min-height:0;width:
 
 <style>
 header{background:var(--pinkbg);padding:10px 16px 0}
-header .wrap{display:grid;grid-template-columns:minmax(170px,1fr) minmax(0,620px);gap:0 16px;align-items:center}header .wrap>*{grid-column:1/-1}header .wrap>.top{grid-column:1}header .wrap>.quick{grid-column:2}
+header .wrap{display:grid;grid-template-columns:minmax(170px,1fr) auto;gap:0 16px;align-items:center}header .wrap>*{grid-column:1/-1}header .wrap>.top{grid-area:1/1}header .wrap>.acct{grid-area:1/2;margin:0}
 .wrap{max-width:1240px;margin:0 auto}
 header h1{font-size:clamp(28px,3.4vw,38px);color:var(--pink)}
-.qplan{display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr) minmax(0,8.5em) auto;gap:6px}.qplan>*{min-height:40px}
-.prev{font-size:14px;color:var(--mute);margin:0}
 .top{display:flex;align-items:center;gap:8px}.top h1{flex:1;overflow-wrap:anywhere}
-#qpOpen,#moreBtn{display:none}
+#moreBtn{display:none}
 .figs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px}
 .fig{display:flex;align-items:center;gap:6px;background:var(--card);border-radius:10px;padding:4px 12px}.fig:last-child{order:-1}
 .fig span{font-size:13px;color:var(--mute)}
@@ -85,10 +83,9 @@ nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
 header{padding:10px 12px 0}
 header .wrap{display:flex;flex-direction:column;align-items:stretch}.top{order:-1}
 header h1{font-size:26px}
-#qpOpen,#moreBtn{display:block;flex:none;min-height:44px}#qpOpen{padding:0 14px;font-size:15px}
+#moreBtn{display:block;flex:none;min-height:44px}
 #moreBtn{width:44px;padding:0;background:var(--card);color:var(--mute);font-size:20px;line-height:1}
 .acct{display:none;justify-content:flex-start}.acct.open{display:flex;margin:8px 0 0}.acct button{min-height:40px;padding:0 12px;font-size:13px}
-.quick{display:none;margin:10px 0 0}.quick.open{display:block}.qplan{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}.qplan #qp_title{grid-column:1/-1;order:-1}.qplan>*{min-height:44px}
 .figs{flex-wrap:nowrap;overflow-x:auto;margin:10px -12px 6px;padding:0 12px;scrollbar-width:none}.figs::-webkit-scrollbar{display:none}
 .fig{flex:none;padding:5px 10px}
 .fig span{font-size:12px}.fig b{font-size:14px;white-space:nowrap}
@@ -98,12 +95,7 @@ nav button{padding:0 13px}
 <div id="gate"><div style="width:min(420px,100%)"><h1>코스 플랜</h1><p id="gateMsg">구글 계정으로 로그인해 주세요.</p><button type="button" class="go" id="loginBtn">Google로 로그인</button><form id="newGrp" hidden autocomplete="off" style="display:grid;gap:10px;text-align:start"><label>그룹 이름<input id="ng_name" placeholder="예: 파백 × 네코"></label><button class="go" type="submit">새 그룹 만들기</button><p class="hint" style="line-height:1.7">초대를 기다리는 중이면, 초대할 사람에게 이 이메일을 알려 주세요: <b id="myMail"></b><br>초대되면 이 화면이 자동으로 바뀌어요.</p><button type="button" class="ghost" id="gateOut">다른 계정으로 로그인</button></form></div></div>
 <header><div class="wrap">
  <div class="acct" id="acct"><select id="grpSel" aria-label="그룹 전환" hidden style="width:auto;min-height:32px;padding:2px 8px;font-size:13px"></select><button type="button" id="grpBtn">그룹 설정</button><span id="meMail"></span><button type="button" id="legBtn" class="leg" hidden></button><button type="button" id="expBtn">백업 받기</button><button type="button" id="impBtn">백업 불러오기</button><input type="file" id="impFile" accept="application/json,.json" hidden><button type="button" id="outBtn">로그아웃</button></div>
- <div class="top"><h1 id="gTitle">코스 플랜</h1><button type="button" class="go" id="qpOpen" aria-expanded="false" aria-controls="qp">+ 플랜 추가</button><button type="button" id="moreBtn" aria-expanded="false" aria-controls="acct" aria-label="설정·백업·로그아웃">⋯</button></div>
- <div class="quick">
-  <form id="qp" aria-label="플랜 추가" autocomplete="off">
-   <div class="qplan"><input id="qp_work" aria-label="장르" placeholder="장르 (선택)"><input id="qp_title" aria-label="캐릭터·플랜 이름" placeholder="추가할 캐릭터 · 플랜 이름"><select id="qp_month" aria-label="예정 월"></select><button class="go" type="submit">추가</button></div>
-  </form>
- </div>
+ <div class="top"><h1 id="gTitle">코스 플랜</h1><button type="button" id="moreBtn" aria-expanded="false" aria-controls="acct" aria-label="설정·백업·로그아웃">⋯</button></div>
  <div class="figs" id="figs"></div>
  <nav role="tablist">
   <button type="button" role="tab" data-tab="cal" aria-selected="true">달력</button>
@@ -132,6 +124,10 @@ main{max-width:1240px;margin:0 auto;padding:16px 16px 60px}
 .wd:first-child,.day.sun .dn{color:var(--pink)}.wd:last-child,.day.sat .dn{color:var(--lav)}
 .day{min-height:96px;border-radius:12px;background:var(--bg);padding:4px;display:flex;flex-direction:column;gap:3px}
 .day.blank{background:none}
+.day[data-drop]{cursor:pointer;position:relative}
+@media(hover:hover){body:not(.dnd) .day[data-drop]:hover:not(:has(.chip:hover))::after{content:"+";position:absolute;top:1px;right:8px;font-size:18px;line-height:1.3;font-weight:700;color:var(--pink)}}
+.addp{min-height:36px;padding:0 12px;border-radius:9px;font-size:14px;background:none;border:1.5px dashed var(--pink);color:var(--pink);flex:none}
+#addDlg{width:min(400px,calc(100vw - 24px))}
 .day.today{box-shadow:inset 0 0 0 2px var(--pink)}
 .dn{font-size:14px;color:var(--mute);padding-inline-start:4px;line-height:1.3}
 .chip{display:flex;align-items:flex-start;gap:4px;width:100%;min-height:30px;padding:4px 8px;border-radius:9px;font-size:14px;line-height:1.3;font-weight:700;text-align:start;white-space:normal;overflow-wrap:anywhere;word-break:keep-all;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -148,14 +144,13 @@ body.dnd,body.dnd *{cursor:grabbing!important}
 body.dnd .calbar [data-act=mprev],body.dnd .calbar [data-act=mnext]{border-color:var(--pink);color:var(--pink)}
 .undated{background:var(--card);border-radius:20px;padding:12px 14px;margin-bottom:16px}
 .undated h2{font-size:22px;margin-bottom:6px}
-.undated.none{display:none}body.dnd .undated.none{display:block}
 .hidden-note{font-size:13px;color:var(--mute);margin:0 0 10px}
 @media(max-width:700px){.grid{gap:2px}.day{min-height:64px;padding:2px}.chip{font-size:12px;padding:3px 4px;word-break:break-all}.day .chip i{display:none}.dn{font-size:12px}.month{padding:10px}
 main{padding:6px 10px 60px;display:flex;flex-direction:column}.hidden-note{order:1;margin:0}
 .calbar{padding:6px 0;margin-bottom:4px;gap:6px;justify-content:flex-start}.calbar .row{width:100%}.calbar .row button{flex:1;min-height:40px;padding:0 6px;font-size:14px}
 .legend{flex-wrap:nowrap;overflow-x:auto;width:100%;white-space:nowrap;font-size:12px;gap:10px;scrollbar-width:none}.legend::-webkit-scrollbar{display:none}.legend span{flex:none}
 .undated{padding:8px 10px;margin-bottom:10px;border-radius:16px}.undated h2{font-size:17px}
-.undated .tbd{flex-wrap:nowrap;overflow-x:auto;padding:5px 6px;min-height:46px}.undated .tbd .chip{flex:none;white-space:nowrap}
+.undated .tbd{flex-wrap:nowrap;overflow-x:auto;padding:5px 6px;min-height:46px}.undated .tbd .chip{flex:none;white-space:nowrap}.undated .tbd{scrollbar-width:none}.undated .tbd::-webkit-scrollbar{display:none}
 .month h2{font-size:22px;margin-bottom:6px}.month{margin-bottom:12px}}
 #pop{position:fixed;z-index:20;width:min(300px,92vw);background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px #3a103040;pointer-events:none;font-size:14px}
 </style>
@@ -372,6 +367,9 @@ details.more>div{padding-bottom:12px;display:grid;gap:10px}
 <dialog id="cfDlg" aria-labelledby="cfT"><div class="db"><h2 id="cfT" style="font-size:22px;color:var(--pink)"></h2><p class="hint" style="font-size:14px;line-height:1.6">달력에서 빠지고 맨 아래 '폐기함'으로 옮겨져요. 준비물·비용 기록은 그대로 남고(비용 합계에도 계속 들어가요), 폐기함에서 언제든 되살릴 수 있어요.</p><div class="row" style="justify-content:flex-end"><button type="button" class="ghost" id="cfNo">취소</button><button type="button" class="danger" id="cfYes">폐기할게요</button></div></div></dialog>
 <dialog id="txtDlg" aria-labelledby="txT"><div class="dh"><div><h2 id="txT">예약 문자·안내사항</h2><span class="w" id="txW"></span></div><div class="row"><button type="button" class="ghost" id="t_copy">복사</button><button type="button" class="ghost" data-close="txtDlg">닫기</button></div></div><div id="txtBody"></div></dialog>
 
+<dialog id="addDlg" aria-labelledby="adT"><form id="adF" autocomplete="off">
+ <div class="dh"><div><h2 id="adT">플랜 추가</h2><span class="w" id="adW"></span></div><button type="button" class="ghost" data-close="addDlg">닫기</button></div>
+ <div class="db"><input id="ad_title" aria-label="캐릭터·플랜 이름" placeholder="캐릭터 · 플랜 이름"><div class="row" style="flex-wrap:nowrap"><input id="ad_work" aria-label="장르" placeholder="장르 (선택)"><button class="go" type="submit" style="flex:none">추가</button></div></div></form></dialog>
 <dialog id="itemDlg" aria-labelledby="idT">
  <div class="dh"><h2 id="idT">공통 지출</h2><button type="button" class="ghost" data-close="itemDlg">닫기</button></div>
  <div class="db">
@@ -506,17 +504,15 @@ function renderFigs(){const t=totals();const q=[...plans.values()].filter(needBo
  .map(([c,l,v])=>`<div class="fig ${c}"><span>${l}</span><b>${v}</b></div>`).join('')}
 function monthOpts(sel,from=0,to=12){const base=thisYM();const L=[];for(let k=from;k<=to;k++)L.push(addM(base,k));if(sel&&!L.includes(sel))L.push(sel);L.sort();
  return `<option value="">미정</option>`+L.map(m=>`<option value="${m}" ${m===sel?'selected':''}>${ymLabel(m)}</option>`).join('')}
-$('#qp_month').innerHTML=monthOpts('').replace('>미정<','>월 미정<');
-const narrow=()=>matchMedia('(max-width:700px)').matches;
-function openAdd(on){document.querySelector('.quick').classList.toggle('open',on);const b=$('#qpOpen');b.setAttribute('aria-expanded',on);b.textContent=on?'닫기':'+ 플랜 추가';if(on)$('#qp_title').focus()}
-$('#qpOpen').onclick=()=>openAdd($('#qpOpen').getAttribute('aria-expanded')!=='true');
+let addAt='none';
+function openAdd(at){if(!db)return toast('아직 연결되지 않았어요');addAt=at;$('#adW').textContent=at==='none'?'언제 할지 미정':at.startsWith('m:')?ymLabel(at.slice(2))+' · 날짜 미정':md(at.slice(2));$('#ad_title').value='';$('#ad_work').value='';$('#addDlg').showModal();$('#ad_title').focus()}
+$('#addDlg').addEventListener('click',e=>{if(e.target.id==='addDlg')e.target.close()});
 $('#moreBtn').onclick=()=>{const on=$('#acct').classList.toggle('open');$('#moreBtn').setAttribute('aria-expanded',on)};
-$('#qp').addEventListener('submit',async e=>{e.preventDefault();if(!db)return toast('아직 연결되지 않았어요');
- const title=$('#qp_title').value.trim();if(!title){toast('캐릭터·플랜 이름을 적어 주세요');$('#qp_title').focus();return}
- const month=$('#qp_month').value,now=Date.now();
- try{await db.collection('plans').doc().set({title,work:$('#qp_work').value.trim(),short:'',month,date:'',kind:'',memo:'',refs:[],refLink:'',booking:null,created:now,updated:now});
-  toast(`${title} 추가됨 · ${month?ymLabel(month):'미정'}`);$('#qp_title').value='';if(narrow())openAdd(false);else $('#qp_title').focus();
-  if(month){const k=monthsBetween(thisYM(),month);if(k<off||k>off+2){off=Math.max(0,k);render()}}}catch(er){fail(er)}});
+$('#adF').addEventListener('submit',async e=>{e.preventDefault();if(!db)return toast('아직 연결되지 않았어요');
+ const title=$('#ad_title').value.trim();if(!title){toast('캐릭터·플랜 이름을 적어 주세요');$('#ad_title').focus();return}
+ const date=addAt.startsWith('d:')?addAt.slice(2):'',month=date?date.slice(0,7):addAt.startsWith('m:')?addAt.slice(2):'',now=Date.now();
+ $('#addDlg').close();toast(`${title} 추가됨 · ${date?md(date):month?ymLabel(month)+' 미정':'미정'}`);
+ try{await db.collection('plans').doc().set({title,work:$('#ad_work').value.trim(),short:'',month,date,kind:'',memo:'',refs:[],refLink:'',booking:null,created:now,updated:now})}catch(er){fail(er)}});
 
 function newItem(o){const now=Date.now();const pays=o.pays||[];return{planId:o.planId||'',cat:o.cat,name:CAT[o.cat],route:o.route||'',link:'',memo:'',pays,cost:sumP(pays),payer:pays[0]?.payer||'pool',date:today(),stage:o.stage||'none',eta:'',sale:{state:'plan',price:0,ship:'',paid:false,pool:false},created:now,updated:now}}
 /* ---------- calendar ---------- */
@@ -528,7 +524,7 @@ function monthHTML(ym){const all=[...plans.values()];const und=all.filter(p=>!p.
  for(let i=0;i<first;i++)cells+='<div class="day blank"></div>';
  for(let d=1;d<=n;d++){const k=ym+'-'+pad(d),w=(first+d-1)%7;cells+=`<div class="day${w===0?' sun':w===6?' sat':''}${k===td?' today':''}" data-drop="d:${k}"><span class="dn">${d}</span>${dat.filter(p=>p.date===k).sort((a,b)=>(a.booking?.start||'99')<(b.booking?.start||'99')?-1:1).map(chip).join('')}</div>`}
  return `<section class="month"><h2>${ymLabel(ym)}<small>${und.length+dat.length}개</small></h2>
- <div class="tbd${und.length?'':' empty-s'}" data-drop="m:${ym}">${und.length?`<span>날짜 미정</span>${und.map(chip).join('')}`:'날짜 미정 플랜 없음 · 여기로 끌어다 놓으면 이 달 미정'}</div>
+ <div class="tbd${und.length?'':' empty-s'}" data-drop="m:${ym}"><span>날짜 미정</span>${und.map(chip).join('')}<button type="button" class="addp" data-addp="m:${ym}" aria-label="${ymLabel(ym)} 날짜 미정 플랜 추가">+ 추가</button></div>
  <div class="grid">${cells}</div></section>`}
 function vCal(){const base=addM(thisYM(),off);const ms=[0,1,2].map(k=>addM(base,k));const all=[...plans.values()];
  const w=p=>p.date?p.date.slice(0,7):p.month;
@@ -536,8 +532,8 @@ function vCal(){const base=addM(thisYM(),off);const ms=[0,1,2].map(k=>addM(base,
  const nodate=all.filter(p=>!p.date&&!p.month).sort(byWhen);
  return `<div class="calbar"><div class="row"><button type="button" class="ghost" data-act="mprev">◀ 이전 달</button><button type="button" class="ghost" data-act="mnow">이번 달</button><button type="button" class="ghost" data-act="mnext">다음 달 ▶</button></div>
  <div class="legend"><span><i style="background:var(--lav)"></i>위시</span><span><i style="background:var(--pink)"></i>준비 중</span><span><i style="background:var(--mint)"></i>준비 완료</span><span><i style="background:var(--line)"></i>촬영 끝</span><span><i style="background:var(--warnbg);box-shadow:inset 0 0 0 1.5px var(--warn)"></i>? 종류·스튜디오 미정</span></div></div>
- <p class="hidden-note">카드를 끌어서 다른 날짜나 '날짜 미정' 칸에 놓으면 옮겨져요${matchMedia('(hover:none)').matches?' (휴대폰은 카드를 길게 누른 뒤 끌기)':''}. 끄는 중에 ◀ ▶ 버튼 위에 잠깐 올리면 달이 넘어가요.${before?` · 앞쪽 달에 안 끝난 플랜 ${before}개`:''}${after?` · 뒤쪽 달에 플랜 ${after}개`:''}</p>
- <div class="undated${nodate.length?'':' none'}"><h2>언제 할지 미정 <small style="font:500 14px 'IBM Plex Sans KR',sans-serif;color:var(--mute)">${nodate.length}개</small></h2><div class="tbd" style="margin:0" data-drop="none">${nodate.map(chip).join('')||'<span style="color:var(--mute);font-weight:400">여기로 놓으면 날짜·월 모두 미정</span>'}</div></div>
+ <p class="hidden-note">날짜 빈 곳을 누르면 그날 플랜을 추가해요. 카드를 끌어서 다른 날짜나 '날짜 미정' 칸에 놓으면 옮겨져요${matchMedia('(hover:none)').matches?' (휴대폰은 카드를 길게 누른 뒤 끌기)':''}. 끄는 중에 ◀ ▶ 버튼 위에 잠깐 올리면 달이 넘어가요.${before?` · 앞쪽 달에 안 끝난 플랜 ${before}개`:''}${after?` · 뒤쪽 달에 플랜 ${after}개`:''}</p>
+ <div class="undated"><h2>언제 할지 미정 <small style="font:500 14px 'IBM Plex Sans KR',sans-serif;color:var(--mute)">${nodate.length}개</small></h2><div class="tbd" style="margin:0" data-drop="none"><button type="button" class="addp" data-addp="none">+ 플랜 추가</button>${nodate.map(chip).join('')}</div></div>
  ${ms.map(monthHTML).join('')}
  ${trash.size?`<details class="trashbox" id="trashBox"${trashOpen?' open':''}><summary>폐기함 · ${trash.size}개</summary><div class="tlist">${[...trash.values()].sort((a,b)=>(b.trashedAt||0)-(a.trashedAt||0)).map(p=>`<div class="tl"><span><b>${esc(p.title)}</b> <small>${p.date?md(p.date):p.month?ymLabel(p.month):'날짜 미정'} · ${new Date(p.trashedAt||0).toLocaleDateString('ko-KR')} 폐기</small></span><button type="button" class="ghost mini" data-restore="${esc(p.id)}">되살리기</button></div>`).join('')}</div></details>`:''}`}
 let trashOpen=false;document.addEventListener('toggle',e=>{if(e.target.id==='trashBox')trashOpen=e.target.open},true);
@@ -824,7 +820,8 @@ document.addEventListener('click',async e=>{if(noClick){e.preventDefault();e.sto
  const rs=t.closest('[data-restore]');if(rs){restore(rs.dataset.restore);return}
  const ad=t.closest('[data-add]');if(ad){addRow(ad.dataset.add);return}
  const it=t.closest('[data-item]');if(it){e.preventDefault();openItem(it.dataset.item);return}
- const pl=t.closest('[data-plan]');if(pl){e.preventDefault();openPlan(pl.dataset.plan);return}},false);
+ const pl=t.closest('[data-plan]');if(pl){e.preventDefault();openPlan(pl.dataset.plan);return}
+ const ap=t.closest('[data-addp]')?.dataset.addp||t.closest('.day[data-drop]')?.dataset.drop;if(ap)openAdd(ap)},false);
 let sTimers={};
 document.addEventListener('change',e=>{const t=e.target;
  if(t.dataset.eta){upd(t.dataset.eta,{stage:'ship',eta:t.value});return}
@@ -840,7 +837,7 @@ let fs=null,groups=new Map(),gid=null,grp=null,unsubG=null,unsubs=[];
 const scoped=id=>{const base='groups/'+id+'/';return{collection:c=>fs.collection(base+c),doc:p=>fs.doc(base+p),batch:()=>fs.batch()}};
 const gate=(msg,mode)=>{$('#gate').hidden=false;$('#gateMsg').textContent=msg;$('#loginBtn').hidden=mode!=='login';$('#newGrp').hidden=mode!=='new';if(mode==='new'){$('#myMail').textContent=me?.email||'';$('#ng_name').focus()}};
 const isOwner=()=>!!grp&&grp.owner===me?.email;
-function stopData(){unsubs.forEach(u=>u());unsubs=[];plans.clear();items.clear();trash.clear();db=null;['planDlg','itemDlg','cfDlg','txtDlg'].forEach(i=>{if($('#'+i).open)$('#'+i).close()})}
+function stopData(){unsubs.forEach(u=>u());unsubs=[];plans.clear();items.clear();trash.clear();db=null;['planDlg','itemDlg','addDlg','cfDlg','txtDlg'].forEach(i=>{if($('#'+i).open)$('#'+i).close()})}
 function applyGroup(){if(!grp)return;PAY={...PAY0};for(const k of PK){const v=(grp.payers||{})[k];if(v&&String(v).trim())PAY[k]=String(v).trim()}
  document.title=grp.name||'코스 플랜';$('#gTitle').textContent=grp.name||'코스 플랜';
  const sel=$('#grpSel');sel.hidden=groups.size<2;sel.innerHTML=[...groups.values()].sort((a,b)=>(a.created||0)-(b.created||0)).map(g=>`<option value="${esc(g.id)}"${g.id===gid?' selected':''}>${esc(g.name||'그룹')}</option>`).join('');
