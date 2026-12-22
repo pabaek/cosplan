@@ -178,6 +178,17 @@ button.dn{min-height:0;padding:0 4px;border-radius:6px;background:none;font-weig
 .src{font-size:13px;color:var(--mute);margin:0 0 10px}
 #dayDlg,#evDlg{width:min(520px,calc(100vw - 16px))}
 @media(max-width:700px){.dtop{min-height:18px;gap:1px}button.dn{padding:0 2px}.hn{font-size:10px}.day:has(.evs) .dtop{flex-wrap:wrap}.evs{flex:1 0 100%;gap:3px;height:14px}.ev{pointer-events:none;font-size:10px;line-height:14px;text-overflow:clip;padding:0 1px}.ev~.ev{display:none}.em{font-size:9px}.em[data-n]{font-size:0}.em[data-n]::after{content:'+' attr(data-n);font-size:9px}.src{order:1}}
+.mu{color:var(--mute)}.dot{display:inline-block;flex:none;width:9px;height:9px;border-radius:50%;background:var(--lav)}.dot.buying{background:var(--pink)}.dot.ready{background:var(--mint)}.dot.done{background:var(--line)}.dot.q{background:var(--warn)}
+#pop.pe{padding:0;overflow:hidden}.evh{padding:12px 14px 11px;background:var(--lavbg)}.evh b{display:block;font-size:17px;line-height:1.35;word-break:keep-all}.evh div+b{margin-top:7px}
+.evk,.evd{display:inline-block;margin-inline-end:5px;padding:1px 9px;border-radius:99px;font-size:12px;font-weight:700;line-height:1.6;background:var(--lav);color:#fff}.evd{background:var(--card);color:var(--lav)}.evd.ck{background:var(--warnbg);color:var(--warn)}
+.evr{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin:0;font-size:14px;line-height:1.5}.evr dt{color:var(--mute);font-size:13px}.evr dd{margin:0;font-weight:500;word-break:keep-all}.evr .mu{font-size:13px;font-weight:400}.evp .evr{padding:11px 14px 12px}
+.evg{display:grid;gap:5px;padding:10px 14px 12px;border-top:1px solid var(--line);font-size:14px}.evg small{color:var(--mute);font-size:12px}.evg span{display:flex;align-items:center;gap:7px;font-weight:700}.evg em{font-style:normal;font-weight:400;font-size:13px;color:var(--mute)}.evh+.evg{border-top:0}
+.evc{display:grid;gap:12px;justify-items:start;padding:14px;border-radius:16px;background:var(--card)}.evc .evd:not(.ck){background:var(--lavbg)}.evw{margin:0;padding:8px 12px;border-radius:10px;background:var(--warnbg);color:var(--warn);font-size:13px;line-height:1.5}
+.allp{background:var(--card);border-radius:20px;padding:0 14px;margin-bottom:16px}.allp>summary{display:flex;align-items:center;gap:8px;min-height:52px;cursor:pointer;list-style:none}.allp summary::-webkit-details-marker{display:none}.allp>summary b{font-size:17px}.allp>summary span{flex:1;color:var(--mute);font-size:14px}.allp>summary::after,.apo>summary::after{content:'';width:8px;height:8px;margin-inline-end:4px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);rotate:45deg;translate:0 -2px}.allp[open]>summary::after,.apo[open]>summary::after{rotate:-135deg;translate:0 2px}
+.apb{columns:340px;column-gap:18px;padding-bottom:12px}.apg{break-inside:avoid;margin-bottom:12px}.apg.wide{break-inside:auto}.apg h3{display:flex;gap:6px;align-items:baseline;margin:0;padding:6px 4px;font-size:14px;color:var(--pink);border-bottom:1.5px solid var(--line)}.apg h3 small{color:var(--mute);font-size:12px;font-weight:500}
+.apr{display:grid;grid-template-columns:9px 4.6em minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;min-height:42px;padding:5px 4px;border-radius:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font-weight:500;font-size:14px;text-align:start;break-inside:avoid}.apr:last-child{border-bottom:0}.apr:hover{background:var(--bg)}.apd{color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}.apn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.apn small{margin-inline-start:6px;color:var(--mute);font-size:12px}.apw{max-width:10em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mute);font-size:13px;text-align:end}.apw em{margin-inline-end:6px;font-style:normal;color:var(--pink)}
+.apo{border-top:1.5px solid var(--line)}.apo>summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;cursor:pointer;color:var(--mute);font-size:14px;list-style:none}
+@media(max-width:700px){.allp{padding:0 10px;margin-bottom:10px;border-radius:16px}.allp>summary{min-height:44px}.apw{max-width:7.5em}}
 #pop{position:fixed;z-index:20;width:min(300px,92vw);background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px #3a103040;pointer-events:none;font-size:14px}
 </style>
 <main id="view"></main>
@@ -413,7 +424,7 @@ details.more>div{padding-bottom:12px;display:grid;gap:10px}
  <div class="foot end"><button type="button" class="ghost mini" id="dyPs">+ 개인 일정</button><button type="button" class="tlink" id="dyEv">목록에 없는 행사 추가</button><button class="go" type="submit" form="dyAdd">플랜 추가</button></div>
 </dialog>
 <dialog id="evDlg" aria-labelledby="evT">
- <div class="dh"><div><h2 id="evT"></h2><span class="w" id="evW"></span></div><button type="button" class="ghost" data-close="evDlg">닫기</button></div>
+ <div class="dh"><h2 id="evT"></h2><button type="button" class="ghost" data-close="evDlg">닫기</button></div>
  <div class="db"><div id="evInfo"></div><div class="dlist" id="evPlans"></div>
   <form class="box" id="evAdd" autocomplete="off"><h3 class="bt plain">이 행사에 플랜 추가</h3>
    <label>가는 날<select id="ev_day"></select></label>
@@ -754,9 +765,15 @@ const byStart=(a,b)=>(bk(a).start||'99')<(bk(b).start||'99')?-1:1;
 function chip(p){const nb=needBook(p),b=bk(p),ev=p.date&&p.eventId&&findEv(p.eventId),pl=ev&&inRange(p.date,ev)&&b.place===ev.name?'':b.place;
  const sub=p.date?[b.start?`<span>${esc(b.start)}<span class="wide">~${esc(b.end||'')}</span></span>`:'',pl?`<span class="wide">${esc(pl)}</span>`:''].filter(Boolean).join('<span class="wide"> · </span>'):'';
  return `<button type="button" class="chip ${status(p)}${nb?' q':''}" data-pid="${esc(p.id)}" data-plan="${esc(p.id)}">${nb?'<i aria-label="미정">?</i>':''}<span>${esc(label(p))}${sub?`<small class="ct">${sub}</small>`:''}</span></button>`}
+/* 행사 정보: 달력 말풍선과 행사 창이 같이 씀 */
+const dayGap=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);
+const evTags=e=>{const t=today(),z=e.end||e.start,d=e.start>t?'D-'+dayGap(t,e.start):z<t?'끝난 행사':'진행 중';return `<span class="evk">${esc(e.mine?'직접 넣은 행사':(e.kind?e.kind+' ':'')+'행사')}</span><span class="evd">${d}</span>${e.status==='check'?'<span class="evd ck">일정 확인 필요</span>':''}`};
+const evRows=e=>`<dl class="evr"><dt>날짜</dt><dd>${span(e.start,e.end)}</dd><dt>장소</dt><dd>${e.place?esc(e.place):'<span class="mu">미정</span>'}${e.region?` <span class="mu">${esc(e.region)}</span>`:''}</dd></dl>`;
+function evPop(e){const G=goers(e).sort(byWhen);return `<div class="evp"><div class="evh"><div>${evTags(e)}</div><b>${esc(e.name)}</b></div>${evRows(e)}${G.length?`<div class="evg"><small>가는 플랜 ${G.length}</small>${G.slice(0,5).map(p=>`<span><i class="dot ${status(p)}"></i>${esc(label(p))}${e.end&&e.end!==e.start?` <em>${md(p.date)}</em>`:''}</span>`).join('')}${G.length>5?`<span class="mu">외 ${G.length-5}개</span>`:''}</div>`:''}</div>`}
+const evMore=k=>`<div class="evp"><div class="evh"><b>${md(k)} 행사</b></div><div class="evg">${allEv().filter(e=>inRange(k,e)&&evShown(e)).map(e=>`<span><i class="dot wish"></i>${esc(e.name)}${e.place?` <em>${esc(e.place)}</em>`:''}</span>`).join('')}</div></div>`;
 /* 행사는 날짜 숫자 줄에 짧은 이름으로: 가는 행사 먼저, 두 개까지, 나머지는 +n */
 function evLine(k,E){const L=E.filter(e=>inRange(k,e)).map(e=>({e,on:goers(e).length>0})).sort((a,b)=>b.on-a.on);if(!L.length)return '';
- return `<span class="evs">${L.slice(0,2).map(({e,on})=>`<button type="button" class="ev${on?' on':''}" data-ev="${esc(e.id)}" title="${esc(e.name)}${e.status==='check'?' (날짜 확인 필요)':''}" aria-label="행사 ${esc(e.name)}${on?', 플랜 있음':''}">${esc(e.short||e.name)}</button>`).join('')}${L.length>1?`<span class="em" data-n="${L.length-1}">${L.length>2?'+'+(L.length-2):''}</span>`:''}</span>`}
+ return `<span class="evs">${L.slice(0,2).map(({e,on})=>`<button type="button" class="ev${on?' on':''}" data-ev="${esc(e.id)}" aria-label="행사 ${esc(e.name)}${on?', 플랜 있음':''}">${esc(e.short||e.name)}</button>`).join('')}${L.length>1?`<span class="em" data-n="${L.length-1}" data-more="${k}">${L.length>2?'+'+(L.length-2):''}</span>`:''}</span>`}
 function monthHTML(ym){const all=[...plans.values()];const und=all.filter(p=>!p.date&&p.month===ym).sort(byWhen);const dat=all.filter(p=>p.date&&p.date.slice(0,7)===ym);
  const[y,m]=ym.split('-').map(Number);const first=new Date(y,m-1,1).getDay(),n=new Date(y,m,0).getDate(),td=today();
  const E=allEv().filter(e=>e.start.slice(0,7)<=ym&&(e.end||e.start).slice(0,7)>=ym&&evShown(e));
@@ -768,6 +785,12 @@ function monthHTML(ym){const all=[...plans.values()];const und=all.filter(p=>!p.
  return `<section class="month"><h2>${ymLabel(ym)}<small>${und.length+dat.length}개</small></h2>
  <div class="tbd${und.length?'':' empty-s'}" data-drop="m:${ym}"><span>날짜 미정</span>${und.map(chip).join('')}<button type="button" class="addp" data-addp="m:${ym}" aria-label="${ymLabel(ym)} 날짜 미정 플랜 추가">+ 추가</button></div>
  <div class="grid">${cells}</div></section>`}
+/* 전체 플랜: 달·미정으로 나뉜 플랜을 한곳에. 접은 상태는 기기에 기억 */
+let allOpen=(()=>{try{return localStorage.getItem('cos_all')==='1'}catch{return false}})(),oldOpen=false;
+const apRow=p=>`<button type="button" class="apr" data-pid="${esc(p.id)}" data-plan="${esc(p.id)}"><i class="dot ${needBook(p)?'q':status(p)}"></i><span class="apd">${p.date?md(p.date):'미정'}</span><span class="apn"><b>${esc(p.title||label(p))}</b>${p.work?`<small>${esc(p.work)}</small>`:''}</span><span class="apw">${bk(p).start?`<em>${esc(bk(p).start)}</em>`:''}${esc(whereOf(p))}</span></button>`;
+function allPlans(){const A=[...plans.values()].sort(byWhen),old=A.filter(isDone).reverse(),now=A.filter(p=>!isDone(p)),g=new Map();for(const p of now){const k=p.date?p.date.slice(0,7):p.month||'';g.has(k)||g.set(k,[]);g.get(k).push(p)}
+ const K=[...g.keys()].filter(Boolean).sort();if(g.has(''))K.push('');const box=(t,L)=>`<section class="apg"><h3>${t}<small>${L.length}</small></h3>${L.map(apRow).join('')}</section>`;
+ return `<details class="allp" id="allBox"${allOpen?' open':''}><summary><b>전체 플랜</b><span>${now.length}개</span></summary><div class="apb">${K.map(k=>box(k?ymLabel(k):'언제 할지 미정',g.get(k))).join('')||'<p class="mu" style="margin:0">아직 플랜이 없어요</p>'}</div>${old.length?`<details class="apo" id="oldBox"${oldOpen?' open':''}><summary>지난 촬영 ${old.length}개</summary><div class="apb"><section class="apg wide">${old.map(apRow).join('')}</section></div></details>`:''}</details>`}
 function vCal(){const base=addM(thisYM(),off);const ms=[0,1,2].map(k=>addM(base,k));const all=[...plans.values()];
  const w=p=>p.date?p.date.slice(0,7):p.month;
  const before=all.filter(p=>w(p)&&w(p)<ms[0]&&!isDone(p)).length,after=all.filter(p=>w(p)&&w(p)>ms[2]).length;
@@ -775,6 +798,7 @@ function vCal(){const base=addM(thisYM(),off);const ms=[0,1,2].map(k=>addM(base,
  return `<div class="calbar"><div class="row"><button type="button" class="ghost" data-act="mprev">◀ 이전 달</button><button type="button" class="ghost" data-act="mnow">이번 달</button><button type="button" class="ghost" data-act="mnext">다음 달 ▶</button></div>
  <div class="legend"><span><i style="background:var(--lav)"></i>위시</span><span><i style="background:var(--pink)"></i>준비 중</span><span><i style="background:var(--mint)"></i>준비 완료</span><span><i style="background:var(--line)"></i>촬영 끝</span><span><i style="background:var(--warnbg);box-shadow:inset 0 0 0 1.5px var(--warn)"></i>? 종류·스튜디오 미정</span></div></div>
  <p class="hidden-note">날짜 빈 곳을 누르면 그날 플랜을 추가해요. 날짜 옆 작은 글씨는 행사예요 (보라색은 플랜을 넣은 행사). 카드를 끌어서 다른 날짜나 '날짜 미정' 칸에 놓으면 옮겨져요${matchMedia('(hover:none)').matches?' (휴대폰은 카드를 길게 누른 뒤 끌기)':''}. 끄는 중에 ◀ ▶ 버튼 위에 잠깐 올리면 달이 넘어가요.${before?` · 앞쪽 달에 안 끝난 플랜 ${before}개`:''}${after?` · 뒤쪽 달에 플랜 ${after}개`:''}</p>
+ ${allPlans()}
  <div class="undated"><h2>언제 할지 미정 <small style="font:500 14px 'IBM Plex Sans KR',sans-serif;color:var(--mute)">${nodate.length}개</small></h2><div class="tbd" style="margin:0" data-drop="none"><button type="button" class="addp" data-addp="none">+ 플랜 추가</button>${nodate.map(chip).join('')}</div></div>
  ${ms.map(monthHTML).join('')}
  <p class="src">${CAL.failed?'공휴일·행사 자료를 불러오지 못했어요. 새로고침해 주세요.':CAL.updated?`공휴일·행사 자료 ${esc(CAL.updated)} 기준`:''}${GC?.show?` · 내 구글 일정 ${gcWhen()} 기준 <button type="button" class="ghost mini" data-act="gcSync">새로고침</button>`:''}${me&&bzLive(bzMine())?` · <b>내 일정 '있음'만 공개 중 (${bzWhen(bzMine().until)}까지)</b>`:''}</p>
@@ -796,10 +820,10 @@ $('#dyAdd').onsubmit=async e=>{e.preventDefault();const title=$('#dy_title').val
 let curEv='';
 const daysOf=e=>{const r=[];let d=new Date(e.start+'T12:00');const z=e.end||e.start;for(let i=0;i<31;i++){const k=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());if(k>z)break;r.push(k);d.setDate(d.getDate()+1)}return r};
 function openEv(id,day){const e=findEv(id);if(!e)return;curEv=id;if($('#dayDlg').open)$('#dayDlg').close();hidePop();
- $('#evT').textContent=e.name;$('#evW').textContent=span(e.start,e.end);const u=safeUrl(e.link);
- $('#evInfo').innerHTML=`<p style="margin:0 0 8px">${e.place?esc(e.place):'장소 미정'}</p>${e.status==='check'?'<p class="late" style="margin:0 0 8px">날짜·장소 확인이 더 필요해요. 가기 전에 안내 페이지를 봐 주세요.</p>':''}${u?`<a class="lnk" href="${esc(u)}" target="_blank" rel="noopener">행사 안내 · ${esc(host(u))} ↗</a>`:''}`;
+ $('#evT').textContent=e.name;const u=safeUrl(e.link);
+ $('#evInfo').innerHTML=`<div class="evc"><div>${evTags(e)}</div>${evRows(e)}${e.status==='check'?'<p class="evw">날짜나 장소가 바뀔 수 있어요. 가기 전에 안내 페이지를 확인해 주세요.</p>':''}${u?`<a class="lnk" href="${esc(u)}" target="_blank" rel="noopener">행사 안내 페이지 ↗</a>`:''}</div>`;
  $('#evInfo').insertAdjacentHTML('beforeend',evExtra(e));
- $('#evPlans').innerHTML=goers(e).sort(byWhen).map(p=>`<button type="button" class="dl" data-plan="${esc(p.id)}"><b>${esc(label(p))}${tmTag(p)}</b><small>${md(p.date)}</small></button>`).join('');
+ const G=goers(e).sort(byWhen);$('#evPlans').hidden=!G.length;$('#evPlans').innerHTML=(G.length?'<h3>가는 플랜</h3>':'')+G.map(p=>`<button type="button" class="dl" data-plan="${esc(p.id)}"><b>${esc(label(p))}${tmTag(p)}</b><small>${md(p.date)}</small></button>`).join('');
  $('#ev_day').innerHTML=daysOf(e).map(k=>`<option value="${k}"${k===day?' selected':''}>${md(k)}</option>`).join('');
  $('#ev_pick').innerHTML='<option value="">새 플랜 만들기</option>'+[...plans.values()].filter(p=>!p.date||(inRange(p.date,e)&&p.eventId!==e.id)).sort(byWhen).map(p=>`<option value="${esc(p.id)}">${esc(label(p))} · ${p.date?md(p.date):p.month?ymLabel(p.month):'미정'}</option>`).join('');
  evNew();$('#ev_title').value='';$('#ev_genre').value='';$('#evDlg').showModal()}
@@ -822,16 +846,17 @@ function gcal(){const d=$('#s_date').value,a=getT('#s_sh','#s_sm'),b=getT('#s_eh
  return 'https://calendar.google.com/calendar/render?'+q}
 for(const ev of ['pointerdown','click','focus'])$('#s_gcal').addEventListener(ev,e=>{e.currentTarget.href=gcal()});
 
-let trashOpen=false;document.addEventListener('toggle',e=>{if(e.target.id==='trashBox')trashOpen=e.target.open},true);
+let trashOpen=false;document.addEventListener('toggle',e=>{const o=e.target.open;if(e.target.id==='trashBox')trashOpen=o;if(e.target.id==='oldBox')oldOpen=o;if(e.target.id==='allBox'){allOpen=o;try{localStorage.setItem('cos_all',o?'1':'0')}catch{}}},true);
 
 /* hover popover */
 const pop=$('#pop');let popFor=null;
-function showPop(el){const p=plans.get(el.dataset.pid);if(!p)return;popFor=el;pop.innerHTML=info(p);pop.hidden=false;
+const POPS='.chip[data-pid],.apr[data-pid],.ev[data-ev],.em[data-more]';
+function showPop(el){const d=el.dataset,p=d.pid&&plans.get(d.pid),e=d.ev&&findEv(d.ev),h=p?info(p):e?evPop(e):d.more?evMore(d.more):'';if(!h)return;popFor=el;pop.innerHTML=h;pop.classList.toggle('pe',!p);pop.hidden=false;
  const r=el.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;let x=Math.min(Math.max(8,r.left),innerWidth-pw-8),y=r.bottom+6;if(y+ph>innerHeight-8)y=Math.max(8,r.top-ph-6);pop.style.left=x+'px';pop.style.top=y+'px'}
 const hidePop=()=>{pop.hidden=true;popFor=null};
 const canHover=matchMedia('(hover:hover)').matches;
-document.addEventListener('mouseover',e=>{if(!canHover||drag?.on)return;const c=e.target.closest?.('.chip[data-pid]');if(c){if(c!==popFor)showPop(c)}else if(popFor)hidePop()});
-document.addEventListener('focusin',e=>{const c=e.target.closest?.('.chip[data-pid]');if(c&&e.target.matches(':focus-visible'))showPop(c);else if(popFor)hidePop()});
+document.addEventListener('mouseover',e=>{if(!canHover||drag?.on)return;const c=e.target.closest?.(POPS);if(c){if(c!==popFor)showPop(c)}else if(popFor)hidePop()});
+document.addEventListener('focusin',e=>{const c=e.target.closest?.(POPS);if(c&&e.target.matches(':focus-visible'))showPop(c);else if(popFor)hidePop()});
 addEventListener('scroll',()=>popFor&&hidePop(),{passive:true});
 
 /* ---------- drag & drop ---------- */
