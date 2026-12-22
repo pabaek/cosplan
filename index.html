@@ -235,6 +235,16 @@ td input[type=date]{max-width:11em}td input.pr{max-width:8em}
 <style>
 dialog{border:0;border-radius:22px;padding:0;background:var(--bg);color:var(--ink);width:min(680px,calc(100vw - 16px));max-height:calc(100dvh - 24px)}
 dialog::backdrop{background:#20102a88}
+/* 창 열고 닫기: 닫힐 때도 잠깐 보이며 사라짐. 못 쓰는 브라우저에서는 그냥 바로 바뀜 */
+dialog{--from:0 14px;opacity:0;translate:var(--from);overscroll-behavior:contain;transition:opacity .18s ease,translate .24s cubic-bezier(.2,.8,.2,1),scale .24s cubic-bezier(.2,.8,.2,1),display .24s allow-discrete,overlay .24s allow-discrete}
+dialog[open]{opacity:1;translate:none}dialog:not([open]){pointer-events:none}
+dialog::backdrop{opacity:0;transition:opacity .22s ease,display .24s allow-discrete,overlay .24s allow-discrete}dialog[open]::backdrop{opacity:1}
+@starting-style{dialog[open]{opacity:0;translate:var(--from)}dialog[open]::backdrop{opacity:0}}
+@media(max-width:700px){dialog{--from:0 36px}html:has(dialog[open]){overflow:hidden}}
+@media(prefers-reduced-motion:reduce){dialog::backdrop{transition:none!important}}
+#exitAsk{position:fixed;inset:0;z-index:40;display:grid;align-items:end;justify-items:center;padding:14px 14px calc(14px + env(safe-area-inset-bottom));background:#20102a88;animation:fadeIn .18s ease}#exitAsk>div{width:min(420px,100%);background:var(--bg);border-radius:22px;padding:18px;display:grid;gap:14px;animation:riseIn .24s cubic-bezier(.2,.8,.2,1)}
+#exitAsk h2{font-size:20px}#exitAsk p{margin:4px 0 0;font-size:14px;color:var(--mute)}#exitAsk .row{flex-wrap:nowrap}#exitAsk button{flex:1}
+@keyframes fadeIn{from{opacity:0}}@keyframes riseIn{from{translate:0 36px;opacity:0}}
 .dh{position:sticky;top:0;z-index:2;background:var(--pinkbg);padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .dh h2{font-size:23px;color:var(--pink)}
 .dh .w{display:block;font:500 13px "IBM Plex Sans KR",sans-serif;color:var(--mute)}
@@ -397,7 +407,7 @@ body.share>:is(header,main,#appBar,#note){display:none!important}body.share #ref
 .tlist{display:grid;gap:6px;padding-bottom:12px}.tl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:var(--bg);border-radius:12px;padding:6px 6px 6px 12px}.tl small{color:var(--mute)}
 #txtDlg{width:min(620px,calc(100vw - 40px));max-height:78dvh}#txtDlg[open]{display:flex;flex-direction:column}
 #txtBody{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;line-height:1.75;padding:16px 20px 24px;overflow:auto;flex:1}
-#lb{background:#000;width:auto;max-width:96vw}#lb img{display:block;max-width:96vw;max-height:88dvh}
+#lb{--from:none;background:#000;width:auto;max-width:96vw}#lb img{display:block;max-width:96vw;max-height:88dvh}
 #lb button{position:absolute;top:8px;right:8px;background:#000a;color:#fff}
 #appBar{position:fixed;inset:auto 10px calc(10px + env(safe-area-inset-bottom));z-index:15;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:0 10px 30px #3a103040;display:flex;align-items:center;gap:12px;max-width:520px;margin-inline:auto}#appBar[hidden]{display:none}
 #appBar img{width:44px;height:44px;border-radius:11px;flex:none}#appBar p{margin:0;flex:1;font-size:13px;color:var(--mute);line-height:1.45}#appBar p b{display:block;font-size:15px;color:var(--ink)}#appBar .ab{display:grid;gap:4px;flex:none}#appBar button{min-height:36px;padding:0 14px;font-size:14px}
@@ -406,7 +416,8 @@ body.share>:is(header,main,#appBar,#note){display:none!important}body.share #ref
 .mt [type=checkbox],.mv [type=checkbox]{width:18px;height:18px;min-height:0;padding:0;flex:none;margin:0 4px;accent-color:var(--mint)}.mt.ok input:not([type=checkbox],:placeholder-shown),.mv.ok>:not(input){opacity:.45;text-decoration:line-through}
 @media(max-width:560px){.mt{grid-template-columns:26px 56px minmax(0,1.6fr) minmax(56px,1fr) 32px}.mt [data-mk=n]{grid-column:3}.mt a{grid-column:4;grid-row:1}.mt button{grid-column:5;grid-row:1}.mt [data-mk=c]{grid-area:2/2/3/4}.mt [data-mk=m]{grid-area:2/4/3/6}.mt [data-mk=c]{margin-inline-end:0}}
 .mvs{display:grid;gap:2px;background:var(--card);border-radius:14px;padding:8px 10px}.mvs h4{margin:0 0 2px;font-size:13px;color:var(--mute);font-weight:400}.mv{display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px;min-height:32px;font-size:15px}.mv time{font-weight:700;font-variant-numeric:tabular-nums;min-width:44px}.mv a{color:var(--lav);font-weight:700}.mv small{color:var(--mute);font-size:13px}
-#toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50;max-width:90vw;text-align:center}
+#lb:not([open]){scale:.96}@starting-style{#lb[open]{scale:.96}}
+#toast{position:fixed;inset:auto auto calc(20px + env(safe-area-inset-bottom)) 50%;margin:0;border:0;width:max-content;translate:-50% 0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50;max-width:90vw;text-align:center}
 #toast.on{opacity:1}
 </style>
 
@@ -556,6 +567,7 @@ body.share>:is(header,main,#appBar,#note){display:none!important}body.share #ref
   <div class="row" style="justify-content:space-between"><button type="button" class="ghost mini" id="g_new">+ 새 그룹 만들기</button><button type="button" class="danger mini" id="g_leave">이 그룹에서 나가기</button></div>
  </div>
 </dialog>
+<div id="exitAsk" role="alertdialog" aria-labelledby="exT" hidden><div><div><h2 id="exT">앱을 종료할까요?</h2><p id="exMsg"></p></div><div class="row"><button type="button" class="ghost" id="exNo">계속 쓰기</button><button type="button" class="go" id="exGo">종료</button></div></div></div>
 <div id="appBar" role="region" aria-label="앱 설치" hidden><img src="icon-192.png?v=1" alt=""><p id="appMsg"></p><div class="ab"><button type="button" class="go" id="appGo">설치</button><button type="button" class="ghost" id="appNo">나중에</button></div></div>
 <div id="toast" role="status"></div>
 
@@ -595,7 +607,10 @@ const SVG={
 const SICON={none:SVG.no,ship:SVG.ship,done:SVG.ok,sell:SVG.sell,keep:SVG.keep};
 let trash=new Map();let db=null,me=null,plans=new Map(),items=new Map(),personal=new Map(),myEvents=new Map(),got={p:false,i:false},tab='cal',off=0,curPlan=null,curItem=null,pending=false,timer;
 
-const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)};
+/* 알림은 열린 창보다 위에 보이게 popover로 */
+const toast=t=>{const e=$('#toast');if(e.showPopover)try{e.popover='manual';if(e.matches(':popover-open'))e.hidePopover();e.showPopover()}catch{}e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>{e.classList.remove('on');e._t=setTimeout(()=>{try{e.hidePopover?.()}catch{}},250)},2200)};
+/* 탭·달을 넘길 때 살짝 미끄러지게 */
+const slide=(x,y)=>{if(!matchMedia('(prefers-reduced-motion:reduce)').matches)$('#view').animate?.([{opacity:.25,translate:`${x}px ${y}px`},{opacity:1,translate:'0 0'}],{duration:200,easing:'cubic-bezier(.2,.8,.2,1)'})};
 const note=t=>{$('#note').textContent=t};
 function fail(e){console.error(e);const c=e?.code||'';toast(!c&&!e?.status&&e?.message&&/저장소|KEY/.test(e.message)?e.message:c==='permission-denied'?'권한이 없어요 — 허용된 계정으로 로그인했는지 확인해 주세요':c==='resource-exhausted'?'오늘 무료 사용량을 넘었어요 — 내일 다시':e?.status?'드라이브 오류 ('+e.status+') — 잠시 후 다시':'저장 실패 — 잠시 후 다시')}
 const itemsOf=pid=>[...items.values()].filter(x=>(x.planId||'')===pid);
@@ -679,7 +694,8 @@ $('#adWhere').onchange=e=>{wherePick($('#adWhere'),e.target);const v=e.target.va
 const outOf=(d,e)=>{const r=d.getBoundingClientRect();return e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)};
 $$('dialog').forEach(d=>{let dn=false,dirty=false;const auto=d.id==='planDlg'||d.id==='gcDlg'||d.id==='blDlg';
  d.addEventListener('pointerdown',e=>{dn=outOf(d,e)});
- d.addEventListener('input',()=>{dirty=true});d.addEventListener('close',()=>{dirty=false});
+ d.addEventListener('input',()=>{dirty=true;d._w=0});d.addEventListener('close',()=>{dirty=false;d._w=0});d.hold=()=>{if(!dirty||auto||d._w)return false;d._w=1;toast('적던 내용이 있어요 — 한 번 더 뒤로 가면 닫혀요');return true};
+ d.addEventListener('cancel',e=>{if(e.target===d&&isPhone&&d.hold())e.preventDefault()});
  d.addEventListener('click',e=>{if(e.target.closest('.go'))dirty=false;if(!dn||!outOf(d,e))return;dn=false;if(dirty&&!auto)return toast('적던 내용이 있어요 — 닫으려면 닫기나 Esc');d.close()})});
 /* Enter로 확정: 입력칸은 폼이 처리하고, 나머지 자리와 공통 지출 창만 여기서 */
 for(const[i,f]of[['addDlg','adF'],['dayDlg','dyAdd'],['evDlg','evAdd']])$('#'+i).addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&!e.target.closest('input,button,a,textarea')){e.preventDefault();$('#'+f).requestSubmit()}});
@@ -1348,7 +1364,7 @@ let rvF='';function drawRef(){const p=getP(refId);if(!p)return;const N=k=>refsOf
 $('#rvB').addEventListener('click',e=>{const b=e.target.closest('[data-rvf]');if(b){rvF=b.dataset.rvf;drawRef()}});
 function openRef(id){refId=id;rvF='';gWatch(getP(id));drawRef();if(!$('#refDlg').open)$('#refDlg').showModal();layRef();$('#refDlg').scrollTop=0}
 function refSync(){const h=rHash();if(h&&!$('#refDlg').open){if(getP(h.p))openRef(h.p);else if(got.p){rClear();toast('그 플랜의 레퍼런스를 찾을 수 없어요')}}else if($('#refDlg').open)drawRef()}
-const rClear=()=>{if(rHash())history.replaceState(null,'',location.pathname+location.search)};
+const rClear=()=>{if(rHash())history.replaceState(history.state,'',location.pathname+location.search)};
 $('#refDlg').addEventListener('close',rClear);addEventListener('hashchange',()=>{if(db)refSync()});
 /* 사진을 줄마다 폭이 꽉 차게 맞춤(자르지 않고 크기만 조절). A=가로/세로 비율, W=폭, H=바라는 줄 높이, g=틈 → [{i,j,h}] */
 function packRows(A,W,H,g){const n=A.length,B=[0],P=[0];for(let e=1;e<=n;e++){B[e]=1/0;let sum=0;for(let i=e-1;i>=0;i--){sum+=A[i];const c=e-i;let h=(W-g*(c-1))/sum,x=(h-H)/H;if(h>H*1.25){h=H*1.25;x=e===n?.45:1.2}const v=B[i]+x*x*(x<0?1.6:1);if(v<B[e]){B[e]=v;P[e]=i}if(h<H*.45)break}}
@@ -1441,7 +1457,7 @@ const markSent=(id,on)=>{const v=items.get(id)?.sale||{};return upd(id,{sale:{sh
 async function upd(id,data){if(!db)return;const d={};for(const[k,v]of Object.entries(data)){if(k==='sale'&&v&&typeof v==='object')for(const[s,w]of Object.entries(v))d['sale.'+s]=w;else d[k]=v}
  try{await db.doc('items/'+id).update({...d,updated:Date.now()})}catch(e){fail(e)}}
 document.addEventListener('click',async e=>{if(noClick){e.preventDefault();e.stopPropagation();return}const t=e.target;
- const tb=t.closest('[data-tab]');if(tb){tab=tb.dataset.tab;$$('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b===tb));render();return}
+ const tb=t.closest('[data-tab]');if(tb){const T=$$('[data-tab]'),mv=T.indexOf(tb)-T.findIndex(b=>b.dataset.tab===tab);tab=tb.dataset.tab;if(mv)slide(mv>0?22:-22,0);$$('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b===tb));render();return}
  const cl=t.closest('[data-close]');if(cl){$('#'+cl.dataset.close).close();return}
  const zm=t.closest('[data-zoom]');if(zm){$('#lbImg').src=zm.dataset.zoom.startsWith('g:')?zm.src:thumb(zm.dataset.zoom,2000);$('#lb').showModal();return}
  const dr=t.closest('[data-delref]');if(dr){if(!dr.classList.contains('arm')){dr.classList.add('arm');dr.textContent='삭제?';setTimeout(()=>{dr.classList.remove('arm');dr.textContent='✕'},3000);return}
@@ -1450,7 +1466,7 @@ document.addEventListener('click',async e=>{if(noClick){e.preventDefault();e.sto
    toast(relay()||!(r?.by&&r.by!==me?.email)?'삭제됨':'목록에서 뺐어요 (파일은 올린 사람 드라이브에 남아 있어요)')}catch(er){fail(er)}return}
  const act=t.closest('[data-act]');
  if(act&&!act.closest('#p_items')){const a=act.dataset.act;
-  if(a==='mprev'){off--;render();return}if(a==='mnext'){off++;render();return}if(a==='mnow'){off=0;render();return}if(a==='gcSync'){gcRun();return}if(a==='evEdit'){$('#evDlg').close();openMe(curEv.slice(3));return}if(a==='bulk'){e.preventDefault();openBulk();return}if(a==='newCommon'){newCommon();return}
+  if(a==='mprev'){off--;render();slide(-22,0);return}if(a==='mnext'){off++;render();slide(22,0);return}if(a==='mnow'){if(off)slide(off>0?-22:22,0);off=0;render();return}if(a==='gcSync'){gcRun();return}if(a==='evEdit'){$('#evDlg').close();openMe(curEv.slice(3));return}if(a==='bulk'){e.preventDefault();openBulk();return}if(a==='newCommon'){newCommon();return}
   if(a==='sent'){markSent(act.dataset.id,true);toast('보냄으로 옮겼어요 · 판매·회수 탭에 남아 있어요');return}
   if(a==='arrived'){upd(act.dataset.id,{stage:'done',arr:'done',eta:''});toast('도착');return}}
  const wp=t.closest('[data-wipe]');if(wp){askWipe(wp.dataset.wipe);return}
@@ -1479,6 +1495,28 @@ const scoped=id=>{const base='groups/'+id+'/';return{collection:c=>fs.collection
 /* 앱처럼 설치: 폰에서만 추천, '나중에'를 누르면 2주 동안 안 뜸 */
 let insEv=null,appAsk=false;const UA=navigator.userAgent,isIOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),isPhone=isIOS||/Android/.test(UA),inApp=/KAKAOTALK|NAVER\(|Instagram|FBA[NV]|Twitter|Line\//i.test(UA);
 const isApp=()=>matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
+/* ---------- 뒤로가기 버튼 ----------
+   열린 창·메뉴·다른 탭을 한 겹으로 세고, 겹마다 방문 기록을 한 칸씩 쌓음(state.d = 겹 수).
+   뒤로 = 맨 위 한 겹만 닫기. 설치한 앱은 맨 아래에 한 칸을 더 두어 끄기 전에 물어봄 */
+const OPEN=[];let nvD=history.state?.d||0,nvHot=nvD>0,nvBusy=0,nvAsk=false,nvT=0,nvOff=false;history.replaceState({...history.state,d:nvD},'');
+const acctOff=()=>{$('#acct').classList.remove('open');$('#moreBtn').setAttribute('aria-expanded',false)};
+const nvTop=()=>OPEN.filter(d=>!(SHAREID&&d.id==='refDlg')).at(-1);
+const nvLayers=()=>OPEN.length-(SHAREID&&$('#refDlg').open?1:0)+($('#acct').classList.contains('open')?1:0)+(db&&tab!=='cal'?1:0);
+const nvWant=()=>nvLayers()+(isApp()&&nvHot&&!nvAsk?1:0);
+function nvSync(){if(nvBusy||nvOff)return;const w=nvWant();if(w>nvD)while(nvD<w)history.pushState({d:++nvD},'');else if(w<nvD){nvBusy=setTimeout(()=>{nvBusy=0;nvD=history.state?.d||0},800);history.go(w-nvD)}}
+const nvSoon=()=>{clearTimeout(nvT);nvT=setTimeout(nvSync,0)};
+const askExit=on=>{nvAsk=on;$('#exitAsk').hidden=!on;$('#exMsg').textContent='뒤로 버튼을 한 번 더 눌러도 꺼져요.';$('#exGo').hidden=false};
+addEventListener('popstate',e=>{if(!e.state){history.replaceState({d:nvD},'');return}/* 주소의 #이 바뀐 것 */
+ const d=e.state.d||0,was=nvD;nvD=d;if(rHash()&&!$('#refDlg').open&&(nvBusy||d<was))rClear();
+ if(nvBusy){clearTimeout(nvBusy);nvBusy=0;return nvSync()}
+ if(d>=nvWant())return nvSync();
+ const t=nvTop();if(t){if(!t.hold())t.close()}else if($('#acct').classList.contains('open'))acctOff();else if(db&&tab!=='cal')$('[data-tab=cal]').click();else if(isApp())askExit(true);
+ nvSoon()});
+new MutationObserver(M=>{for(const{target:d}of M){const i=OPEN.indexOf(d);if(d.open&&i<0)OPEN.push(d);else if(!d.open&&i>=0)OPEN.splice(i,1)}nvSoon()}).observe(document.body,{subtree:true,attributeFilter:['open']});
+document.addEventListener('click',()=>{nvHot=true;nvSoon()});
+$('#exitAsk').onclick=e=>{if(e.target.id==='exGo'){window.close();setTimeout(()=>{$('#exMsg').textContent='뒤로 버튼을 한 번 더 누르면 꺼져요.';$('#exGo').hidden=true},300)}else if(e.target.id==='exNo'||e.target===e.currentTarget)askExit(false)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&nvAsk)askExit(false)});
+nvSoon();
 const appHide=d=>{$('#appBar').hidden=true;if(d)try{localStorage.setItem('cos_app',Date.now()+d*864e5)}catch{}};
 function appBar(force){const later=(()=>{try{return +localStorage.getItem('cos_app')||0}catch{return 0}})();$('#appBtn').hidden=isApp()||!(isPhone||insEv);
  if(isApp()||(!force&&(!isPhone||later>Date.now())))return;
@@ -1548,12 +1586,15 @@ else{
  const auth=firebase.auth(),prov=new firebase.auth.GoogleAuthProvider();prov.setCustomParameters({prompt:'select_account'});
  /* 폰·설치한 앱: 팝업(firebaseapp.com 경유)은 임시 저장을 잃어 실패하기 쉬워, 구글에서 이 페이지로 바로 돌아오게 함 */
  const liUri=location.origin+location.pathname.replace(/index\.html$/,'');
- const goLogin=()=>{const st={s:rnd(24),n:rnd(24),h:/^#(ref|share)=/.test(location.hash)?location.hash:'',t:Date.now()};try{localStorage.setItem('cos_li',JSON.stringify(st))}catch{return toast('브라우저 저장소가 막혀 있어요 · 시크릿 모드를 끄고 다시 해 주세요')}
-  location.assign('https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:CFG.googleClientId,redirect_uri:liUri,response_type:'id_token',scope:'openid email profile',state:st.s,nonce:st.n,prompt:'select_account'}))};
+ addEventListener('pageshow',e=>{if(e.persisted&&nvOff)location.reload()});
+ const goLogin=()=>{const st={s:rnd(24),n:rnd(24),h:/^#(ref|share)=/.test(location.hash)?location.hash:'',t:Date.now()};
+  /* 구글로 갈 칸을 하나 만들어 두고, 로그인이 끝나면 떠나기 전 칸으로 되돌아감 → 뒤로가기로 구글 화면이 다시 나오지 않음 */
+  const hop=!isIOS&&history.length<40;if(hop){history.pushState(history.state,'');st.l=history.length}nvOff=true;try{localStorage.setItem('cos_li',JSON.stringify(st))}catch{nvOff=false;return toast('브라우저 저장소가 막혀 있어요 · 시크릿 모드를 끄고 다시 해 주세요')}
+  location[hop?'replace':'assign']('https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:CFG.googleClientId,redirect_uri:liUri,response_type:'id_token',scope:'openid email profile',state:st.s,nonce:st.n,prompt:'select_account'}))};
  let liBusy=false;const backLogin=async()=>{const q=new URLSearchParams(location.hash.slice(1));if(!q.get('state')||!(q.get('id_token')||q.get('error')))return;let o={};try{o=JSON.parse(localStorage.getItem('cos_li')||'{}');localStorage.removeItem('cos_li')}catch{}
-  history.replaceState(null,'',location.pathname+location.search+(o.h||''));if(q.get('error'))return q.get('error')==='access_denied'?0:toast('로그인 실패: '+q.get('error'));
+  history.replaceState({d:nvD},'',location.pathname+location.search+(o.h||''));if(q.get('error'))return q.get('error')==='access_denied'?0:toast('로그인 실패: '+q.get('error'));
   if(!o.s||o.s!==q.get('state')||Date.now()-o.t>9e5)return toast('로그인 시간이 지났어요 · 다시 눌러 주세요');liBusy=true;
-  try{const t=q.get('id_token'),c=JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));if(c.nonce!==o.n)throw{code:'nonce'};await auth.signInWithCredential(firebase.auth.GoogleAuthProvider.credential(t))}catch(er){console.error(er);liBusy=false;gate('구글 계정으로 로그인해 주세요.','login');toast('로그인 실패: '+(er?.code||''))}finally{liBusy=false}};
+  try{const t=q.get('id_token'),c=JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));if(c.nonce!==o.n)throw{code:'nonce'};await auth.signInWithCredential(firebase.auth.GoogleAuthProvider.credential(t));const k=o.l?history.length-o.l+1:0;if(k>0&&history.length<50){nvOff=true;setTimeout(()=>{nvOff=false;nvSoon()},1500);history.go(-k)}}catch(er){console.error(er);liBusy=false;gate('구글 계정으로 로그인해 주세요.','login');toast('로그인 실패: '+(er?.code||''))}finally{liBusy=false}};
  const login=()=>isPhone||isApp()?goLogin():auth.signInWithPopup(prov).then(r=>{const t=r.credential?.accessToken;if(t)setTok(t,3500)}).catch(er=>{console.error(er);if(er?.code!=='auth/popup-closed-by-user'&&er?.code!=='auth/cancelled-popup-request')toast('로그인 실패: '+(er?.code||''))});
  $('#loginBtn').onclick=login;$('#gateOut').onclick=()=>auth.signOut().then(login);
  $('#outBtn').onclick=async()=>{if(bzMine())try{await Promise.race([bzStop(),new Promise(z=>setTimeout(z,3000))])}catch{}try{sessionStorage.removeItem('cos_dt')}catch{}dTok=null;gcForget();auth.signOut()};
