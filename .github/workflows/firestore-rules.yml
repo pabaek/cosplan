@@ -1,0 +1,43 @@
+# firestore.rules가 바뀌면 Firebase에 반영. 열쇠(비밀값) 없이 구글의 GitHub 연동(Workload Identity)으로 인증
+name: Firestore 규칙 반영
+on:
+  push:
+    branches: [main]
+    paths: [firestore.rules, .github/workflows/firestore-rules.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency: firestore-rules
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PROJECT: cosplan-226da
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - id: auth
+        uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed # v2
+        with:
+          workload_identity_provider: projects/554589460154/locations/global/workloadIdentityPools/github/providers/cosplan
+          service_account: rules-deployer@cosplan-226da.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_lifetime: 300s
+          create_credentials_file: false
+      - name: 규칙 검사 후 반영
+        env:
+          TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: |
+          set -euo pipefail
+          api() { curl -sS --fail-with-body -H "Authorization: Bearer $TOKEN" -H "x-goog-user-project: $PROJECT" -H 'Content-Type: application/json' "$@"; }
+          base=https://firebaserules.googleapis.com/v1/projects/$PROJECT
+          jq -n --rawfile c firestore.rules '{source:{files:[{name:"firestore.rules",content:$c}]}}' > body.json
+          # 문법 오류가 있으면 여기서 멈추고 기존 규칙은 그대로
+          api "$base:test" -d @body.json > test.json
+          jq -e '[.issues[]? | select(.severity=="ERROR")] | length == 0' test.json > /dev/null || { cat test.json; exit 1; }
+          name=$(api "$base/rulesets" -d @body.json | jq -r .name)
+          api -X PATCH "$base/releases/cloud.firestore" -d "$(jq -n --arg n "projects/$PROJECT/releases/cloud.firestore" --arg r "$name" '{release:{name:$n,rulesetName:$r}}')"
+          echo "반영됨: $name"
