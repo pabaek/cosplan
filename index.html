@@ -161,7 +161,8 @@ main{padding:6px 10px 60px;display:flex;flex-direction:column}.hidden-note{order
 .gce{font-size:12px;line-height:1.35;color:var(--mute);border-inline-start:2.5px solid var(--mute);padding:0 5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #bzState{color:var(--mute)}.bzb{display:grid;gap:8px;margin-top:12px;padding:12px;border-radius:14px;background:var(--card)}#bzName,#bzFor{min-width:0;flex:1 1 0}
 .gce.bz{color:var(--ink);border:0;border-radius:6px;background:repeating-linear-gradient(135deg,var(--line) 0 5px,transparent 5px 10px) var(--card);font-weight:700}
-#gcDlg{width:min(440px,calc(100vw - 24px))}#gcDlg p{margin:0;font-size:14px;line-height:1.65}.gcl{display:grid;gap:2px}.gcl label{display:flex;align-items:center;gap:8px;min-height:38px;font-size:15px;overflow-wrap:anywhere}.gcl input{width:20px;height:20px;min-height:0;flex:none}
+#gcDlg{width:min(440px,calc(100vw - 24px))}#gcDlg p{margin:0;font-size:14px;line-height:1.65}.gcl{display:grid;gap:2px}.gcl label{display:flex;align-items:center;gap:8px;min-height:38px;font-size:15px;overflow-wrap:anywhere}.gwq summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none}.gwq summary::-webkit-details-marker{display:none}.gwq summary span{color:var(--mute);font-size:13px;text-decoration:underline;text-underline-offset:3px}.gwq p{color:var(--mute);margin-top:6px!important}.gwo{display:flex;flex-wrap:wrap;gap:0 18px}
+.gcl input{width:20px;height:20px;min-height:0;flex:none}
 @media(max-width:700px){.gce{font-size:10px;padding:0 2px;border-width:0 0 0 2px;text-overflow:clip}.gh{display:none}}
 .dtop{display:flex;align-items:baseline;gap:4px;min-height:22px}
 button.dn{min-height:0;padding:0 4px;border-radius:6px;background:none;font-weight:500;flex:none}
@@ -524,14 +525,14 @@ body.share>:is(header,main,#appBar,#note){display:none!important}body.share #ref
 </dialog>
 <dialog id="gcDlg" aria-labelledby="gcT">
  <div class="dh"><h2 id="gcT">내 구글 일정</h2><button type="button" class="ghost" data-close="gcDlg">닫기</button></div>
- <div class="db"><p><b>나한테만 보여요.</b> 구글 캘린더의 일정을 이 기기 화면에만 띄워요. 여기서 구글 캘린더로 보낸 플랜은 겹치지 않게 빼고 가져와요.</p>
+ <div class="db"><p><b>나한테만 보여요.</b> 이 기기 화면에만 띄워요.</p>
   <p id="gcState" style="color:var(--mute)"></p>
   <div id="gcOn" hidden><div class="gcl"><label><input type="checkbox" id="gcShow">달력에 보이기</label></div><h3 style="font-size:17px;margin:8px 0 2px">가져올 캘린더</h3><div class="gcl" id="gcCals"></div></div>
    <div class="bzb" id="bzBox" hidden><h3 style="font-size:17px">일정 맞추기</h3><p id="bzState"></p>
     <div class="row" id="bzNew" style="flex-wrap:nowrap"><input id="bzName" aria-label="표시할 이름" maxlength="12" placeholder="표시할 이름"><select id="bzFor" aria-label="공개 기간"><option value="1">1일 동안</option><option value="3" selected>3일 동안</option><option value="7">7일 동안</option></select><button type="button" class="go" id="bzGo" style="flex:none">공개</button></div>
     <button type="button" class="ghost" id="bzOff" hidden>지금 공개 끄기</button></div>
-  <div class="bzb"><h3 style="font-size:17px">플랜을 구글 캘린더에 넣기</h3><p id="gwState" style="color:var(--mute)"></p>
-   <div class="gcl"><label><input type="checkbox" id="gwMonth">달만 정한 플랜도 넣기 (그 달 1일, '날짜 미정')</label></div>
+  <div class="bzb"><details class="gwq"><summary><h3 style="font-size:17px">구글 캘린더에 넣기</h3><span>자세히</span></summary><p>'코스 플랜'·'개인 일정' 캘린더를 따로 만들어 넣어요. 다시 누르면 바뀐 것만 고치고, 페이지에서 지운 것은 빼요. 달만 정한 플랜은 그 달 1일에 '날짜 미정'으로 들어가요.</p></details><p id="gwState" style="color:var(--mute)"></p>
+   <div class="gcl gwo"><label><input type="checkbox" id="gwMonth">달만 정한 플랜</label><label><input type="checkbox" id="gwPast">지난 촬영</label></div>
    <button type="button" class="go" id="gwGo">한꺼번에 넣기</button></div>
   <div class="row" style="justify-content:flex-end"><button type="button" class="ghost" id="gcOff" hidden>연결 끊기</button><button type="button" class="go" id="gcGo">구글 캘린더 연결</button></div></div>
 </dialog>
@@ -780,8 +781,8 @@ async function gcRun(){const b=$('#gcGo');b.disabled=true;try{if(!gTok||Date.now
 /* 플랜·개인 일정 → 구글 캘린더: 페이지가 만든 캘린더에만 씀(calendar.app.created). 다시 눌러도 같은 일정을 고침 */
 const WSCOPE='https://www.googleapis.com/auth/calendar.calendarlist.readonly https://www.googleapis.com/auth/calendar.app.created';let wTok=null,wExp=0,gwBusy=false;
 const isOurs=c=>(c.description||'').includes(MARK);
-const gwOn=()=>{try{return localStorage.getItem('cos_gw_m')==='1'}catch{return false}};
-const gwList=()=>[...plans.values()].filter(p=>p.date?p.date>=today():gwOn()&&p.month&&p.month>=today().slice(0,7)).sort(byWhen);
+const gwOn=(k='m')=>{try{return localStorage.getItem('cos_gw_'+k)==='1'}catch{return false}};/* m 달만 정한 플랜, p 지난 촬영 */
+const gwList=()=>[...plans.values()].filter(p=>p.date?p.date>=today()||gwOn('p'):gwOn()&&p.month&&p.month>=today().slice(0,7)).sort(byWhen);
 function gwToken(){return new Promise((res,rej)=>{const g=window.google?.accounts?.oauth2;if(!g)return rej(new Error('구글 연결 준비가 안 됐어요 — 새로고침 후 다시'));
  g.initTokenClient({client_id:COSPLAN.googleClientId,scope:WSCOPE,include_granted_scopes:false,callback:r=>{if(r.error)return rej(new Error('구글 연결을 취소했어요'));if(!g.hasGrantedAllScopes(r,...WSCOPE.split(' ')))return rej(new Error('캘린더 권한을 모두 체크해 주세요'));wTok=r.access_token;wExp=Date.now()+r.expires_in*1000;res()},error_callback:()=>rej(new Error('구글 창이 닫혔어요 — 팝업 차단을 확인해 주세요'))}).requestAccessToken(GC?.acct?{prompt:'',login_hint:GC.acct}:{prompt:'select_account'})})}
 const gwHex=(h,t)=>h+[...new TextEncoder().encode(t)].map(b=>b.toString(16).padStart(2,'0')).join(''),gwId=p=>gwHex('cp',gid+'/'+p),psId=i=>gwHex('cq',me.uid+'/'+i);
@@ -810,11 +811,11 @@ async function gwRun(){if(gwBusy||!db)return;if(!got.p)return toast('플랜을 �
   await gwSync(cals.find(c=>!isPsCal(c))?.id,'코스 플랜',MARK,g0,gwList().map(p=>[gwId(p.id),gwEv(p)]),[...plans.values()].filter(p=>p.date&&p.date<today()).map(p=>[gwId(p.id),gwEv(p)]),ok,C);
   if(psGot&&ok())await gwSync(cals.find(isPsCal)?.id,'개인 일정',PSMARK,'ps',psList().map(x=>[psId(x.id),psEv(x)]),[...personal.values()].filter(x=>x.end<today()).map(x=>[psId(x.id),psEv(x)]),()=>ok()&&psGot,C);
   toast([C.n&&`${C.n}개 넣음`,C.u&&`${C.u}개 고침`,C.del&&`${C.del}개 뺌`,C.same&&`${C.same}개 그대로`].filter(Boolean).join(' · ')||'넣을 일정이 없어요')}catch(e){console.error(e);const t=C.n+C.u+C.del;toast((t?`${t}개까지 하고 멈췄어요 — `:'')+(e?.message||'구글 캘린더에 넣지 못했어요'))}finally{gwBusy=false;B.textContent='한꺼번에 넣기';gwUI()}}
-function gwUI(){const L=gwList(),d=L.filter(p=>p.date).length;$('#gwMonth').checked=gwOn();$('#gwGo').disabled=gwBusy||!db;$('#gwState').textContent=`오늘 이후 날짜가 정해진 플랜을 모두 넣어요 (지금 ${d}개${L.length>d?` + 달만 정한 플랜 ${L.length-d}개`:''}). 내 구글에 '코스 플랜' 캘린더를 따로 만들어 넣어요.${psList().length?` 개인 일정 ${psList().length}개는 플랜과 섞이지 않게 '개인 일정' 캘린더에 보통 일정으로 넣어요.`:''} 날짜를 바꾼 뒤 다시 누르면 겹치지 않고 고쳐져요. 지난 일정은 새로 넣지 않고, 이미 넣은 것은 그대로 남아요.`}
-$('#gwGo').onclick=gwRun;$('#gwMonth').onchange=e=>{try{localStorage.setItem('cos_gw_m',e.target.checked?'1':'0')}catch{}gwUI()};
+function gwUI(){const n=psList().length;$('#gwMonth').checked=gwOn();$('#gwPast').checked=gwOn('p');$('#gwGo').disabled=gwBusy||!db;$('#gwState').textContent=`플랜 ${gwList().length}개${n?` · 개인 일정 ${n}개`:''}를 모두 넣어요.`}
+$('#gwGo').onclick=gwRun;for(const[i,k]of[['#gwMonth','m'],['#gwPast','p']])$(i).onchange=e=>{try{localStorage.setItem('cos_gw_'+k,e.target.checked?'1':'0')}catch{}gwUI()};
 const gcWhen=()=>{const d=new Date(GC.at);return md(ymd(d))+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
-function gcUI(){gwUI();const b=bzMine(),on=bzLive(b);$('#bzState').textContent=on?`${b.name} 이름으로 공개 중 · ${bzWhen(b.until)}까지. 상대에게는 일정이 있는 날만 보여요 (${b.days.length}일).`:"정한 기간 동안만, 일정이 있는 날에 '일정 있음'이라고만 보여 줘요. 제목·시간·장소는 보내지 않아요.";$('#bzNew').hidden=on;$('#bzNew').style.display=on?'none':'';$('#bzOff').hidden=!on;$('#bzBox').hidden=!GC&&!on&&!personal.size;if(!$('#bzName').value&&me)$('#bzName').value=(localStorage.getItem('cos_nm_'+me.email)||me.email.split('@')[0]).slice(0,12);
- $('#gcState').textContent=GC?`${GC.acct} · 일정 ${GC.list.length}개 · ${gcWhen()} 기준`:'아직 연결하지 않았어요. 로그인한 계정과 다른 구글 계정의 캘린더도 고를 수 있어요.';$('#gcOn').hidden=$('#gcOff').hidden=!GC;$('#gcGo').textContent=GC?'다시 불러오기':'구글 캘린더 연결';
+function gcUI(){gwUI();const b=bzMine(),on=bzLive(b);$('#bzState').textContent=on?`${b.name} 이름으로 공개 중 · ${bzWhen(b.until)}까지. 상대에게는 일정이 있는 날만 보여요 (${b.days.length}일).`:"상대에게 '일정 있음'만 보여요. 내용은 안 보내요.";$('#bzNew').hidden=on;$('#bzNew').style.display=on?'none':'';$('#bzOff').hidden=!on;$('#bzBox').hidden=!GC&&!on&&!personal.size;if(!$('#bzName').value&&me)$('#bzName').value=(localStorage.getItem('cos_nm_'+me.email)||me.email.split('@')[0]).slice(0,12);
+ $('#gcState').textContent=GC?`${GC.acct} · 일정 ${GC.list.length}개 · ${gcWhen()} 기준`:'아직 연결 전이에요. 다른 구글 계정도 돼요.';$('#gcOn').hidden=$('#gcOff').hidden=!GC;$('#gcGo').textContent=GC?'다시 불러오기':'구글 캘린더 연결';
  if(GC){$('#gcShow').checked=GC.show;$('#gcCals').innerHTML=GC.cals.map(c=>`<label><input type="checkbox" data-gcal="${esc(c.id)}"${GC.on.includes(c.id)?' checked':''}>${esc(c.n)}</label>`).join('')}}
 if($('#gcBtn'))$('#gcBtn').onclick=()=>{gcUI();$('#gcDlg').showModal();loadGIS().catch(()=>{})};
 $('#bzGo').onclick=async()=>{if(!db||!GC&&!personal.size)return;try{try{localStorage.setItem('cos_nm_'+me.email,$('#bzName').value.trim())}catch{}const u=Date.now()+(+$('#bzFor').value)*864e5;await bzPush(u);toast(`${bzWhen(u)}까지 '일정 있음'만 공개해요`)}catch(e){fail(e)}};
