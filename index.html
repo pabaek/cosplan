@@ -1364,7 +1364,7 @@ let rvF='';function drawRef(){const p=getP(refId);if(!p)return;const N=k=>refsOf
 $('#rvB').addEventListener('click',e=>{const b=e.target.closest('[data-rvf]');if(b){rvF=b.dataset.rvf;drawRef()}});
 function openRef(id){refId=id;rvF='';gWatch(getP(id));drawRef();if(!$('#refDlg').open)$('#refDlg').showModal();layRef();$('#refDlg').scrollTop=0}
 function refSync(){const h=rHash();if(h&&!$('#refDlg').open){if(getP(h.p))openRef(h.p);else if(got.p){rClear();toast('그 플랜의 레퍼런스를 찾을 수 없어요')}}else if($('#refDlg').open)drawRef()}
-const rClear=()=>{if(rHash())history.replaceState(history.state,'',location.pathname+location.search)};
+const rClear=()=>{if(rHash()){history.replaceState(history.state,'',location.pathname+location.search);nvSoon()}};
 $('#refDlg').addEventListener('close',rClear);addEventListener('hashchange',()=>{if(db)refSync()});
 /* 사진을 줄마다 폭이 꽉 차게 맞춤(자르지 않고 크기만 조절). A=가로/세로 비율, W=폭, H=바라는 줄 높이, g=틈 → [{i,j,h}] */
 function packRows(A,W,H,g){const n=A.length,B=[0],P=[0];for(let e=1;e<=n;e++){B[e]=1/0;let sum=0;for(let i=e-1;i>=0;i--){sum+=A[i];const c=e-i;let h=(W-g*(c-1))/sum,x=(h-H)/H;if(h>H*1.25){h=H*1.25;x=e===n?.45:1.2}const v=B[i]+x*x*(x<0?1.6:1);if(v<B[e]){B[e]=v;P[e]=i}if(h<H*.45)break}}
@@ -1503,7 +1503,7 @@ const acctOff=()=>{$('#acct').classList.remove('open');$('#moreBtn').setAttribut
 const nvTop=()=>OPEN.filter(d=>!(SHAREID&&d.id==='refDlg')).at(-1);
 const nvLayers=()=>OPEN.length-(SHAREID&&$('#refDlg').open?1:0)+($('#acct').classList.contains('open')?1:0)+(db&&tab!=='cal'?1:0);
 const nvWant=()=>nvLayers()+(isApp()&&nvHot&&!nvAsk?1:0);
-function nvSync(){if(nvBusy||nvOff)return;const w=nvWant();if(w>nvD)while(nvD<w)history.pushState({d:++nvD},'');else if(w<nvD){nvBusy=setTimeout(()=>{nvBusy=0;nvD=history.state?.d||0},800);history.go(w-nvD)}}
+function nvSync(){if(nvBusy||nvOff||(rHash()&&!got.p))return;/* #ref로 새로 열 때는 레퍼런스가 뜰 때까지 기다림 */const w=nvWant();if(w>nvD)while(nvD<w)history.pushState({d:++nvD},'');else if(w<nvD){nvBusy=setTimeout(()=>{nvBusy=0;nvD=history.state?.d||0},800);history.go(w-nvD)}}
 const nvSoon=()=>{clearTimeout(nvT);nvT=setTimeout(nvSync,0)};
 const askExit=on=>{nvAsk=on;$('#exitAsk').hidden=!on;$('#exMsg').textContent='뒤로 버튼을 한 번 더 눌러도 꺼져요.';$('#exGo').hidden=false};
 addEventListener('popstate',e=>{if(!e.state){history.replaceState({d:nvD},'');return}/* 주소의 #이 바뀐 것 */
