@@ -127,7 +127,8 @@ main{max-width:1240px;margin:0 auto;padding:16px 16px 60px}
 .day[data-drop]{cursor:pointer;position:relative}
 @media(hover:hover){body:not(.dnd) .day[data-drop]:hover:not(:has(:is(.chip,.ev):hover))::after{content:"+";position:absolute;bottom:1px;right:8px;font-size:18px;line-height:1.3;font-weight:700;color:var(--pink)}}
 .addp{min-height:36px;padding:0 12px;border-radius:9px;font-size:14px;background:none;border:1.5px dashed var(--pink);color:var(--pink);flex:none}
-#addDlg{width:min(400px,calc(100vw - 24px))}
+#addDlg{width:min(400px,calc(100vw - 24px))}.adw{display:grid;grid-template-columns:1fr 1fr;gap:8px}.adw label,.adw input,.adw select{min-width:0;width:100%}.foot.end{align-items:center;flex-wrap:nowrap}.foot .go{margin-inline-start:auto;flex:none}input.nm{font-size:19px;font-weight:700;min-height:54px;width:100%}input.nm::placeholder{font-weight:500}input.gen{flex:0 1 10em;width:10em;min-width:0;min-height:34px;padding:4px 10px;font-size:13px;background:none}
+.opts label.evo{border-color:var(--lav);color:var(--lav);font-weight:700}.opts label.evo small{font-weight:500}.opts label:has(:checked){background:var(--lavbg)}.evl{margin:0;font-size:13px;color:var(--mute)}.dlist h3{font-size:14px;margin:4px 0 0;color:var(--mute)}
 .day.today{box-shadow:inset 0 0 0 2px var(--pink)}
 .dn{font-size:14px;color:var(--mute);padding-inline-start:4px;line-height:1.3}
 .chip{display:flex;align-items:flex-start;gap:4px;width:100%;min-height:30px;padding:4px 8px;border-radius:9px;font-size:14px;line-height:1.3;font-weight:700;text-align:start;white-space:normal;overflow-wrap:anywhere;word-break:keep-all;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -310,12 +311,13 @@ select.fl{text-align:center;padding:2px 6px}
 .st-sell{background:var(--lavbg);color:var(--lav)}.st-keep{background:var(--lav);color:#fff}
 .imore{min-height:40px;width:34px;padding:0;background:none;color:var(--mute);flex:none;font-size:18px}
 .imore[aria-expanded=true]{color:var(--pink)}
+.iv{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding-inline-start:calc(2.6em + 6px);font-size:14px}.iv[hidden]{display:none}.iv span{cursor:pointer;overflow-wrap:anywhere;min-width:0}
 .ix{flex-basis:100%;display:flex;gap:6px;flex-wrap:wrap;padding-inline-start:calc(2.6em + 6px)}
 .ix input{flex:1 1 10em;min-height:38px;padding:6px 10px;font-size:15px}
 .ix .pd{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);flex:none}.ix .pd input{flex:none;width:auto}
 .ix .idel{min-height:38px;padding:0 10px;font-size:13px;background:none;color:var(--warn)}
 .ix .idel.arm{background:var(--warnbg)}
-@media(max-width:560px){.ix{padding-inline-start:0}}
+@media(max-width:560px){.ix,.iv{padding-inline-start:0}}
 .addrow{display:flex;gap:6px;flex-wrap:wrap}
 details.more{border:1.5px solid var(--line);border-radius:16px;padding:0 12px;background:var(--card)}
 details.more>summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;font-size:14px;color:var(--mute)}
@@ -394,15 +396,18 @@ details.more>div{padding-bottom:12px;display:grid;gap:10px}
 
 <dialog id="addDlg" aria-labelledby="adT"><form id="adF" autocomplete="off">
  <div class="dh"><div><h2 id="adT">플랜 추가</h2><span class="w" id="adW"></span></div><button type="button" class="ghost" data-close="addDlg">닫기</button></div>
- <div class="db"><input id="ad_title" aria-label="캐릭터·플랜 이름" placeholder="캐릭터 · 플랜 이름"><div class="row" style="flex-wrap:nowrap"><input id="ad_work" aria-label="장르" placeholder="장르 (선택)"><button class="go" type="submit" style="flex:none">추가</button></div></div></form></dialog>
+ <div class="db"><input class="nm" id="ad_title" aria-label="캐릭터·플랜 이름" placeholder="캐릭터 · 플랜 이름"><div class="adw"><label>월 (선택)<select id="ad_month"></select></label><label>날짜 (선택)<input type="date" id="ad_date"></label></div>
+  <div class="opts" id="adWhere" role="group" aria-label="어디서 (선택)"></div></div>
+ <div class="foot end"><input class="gen" id="ad_work" form="adF" aria-label="장르" placeholder="장르 (선택)"><button class="go" type="submit">플랜 추가</button></div></form></dialog>
 <dialog id="dayDlg" aria-labelledby="dyT">
  <div class="dh"><h2 id="dyT"></h2><button type="button" class="ghost" data-close="dayDlg">닫기</button></div>
  <div class="db">
-  <form class="box" id="dyAdd" autocomplete="off"><h3 class="bt plain">플랜 추가</h3><input id="dy_title" aria-label="캐릭터·플랜 이름" placeholder="캐릭터 · 플랜 이름">
+  <form class="box" id="dyAdd" autocomplete="off"><h3 class="bt plain">플랜 추가</h3><input class="nm" id="dy_title" aria-label="캐릭터·플랜 이름" placeholder="캐릭터 · 플랜 이름">
    <div class="opts" id="dyWhere" role="group" aria-label="어디서 (선택)"></div>
-   <div class="hrow"><input id="dy_genre" aria-label="장르" placeholder="장르 (선택)"><button class="go" type="submit" style="flex:none">추가</button></div></form>
+   <p class="evl" id="dyEvL" hidden></p></form>
   <div class="dlist" id="dyList"></div>
  </div>
+ <div class="foot end"><input class="gen" id="dy_genre" form="dyAdd" aria-label="장르" placeholder="장르 (선택)"><button class="go" type="submit" form="dyAdd">플랜 추가</button></div>
 </dialog>
 <dialog id="evDlg" aria-labelledby="evT">
  <div class="dh"><div><h2 id="evT"></h2><span class="w" id="evW"></span></div><button type="button" class="ghost" data-close="evDlg">닫기</button></div>
@@ -410,9 +415,9 @@ details.more>div{padding-bottom:12px;display:grid;gap:10px}
   <form class="box" id="evAdd" autocomplete="off"><h3 class="bt plain">이 행사에 플랜 추가</h3>
    <label>가는 날<select id="ev_day"></select></label>
    <label>플랜<select id="ev_pick"></select></label>
-   <div class="hrow" id="ev_newW"><input id="ev_title" aria-label="캐릭터·플랜 이름" placeholder="캐릭터 · 플랜 이름 (필수)"><input id="ev_genre" aria-label="장르" placeholder="장르 (선택)"></div>
-   <div style="text-align:end"><button class="go" type="submit">추가</button></div></form>
+   <input class="nm" id="ev_title" aria-label="캐릭터·플랜 이름" placeholder="캐릭터 · 플랜 이름"></form>
  </div>
+ <div class="foot end"><input class="gen" id="ev_genre" form="evAdd" aria-label="장르" placeholder="장르 (선택)"><button class="go" type="submit" form="evAdd">플랜 추가</button></div>
 </dialog>
 <dialog id="itemDlg" aria-labelledby="idT">
  <div class="dh"><h2 id="idT">공통 지출</h2><button type="button" class="ghost" data-close="itemDlg">닫기</button></div>
@@ -440,6 +445,9 @@ details.more>div{padding-bottom:12px;display:grid;gap:10px}
    <div class="bzb" id="bzBox" hidden><h3 style="font-size:17px">일정 맞추기</h3><p id="bzState"></p>
     <div class="row" id="bzNew" style="flex-wrap:nowrap"><input id="bzName" aria-label="표시할 이름" maxlength="12" placeholder="표시할 이름"><select id="bzFor" aria-label="공개 기간"><option value="1">1일 동안</option><option value="3" selected>3일 동안</option><option value="7">7일 동안</option></select><button type="button" class="go" id="bzGo" style="flex:none">공개</button></div>
     <button type="button" class="ghost" id="bzOff" hidden>지금 공개 끄기</button></div>
+  <div class="bzb"><h3 style="font-size:17px">플랜을 구글 캘린더에 넣기</h3><p id="gwState" style="color:var(--mute)"></p>
+   <div class="gcl"><label><input type="checkbox" id="gwMonth">달만 정한 플랜도 넣기 (그 달 1일, '날짜 미정')</label></div>
+   <button type="button" class="go" id="gwGo">한꺼번에 넣기</button></div>
   <div class="row" style="justify-content:flex-end"><button type="button" class="ghost" id="gcOff" hidden>연결 끊기</button><button type="button" class="go" id="gcGo">구글 캘린더 연결</button></div></div>
 </dialog>
 <dialog id="grpDlg" aria-labelledby="gdT">
@@ -477,6 +485,8 @@ const md=s=>{if(!s)return '';const[y,m,d]=s.split('-');return `${+m}/${+d}(${WD[
 const ymLabel=ym=>{const[y,m]=ym.split('-');return `${y}년 ${+m}월`};
 const amt=s=>{s=String(s??'').replace(/[,원\s]/g,'');if(!s)return 0;const m=s.match(/^(\d+(?:\.\d+)?)만(\d*)$/);if(m)return Math.round(parseFloat(m[1])*10000)+(+m[2]||0);const c=s.match(/^(\d+(?:\.\d+)?)천$/);if(c)return Math.round(parseFloat(c[1])*1000);return Math.round(+s)||0};
 const safeUrl=u=>/^https:\/\//i.test(u||'')?u:'';
+/* 구매 링크: 공유 문구째 붙여 넣거나 https:// 없이 적어도 주소만 뽑음 */
+const buyUrl=t=>{t=(t||'').trim();const m=t.match(/https?:\/\/[^\s"'<>]+/i);return m?m[0]:/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(t)?'https://'+t:''};
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch{return u}};
 const CAT={costume:'의상',wig:'가발',prop:'소품',etc:'기타'};
 const ROUTES={costume:['보부상','지인 구매','수주 제작','타오바오'],wig:['가발 셋팅샵','보부상','타오바오'],prop:['타오바오','국내 구매','보부상','직접 제작'],etc:['국내 구매','타오바오','올리브영']};
@@ -558,15 +568,32 @@ function renderFigs(){const t=totals();const q=[...plans.values()].filter(needBo
  .map(([c,l,v])=>`<div class="fig ${c}"><span>${l}</span><b>${v}</b></div>`).join('')}
 function monthOpts(sel,from=0,to=12){const base=thisYM();const L=[];for(let k=from;k<=to;k++)L.push(addM(base,k));if(sel&&!L.includes(sel))L.push(sel);L.sort();
  return `<option value="">미정</option>`+L.map(m=>`<option value="${m}" ${m===sel?'selected':''}>${ymLabel(m)}</option>`).join('')}
-let addAt='none';
-function openAdd(at){if(!db)return toast('아직 연결되지 않았어요');addAt=at;$('#adW').textContent=at==='none'?'언제 할지 미정':at.startsWith('m:')?ymLabel(at.slice(2))+' · 날짜 미정':md(at.slice(2));$('#ad_title').value='';$('#ad_work').value='';$('#addDlg').showModal();$('#ad_title').focus()}
-$('#addDlg').addEventListener('click',e=>{if(e.target.id==='addDlg')e.target.close()});
+const whereHTML=(L,n,v)=>[...L.map(e=>['ev:'+e.id,esc(e.short||e.name),e.sub?` <small>${esc(e.sub)}</small>`:'']),['스튜디오','스튜디오',''],['야외','야외','']].map(([k,t,x])=>`<label${k.startsWith('ev:')?' class="evo"':''}><input type="checkbox" name="${n}" value="${esc(k)}"${k===v?' checked':''}><span>${t}${x}</span></label>`).join('');
+const wherePick=(box,t)=>box.querySelectorAll('input').forEach(i=>{if(i!==t)i.checked=false});
+function adWhere(){const v=$('#adWhere input:checked')?.value||'',d=$('#ad_date').value,m=$('#ad_month').value;
+ const L=d?allEv().filter(e=>inRange(d,e)&&evShown(e)):m?allEv().filter(e=>e.start.slice(0,7)===m&&evShown(e)).map(e=>({...e,sub:md(e.start)})):[];$('#adWhere').innerHTML=whereHTML(L,'ad_w',v)}
+const adHead=()=>{const d=$('#ad_date').value,m=$('#ad_month').value;$('#adW').textContent=d?md(d):m?ymLabel(m)+' · 날짜 미정':'언제 할지 미정';adWhere()};
+const adMonth=m=>{$('#ad_month').innerHTML=monthOpts(m);$('#ad_month').value=m};
+function openAdd(at){if(!db)return toast('아직 연결되지 않았어요');const d=at.startsWith('d:')?at.slice(2):'';$('#ad_date').value=d;adMonth(d?d.slice(0,7):at.startsWith('m:')?at.slice(2):'');$('#adWhere').innerHTML='';adHead();$('#ad_title').value='';$('#ad_work').value='';$('#addDlg').showModal();$('#ad_title').focus()}
+$('#ad_date').onchange=e=>{if(e.target.value)adMonth(e.target.value.slice(0,7));adHead()};
+$('#adWhere').onchange=e=>{wherePick($('#adWhere'),e.target);const v=e.target.value,ev=e.target.checked&&v.startsWith('ev:')&&findEv(v.slice(3));if(ev&&!$('#ad_date').value){$('#ad_date').value=ev.start;adMonth(ev.start.slice(0,7));adHead()}};
+$('#ad_month').onchange=e=>{if($('#ad_date').value.slice(0,7)!==e.target.value)$('#ad_date').value='';adHead()};
+/* 창 바깥을 누르면 닫기. 바로 저장되지 않는 창에 적던 내용이 있으면 닫지 않음 */
+const outOf=(d,e)=>{const r=d.getBoundingClientRect();return e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)};
+$$('dialog').forEach(d=>{let dn=false,dirty=false;const auto=d.id==='planDlg'||d.id==='gcDlg';
+ d.addEventListener('pointerdown',e=>{dn=outOf(d,e)});
+ d.addEventListener('input',()=>{dirty=true});d.addEventListener('close',()=>{dirty=false});
+ d.addEventListener('click',e=>{if(e.target.closest('.go'))dirty=false;if(!dn||!outOf(d,e))return;dn=false;if(dirty&&!auto)return toast('적던 내용이 있어요 — 닫으려면 닫기나 Esc');d.close()})});
+/* Enter로 확정: 입력칸은 폼이 처리하고, 나머지 자리와 공통 지출 창만 여기서 */
+for(const[i,f]of[['addDlg','adF'],['dayDlg','dyAdd'],['evDlg','evAdd']])$('#'+i).addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&!e.target.closest('input,button,a,textarea')){e.preventDefault();$('#'+f).requestSubmit()}});
+$('#itemDlg').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&!e.defaultPrevented&&!e.target.closest('button,a,textarea')){e.preventDefault();$('#i_save').click()}});
 $('#moreBtn').onclick=()=>{const on=$('#acct').classList.toggle('open');$('#moreBtn').setAttribute('aria-expanded',on)};
 $('#adF').addEventListener('submit',async e=>{e.preventDefault();if(!db)return toast('아직 연결되지 않았어요');
  const title=$('#ad_title').value.trim();if(!title){toast('캐릭터·플랜 이름을 적어 주세요');$('#ad_title').focus();return}
- const date=addAt.startsWith('d:')?addAt.slice(2):'',month=date?date.slice(0,7):addAt.startsWith('m:')?addAt.slice(2):'';
+ const date=$('#ad_date').value,month=date?date.slice(0,7):$('#ad_month').value;
+ const w=$('#adWhere input:checked')?.value||'',ev=w.startsWith('ev:')&&findEv(w.slice(3));
  $('#addDlg').close();toast(`${title} 추가됨 · ${date?md(date):month?ymLabel(month)+' 미정':'미정'}`);
- try{await db.collection('plans').doc().set(planDoc({title,work:$('#ad_work').value.trim(),month,date}))}catch(er){fail(er)}});
+ try{await db.collection('plans').doc().set(planDoc({title,work:$('#ad_work').value.trim(),month,date,...(ev?evFields(ev,date):planKind(w))}))}catch(er){fail(er)}});
 
 function newItem(o){const now=Date.now();const pays=o.pays||[];return{planId:o.planId||'',cat:o.cat,name:CAT[o.cat],route:o.route||'',link:'',memo:'',pays,cost:sumP(pays),payer:pays[0]?.payer||'pool',date:today(),stage:o.stage||'none',eta:'',sale:{state:'plan',price:0,ship:'',paid:false,pool:false},created:now,updated:now}}
 /* ---------- 2인용과 공유판이 다른 부분: 공유판은 이 블록을 통째로 바꿔 씀 ---------- */
@@ -588,7 +615,7 @@ const inRange=(k,e)=>k>=e.start&&k<=(e.end||e.start);
 const goers=e=>[...plans.values()].filter(p=>p.eventId===e.id&&p.date&&inRange(p.date,e));
 const span=(a,b)=>!b||a===b?md(a):md(a)+' ~ '+md(b);
 
-/* ---------- 내 구글 일정: 읽기 전용, 이 기기에만 보관하고 저장소(Firestore)에는 쓰지 않음 ---------- */
+/* ---------- 내 구글 일정: 가져오기는 읽기 전용, 이 기기에만 보관하고 저장소(Firestore)에는 쓰지 않음 ---------- */
 const MARK='코스플랜#';/* 구글 캘린더로 보낸 플랜 표식: 가져올 때 개인 일정과 구분 */
 const GSCOPE='https://www.googleapis.com/auth/calendar.calendarlist.readonly https://www.googleapis.com/auth/calendar.events.readonly',GAPI='https://www.googleapis.com/calendar/v3/';
 let GC=null,gTok=null,gExp=0,gBusy=false;
@@ -596,7 +623,7 @@ const gcKey=()=>'cos_gc_'+(me?.email||''),gcSave=()=>{try{GC?localStorage.setIte
 function gcLoad(){gTok=null;gExp=0;try{GC=JSON.parse(localStorage.getItem(gcKey())||'null')}catch{GC=null}
  try{const[k,t,x]=JSON.parse(sessionStorage.getItem('cos_gt')||'[]');if(k===gcKey()&&x>Date.now()+60000){gTok=t;gExp=x}}catch{}
  if(GC&&gTok&&Date.now()-GC.at>600000)gcSync().catch(e=>console.error(e))}
-function gcForget(){GC=null;gTok=null;gcSave();try{sessionStorage.removeItem('cos_gt')}catch{}}
+function gcForget(){GC=null;gTok=null;wTok=null;gcSave();try{sessionStorage.removeItem('cos_gt')}catch{}}
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 /* 한시 공개: 날짜 목록만 그룹에 저장. 제목·시간·장소는 보내지 않음 */
 let BZ=new Map(),bzT=0;const bzId=()=>me.email.replace(/[^\w.@+-]/g,'_'),bzMine=()=>me?BZ.get(bzId()):null;
@@ -617,22 +644,47 @@ function gcToken(){return new Promise((res,rej)=>{const g=window.google?.account
  g.initTokenClient({client_id:COSPLAN.googleClientId,scope:GSCOPE,include_granted_scopes:false,callback:r=>{if(r.error)return rej(new Error('구글 연결을 취소했어요'));
   if(!g.hasGrantedAllScopes(r,...GSCOPE.split(' ')))return rej(new Error('캘린더 보기 권한을 모두 체크해 주세요'));
   gTok=r.access_token;gExp=Date.now()+r.expires_in*1000;try{sessionStorage.setItem('cos_gt',JSON.stringify([gcKey(),gTok,gExp]))}catch{}res()},error_callback:()=>rej(new Error('구글 창이 닫혔어요 — 팝업 차단을 확인해 주세요'))}).requestAccessToken(GC?.acct?{prompt:'',login_hint:GC.acct}:{prompt:'select_account'})})}
-async function gapi(path){const r=await fetch(GAPI+path,{headers:{Authorization:'Bearer '+gTok}});if(r.status===401){gTok=null;throw new Error('구글 연결이 풀렸어요 — 다시 불러와 주세요')}
+async function gapi(path,o){const r=await fetch(GAPI+path,o?{method:o.m||'GET',headers:{Authorization:'Bearer '+wTok,...(o.b?{'Content-Type':'application/json'}:{})},body:o.b&&JSON.stringify(o.b)}:{headers:{Authorization:'Bearer '+gTok}});if(o?.ok?.includes(r.status))return null;if(r.status===401){if(o)wTok=null;else gTok=null;throw new Error('구글 연결이 풀렸어요 — 다시 불러와 주세요')}
  if(!r.ok){console.error('calendar',r.status,await r.text().catch(()=>''));throw new Error(r.status===403?'구글 캘린더 사용 설정이 아직이에요 (403)':'구글 캘린더 오류 '+r.status)}return r.json()}
-async function gapiAll(path){const L=[];let t='';do{const j=await gapi(path+(t?'&pageToken='+encodeURIComponent(t):''));L.push(...(j.items||[]));t=j.nextPageToken}while(t);return L}
+async function gapiAll(path,o){const L=[];let t='';do{const j=await gapi(path+(t?'&pageToken='+encodeURIComponent(t):''),o);L.push(...(j.items||[]));t=j.nextPageToken}while(t);return L}
 function gcPick(v){if(v.status==='cancelled'||v.eventType==='workingLocation'||(v.attendees||[]).some(a=>a.self&&a.responseStatus==='declined'))return null;
  const t=(v.summary||'(제목 없음)').trim();if(t.startsWith('[코스]')||(v.description||'').includes(MARK))return null;
  if(v.start?.date){const z=new Date((v.end?.date||v.start.date)+'T12:00');if(v.end?.date>v.start.date)z.setDate(z.getDate()-1);return{t,s:v.start.date,e:ymd(z),h:''}}
  if(!v.start?.dateTime)return null;const a=new Date(v.start.dateTime),b=new Date(v.end?.dateTime||v.start.dateTime),z=b>a?new Date(b-1):a;return{t,s:ymd(a),e:ymd(z),h:pad(a.getHours())+':'+pad(a.getMinutes())}}
 async function gcSync(){if(gBusy)return;gBusy=true;const key=gcKey();try{
-  const cals=(await gapiAll('users/me/calendarList?maxResults=250&fields=nextPageToken,items(id,summary,summaryOverride,primary)')).map(c=>({id:c.id,n:c.summaryOverride||c.summary||c.id,p:!!c.primary}));
+  const cals=(await gapiAll('users/me/calendarList?maxResults=250&fields=nextPageToken,items(id,summary,summaryOverride,primary,description)')).filter(c=>!isOurs(c)).map(c=>({id:c.id,n:c.summaryOverride||c.summary||c.id,p:!!c.primary}));
   const old=GC,on=old?old.on.filter(i=>cals.some(c=>c.id===i)):cals.filter(c=>c.p).map(c=>c.id);
   const n=new Date(),q=new URLSearchParams({singleEvents:'true',orderBy:'startTime',maxResults:'2500',timeMin:new Date(n.getFullYear(),n.getMonth()-2,1).toISOString(),timeMax:new Date(n.getFullYear()+1,n.getMonth()+1,1).toISOString(),fields:'nextPageToken,items(summary,description,status,eventType,start,end,attendees(self,responseStatus))'});
   const got=await Promise.all(on.map(i=>gapiAll('calendars/'+encodeURIComponent(i)+'/events?'+q)));
   if(gcKey()!==key)return;GC={show:old?.show??true,acct:cals.find(c=>c.p)?.id||'',cals,on,list:got.flat().map(gcPick).filter(Boolean).sort((a,b)=>a.s+a.h<b.s+b.h?-1:1),at:Date.now()};gcSave();if(db&&bzLive(bzMine()))await bzPush(bzMine().until);render();gcUI()}finally{gBusy=false}}
 async function gcRun(){const b=$('#gcGo');b.disabled=true;try{if(!gTok||Date.now()>gExp-60000){await loadGIS();await gcToken()}await gcSync();toast(`내 구글 일정 ${GC.list.length}개를 불러왔어요`)}catch(e){console.error(e);toast(e?.message||'구글 캘린더에 연결하지 못했어요')}b.disabled=false}
+/* 플랜 → 구글 캘린더: 페이지가 만든 '코스 플랜' 캘린더에만 씀(calendar.app.created). 다시 눌러도 같은 일정을 고침 */
+const WSCOPE='https://www.googleapis.com/auth/calendar.calendarlist.readonly https://www.googleapis.com/auth/calendar.app.created';let wTok=null,wExp=0,gwBusy=false;
+const isOurs=c=>(c.description||'').includes(MARK);
+const gwOn=()=>{try{return localStorage.getItem('cos_gw_m')==='1'}catch{return false}};
+const gwList=()=>[...plans.values()].filter(p=>p.date?p.date>=today():gwOn()&&p.month&&p.month>=today().slice(0,7)).sort(byWhen);
+function gwToken(){return new Promise((res,rej)=>{const g=window.google?.accounts?.oauth2;if(!g)return rej(new Error('구글 연결 준비가 안 됐어요 — 새로고침 후 다시'));
+ g.initTokenClient({client_id:COSPLAN.googleClientId,scope:WSCOPE,include_granted_scopes:false,callback:r=>{if(r.error)return rej(new Error('구글 연결을 취소했어요'));if(!g.hasGrantedAllScopes(r,...WSCOPE.split(' ')))return rej(new Error('캘린더 권한을 모두 체크해 주세요'));wTok=r.access_token;wExp=Date.now()+r.expires_in*1000;res()},error_callback:()=>rej(new Error('구글 창이 닫혔어요 — 팝업 차단을 확인해 주세요'))}).requestAccessToken(GC?.acct?{prompt:'',login_hint:GC.acct}:{prompt:'select_account'})})}
+const gwId=p=>'cp'+[...new TextEncoder().encode(gid+'/'+p)].map(b=>b.toString(16).padStart(2,'0')).join('');
+function gwEv(p){const b=p.booking||{},d=p.date||p.month+'-01',nx=k=>{const t=new Date(k+'T12:00');t.setDate(t.getDate()+1);return ymd(t)},T=(k,t)=>({dateTime:`${k}T${t}:00`,timeZone:'Asia/Seoul',date:null}),D=k=>({date:k,dateTime:null,timeZone:null});
+ let s=D(d),e=D(nx(d));if(p.date&&b.start){s=T(d,b.start);if(b.end)e=T(b.end>b.start?d:nx(d),b.end);else{const h=+b.start.slice(0,2)+1;e=T(h>23?nx(d):d,pad(h%24)+b.start.slice(2))}}
+ const v={summary:'[코스] '+(p.title||'촬영')+(p.date?'':' (날짜 미정)'),location:[b.place,b.addr].filter(Boolean).join(', '),description:[p.work,b.link,MARK+p.id].filter(Boolean).join('\n'),start:s,end:e,status:'confirmed',transparency:p.date?'opaque':'transparent'};
+ let h=5381;for(const c of JSON.stringify(v))h=(h*33^c.charCodeAt(0))>>>0;return{...v,extendedProperties:{private:{cosg:gid,cosh:String(h)}}}}
+async function gwRun(){if(gwBusy||!db)return;if(!got.p)return toast('플랜을 아직 불러오는 중이에요');gwBusy=true;const B=$('#gwGo'),g0=gid;B.disabled=true;let n=0,u=0,del=0,same=0;try{
+  if(!wTok||Date.now()>wExp-60000){await loadGIS();await gwToken()}
+  let cal=(await gapiAll('users/me/calendarList?maxResults=250&fields=nextPageToken,items(id,description,accessRole)',{})).find(c=>isOurs(c)&&c.accessRole==='owner')?.id;
+  if(!cal)cal=(await gapi('calendars',{m:'POST',b:{summary:'코스 플랜',description:'코스 플랜 페이지가 만든 캘린더 '+MARK,timeZone:'Asia/Seoul'}})).id;
+  const base='calendars/'+encodeURIComponent(cal)+'/events',old=new Map((await gapiAll(base+'?'+new URLSearchParams({maxResults:'2500',showDeleted:'true',privateExtendedProperty:'cosg='+g0,fields:'nextPageToken,items(id,status,start,extendedProperties)'}),{})).map(v=>[v.id,v]));
+  if(gid!==g0||!got.p)return;const L=gwList(),keep=new Set([...plans.values()].filter(p=>p.date&&p.date<today()).map(p=>gwId(p.id))),jobs=[];
+  for(const p of L){const id=gwId(p.id),b=gwEv(p),o=old.get(id);keep.add(id);if(o&&o.status!=='cancelled'&&o.extendedProperties?.private?.cosh===b.extendedProperties.private.cosh){same++;continue}
+   jobs.push(async()=>{const put=()=>gapi(base+'/'+id,{m:'PUT',b});if(o){await put();o.status==='cancelled'?n++:u++}else{if(!await gapi(base,{m:'POST',b:{id,...b},ok:[409]}))await put();n++}})}
+  for(const[id,o]of old)if(o.status!=='cancelled'&&!keep.has(id))jobs.push(async()=>{await gapi(base+'/'+id,{m:'DELETE',ok:[204,404,410]});del++});
+  let i=0;for(const j of jobs){B.textContent=`넣는 중 ${++i}/${jobs.length}`;await j()}
+  toast([n&&`${n}개 넣음`,u&&`${u}개 고침`,del&&`${del}개 뺌`,same&&`${same}개 그대로`].filter(Boolean).join(' · ')||'넣을 플랜이 없어요')}catch(e){console.error(e);toast((n+u+del?`${n+u+del}개까지 하고 멈췄어요 — `:'')+(e?.message||'구글 캘린더에 넣지 못했어요'))}finally{gwBusy=false;B.textContent='한꺼번에 넣기';gwUI()}}
+function gwUI(){const L=gwList(),d=L.filter(p=>p.date).length;$('#gwMonth').checked=gwOn();$('#gwGo').disabled=gwBusy||!db;$('#gwState').textContent=`오늘부터 날짜가 정해진 플랜 ${d}개${L.length>d?`, 달만 정한 플랜 ${L.length-d}개`:''}. 내 구글에 '코스 플랜' 캘린더를 따로 만들어 넣어요. 날짜를 바꾼 뒤 다시 누르면 겹치지 않고 고쳐져요.`}
+$('#gwGo').onclick=gwRun;$('#gwMonth').onchange=e=>{try{localStorage.setItem('cos_gw_m',e.target.checked?'1':'0')}catch{}gwUI()};
 const gcWhen=()=>{const d=new Date(GC.at);return md(ymd(d))+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
-function gcUI(){const b=bzMine(),on=bzLive(b);$('#bzState').textContent=on?`${b.name} 이름으로 공개 중 · ${bzWhen(b.until)}까지. 상대에게는 일정이 있는 날만 보여요 (${b.days.length}일).`:"정한 기간 동안만, 일정이 있는 날에 '일정 있음'이라고만 보여 줘요. 제목·시간·장소는 보내지 않아요.";$('#bzNew').hidden=on;$('#bzNew').style.display=on?'none':'';$('#bzOff').hidden=!on;$('#bzBox').hidden=!GC&&!on;if(!$('#bzName').value&&me)$('#bzName').value=(localStorage.getItem('cos_nm_'+me.email)||me.email.split('@')[0]).slice(0,12);
+function gcUI(){gwUI();const b=bzMine(),on=bzLive(b);$('#bzState').textContent=on?`${b.name} 이름으로 공개 중 · ${bzWhen(b.until)}까지. 상대에게는 일정이 있는 날만 보여요 (${b.days.length}일).`:"정한 기간 동안만, 일정이 있는 날에 '일정 있음'이라고만 보여 줘요. 제목·시간·장소는 보내지 않아요.";$('#bzNew').hidden=on;$('#bzNew').style.display=on?'none':'';$('#bzOff').hidden=!on;$('#bzBox').hidden=!GC&&!on;if(!$('#bzName').value&&me)$('#bzName').value=(localStorage.getItem('cos_nm_'+me.email)||me.email.split('@')[0]).slice(0,12);
  $('#gcState').textContent=GC?`${GC.acct} · 일정 ${GC.list.length}개 · ${gcWhen()} 기준`:'아직 연결하지 않았어요. 로그인한 계정과 다른 구글 계정의 캘린더도 고를 수 있어요.';$('#gcOn').hidden=$('#gcOff').hidden=!GC;$('#gcGo').textContent=GC?'다시 불러오기':'구글 캘린더 연결';
  if(GC){$('#gcShow').checked=GC.show;$('#gcCals').innerHTML=GC.cals.map(c=>`<label><input type="checkbox" data-gcal="${esc(c.id)}"${GC.on.includes(c.id)?' checked':''}>${esc(c.n)}</label>`).join('')}}
 if($('#gcBtn'))$('#gcBtn').onclick=()=>{gcUI();$('#gcDlg').showModal();loadGIS().catch(()=>{})};
@@ -676,11 +728,11 @@ function vCal(){const base=addM(thisYM(),off);const ms=[0,1,2].map(k=>addM(base,
 /* ---------- 날짜 창 ---------- */
 let curDay='';
 function openDay(k){curDay=k;$('#dyT').textContent=md(k)+(HOL.get(k)?' · '+HOL.get(k):'');$('#dy_title').value='';$('#dy_genre').value='';
- const E=allEv().filter(e=>inRange(k,e)&&evShown(e));$('#dyWhere').innerHTML=[...E.map(e=>['ev:'+e.id,e.short||e.name]),['스튜디오','스튜디오'],['야외','야외']].map(([v,t])=>`<label><input type="checkbox" name="dy_w" value="${esc(v)}">${esc(t)}</label>`).join('');
+ const E=allEv().filter(e=>inRange(k,e)&&evShown(e));$('#dyWhere').innerHTML=whereHTML(E,'dy_w','');$('#dyEvL').hidden=true;
  const P=[...plans.values()].filter(p=>p.date===k).sort(byStart),row=(attr,t,s)=>`<button type="button" class="dl" ${attr}><b>${t}</b><small>${s}</small></button>`;
- $('#dyList').innerHTML=[...E.map(e=>row(`data-ev="${esc(e.id)}"`,esc(e.name),'행사'+(e.place?' · '+esc(e.place):''))),...P.map(p=>row(`data-plan="${esc(p.id)}"`,esc(label(p)),[p.kind||'종류 미정',bk(p).start,bk(p).place].filter(Boolean).map(esc).join(' · ')))].join('')+dayRows(k);$('#dyList').hidden=!$('#dyList').innerHTML;
+ const X=dayRows(k);$('#dyList').innerHTML=(P.length?'<h3>이날 넣은 플랜</h3>':'')+[...P.map(p=>row(`data-plan="${esc(p.id)}"`,esc(label(p)),[p.kind||'종류 미정',bk(p).start,bk(p).place].filter(Boolean).map(esc).join(' · ')))].join('')+(X?'<h3>다른 일정</h3>'+X:'');$('#dyList').hidden=!$('#dyList').innerHTML;
  hidePop();$('#dayDlg').showModal();if(canHover)$('#dy_title').focus()}
-$('#dyWhere').onchange=e=>$$('#dyWhere input').forEach(i=>{if(i!==e.target)i.checked=false});
+$('#dyWhere').onchange=e=>{wherePick($('#dyWhere'),e.target);const v=$('#dyWhere input:checked')?.value||'',ev=v.startsWith('ev:')&&findEv(v.slice(3));$('#dyEvL').hidden=!ev;if(ev)$('#dyEvL').innerHTML=`${esc(ev.name)}${ev.place?' · '+esc(ev.place):''} <button type="button" class="ghost mini" data-ev="${esc(ev.id)}">행사 정보</button>`};
 $('#dyAdd').onsubmit=async e=>{e.preventDefault();const title=$('#dy_title').value.trim();if(!title)return $('#dy_title').focus();if(!db)return toast('아직 연결되지 않았어요');
  const w=$('#dyWhere input:checked')?.value||'',ev=w.startsWith('ev:')&&findEv(w.slice(3));$('#dayDlg').close();toast(`${title} 추가됨 · ${md(curDay)}${ev?' '+(ev.short||ev.name):''}`);try{await db.collection('plans').doc().set(planDoc({title,work:$('#dy_genre').value.trim(),date:curDay,month:curDay.slice(0,7),...(ev?evFields(ev,curDay):planKind(w))}))}catch(er){fail(er)}};
 
@@ -694,8 +746,8 @@ function openEv(id,day){const e=findEv(id);if(!e)return;curEv=id;if($('#dayDlg')
  $('#evPlans').innerHTML=goers(e).sort(byWhen).map(p=>`<button type="button" class="dl" data-plan="${esc(p.id)}"><b>${esc(label(p))}</b><small>${md(p.date)} · 가는 플랜</small></button>`).join('');
  $('#ev_day').innerHTML=daysOf(e).map(k=>`<option value="${k}"${k===day?' selected':''}>${md(k)}</option>`).join('');
  $('#ev_pick').innerHTML='<option value="">새 플랜 만들기</option>'+[...plans.values()].filter(p=>!p.date||(inRange(p.date,e)&&p.eventId!==e.id)).sort(byWhen).map(p=>`<option value="${esc(p.id)}">${esc(label(p))} · ${p.date?md(p.date):p.month?ymLabel(p.month):'미정'}</option>`).join('');
- $('#ev_newW').hidden=false;$('#ev_title').value='';$('#ev_genre').value='';$('#evDlg').showModal()}
-$('#ev_pick').onchange=e=>$('#ev_newW').hidden=!!e.target.value;
+ evNew();$('#ev_title').value='';$('#ev_genre').value='';$('#evDlg').showModal()}
+const evNew=()=>{const h=!!$('#ev_pick').value;$('#ev_title').hidden=h;$('#ev_genre').style.visibility=h?'hidden':''};$('#ev_pick').onchange=evNew;
 $('#evAdd').onsubmit=async ev=>{ev.preventDefault();const e=findEv(curEv);if(!e||!db)return;const date=$('#ev_day').value,pid=$('#ev_pick').value,title=$('#ev_title').value.trim();
  if(!pid&&!title){toast('캐릭터·플랜 이름을 적어 주세요');return $('#ev_title').focus()}
  const d=evFields(e,date,plans.get(pid));
@@ -757,7 +809,7 @@ const pname=id=>{const p=getP(id);return p?esc(label(p))+(trash.has(id)?' (폐�
 const openLink=x=>`data-${x.planId&&plans.has(x.planId)?'plan':'item'}="${esc(x.planId&&plans.has(x.planId)?x.planId:x.id)}"`;
 function vArrive(){const L=[...items.values()].filter(x=>stageOf(x)==='ship').sort((a,b)=>(a.eta||'9')<(b.eta||'9')?-1:1);
  if(!L.length)return '<div class="sec"><h2>배송 중인 것 없음</h2><p>주문한 준비물이 모두 도착했어요.</p></div>';
- return `<div class="sec"><h2>배송 중 ${L.length}건</h2><p>도착하면 '도착' 버튼만 누르면 돼요. 예정일을 알면 날짜 칸에 넣어 두세요.</p><div class="scroll"><table class="stack"><thead><tr><th>플랜</th><th>분류</th><th>경로·샵</th><th class="n">금액</th><th>도착 예정일</th><th></th></tr></thead><tbody>${L.map(x=>{const u=safeUrl(x.link);return `<tr><td><a href="#" ${openLink(x)} style="color:inherit;font-weight:700">${pname(x.planId)}</a></td><td>${CAT[x.cat]||''}</td><td>${esc(x.route||'')}${u?` <a href="${esc(u)}" target="_blank" rel="noopener" style="color:var(--lav)">링크</a>`:''}</td><td class="n">${won(sumP(paysOf(x)))}</td><td><input type="date" aria-label="도착 예정일" data-eta="${esc(x.id)}" value="${esc(x.eta||'')}">${x.eta&&x.eta<today()?' <span class="late">지남</span>':''}</td><td><button type="button" class="arrv" data-act="arrived" data-id="${esc(x.id)}">도착</button></td></tr>`}).join('')}</tbody></table></div></div>`}
+ return `<div class="sec"><h2>배송 중 ${L.length}건</h2><p>도착하면 '도착' 버튼만 누르면 돼요. 예정일을 알면 날짜 칸에 넣어 두세요.</p><div class="scroll"><table class="stack"><thead><tr><th>플랜</th><th>분류</th><th>경로·샵</th><th class="n">금액</th><th>도착 예정일</th><th></th></tr></thead><tbody>${L.map(x=>{const u=buyUrl(x.link);return `<tr><td><a href="#" ${openLink(x)} style="color:inherit;font-weight:700">${pname(x.planId)}</a></td><td>${CAT[x.cat]||''}</td><td>${esc(x.route||'')}${u?` <a href="${esc(u)}" target="_blank" rel="noopener" style="color:var(--lav)">링크</a>`:''}</td><td class="n">${won(sumP(paysOf(x)))}</td><td><input type="date" aria-label="도착 예정일" data-eta="${esc(x.id)}" value="${esc(x.eta||'')}">${x.eta&&x.eta<today()?' <span class="late">지남</span>':''}</td><td><button type="button" class="arrv" data-act="arrived" data-id="${esc(x.id)}">도착</button></td></tr>`}).join('')}</tbody></table></div></div>`}
 function vSales(){const L=[...items.values()].filter(x=>stageOf(x)==='sell');const t=totals();const order={reserved:0,listed:1,plan:2,sold:3};
  return `<div class="sec"><h2>중고 판매·회수</h2><p>준비물 상태를 '중고판매'로 넘긴 것들이 여기 모여요. 바꾸면 바로 저장돼요.</p><div class="flow"><div><span>대금 받음</span><b>${won(t.back)}</b></div><div><span>그중 ${PAY.pool} 입금</span><b style="color:var(--mint)">${won(t.backPool)}</b></div><div><span>받았지만 미입금</span><b>${won(t.back-t.backPool)}</b></div><div><span>회수 예정</span><b>${won(t.backPlan)}</b></div></div></div>
  <div class="sec">${L.length?`<div class="scroll"><table class="stack"><thead><tr><th>플랜</th><th>분류</th><th>판매 상태</th><th>판매가</th><th>대금 받음</th><th>${PAY.pool} 입금</th><th>발송일</th></tr></thead><tbody>${L.sort((a,b)=>(order[a.sale?.state]??2)-(order[b.sale?.state]??2)).map(x=>{const s=x.sale||{};return `<tr><td><a href="#" ${openLink(x)} style="color:inherit;font-weight:700">${pname(x.planId)}</a></td><td>${CAT[x.cat]||''}</td><td><select aria-label="판매 상태" data-sstate="${esc(x.id)}">${Object.keys(SALE).map(k=>`<option value="${k}" ${(s.state||'plan')===k?'selected':''}>${SALE[k]}</option>`).join('')}</select></td><td><input class="pr" inputmode="numeric" aria-label="판매가" data-sprice="${esc(x.id)}" value="${s.price?esc(s.price):''}" placeholder="판매가"></td><td><input class="chk" type="checkbox" aria-label="대금 받음" data-sflag="paid" data-id="${esc(x.id)}" ${s.paid?'checked':''}></td><td><input class="chk" type="checkbox" aria-label="${PAY.pool} 입금" data-sflag="pool" data-id="${esc(x.id)}" ${s.pool?'checked':''}></td><td><input type="date" aria-label="발송일" data-ship="${esc(x.id)}" value="${esc(s.ship||'')}"></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">아직 없어요. 플랜 카드에서 준비물 상태를 \'중고판매\'로 넘기면 여기 나와요.</div>'}</div>`}
@@ -873,13 +925,14 @@ applyFold();
 /* ---------- plan dialog: items inline ---------- */
 const openX=new Set();let itemsDirty=false;
 const ORD=Object.keys(CAT);
-function itemRow(x,cat){const id=x?.id||'',st=x?stageOf(x):'none',ex=x&&(openX.has(id)||x.memo||x.link);
+const ivHTML=(x,off)=>{const u=buyUrl(x?.link),m=x?.memo||'';return `<div class="iv"${off||!(u||m)?' hidden':''}>${m?`<span data-act="imore">${esc(m)}</span>`:''}${u?`<a class="lnk" href="${esc(u)}" target="_blank" rel="noopener">구매 페이지 ↗</a>`:''}</div>`};
+function itemRow(x,cat){const id=x?.id||'',st=x?stageOf(x):'none',ex=x&&openX.has(id);
  return `<div class="irow" data-iid="${esc(id)}" data-cat="${cat}"><span class="c">${CAT[cat]}</span>
  <div class="pay"></div>
  <span class="sep" aria-hidden="true"></span><input class="ir" data-k="route" list="routes" aria-label="${CAT[cat]} 경로·샵" placeholder="경로 · 샵 입력" value="${esc(x?.route||'')}">
  <button type="button" class="stg st-${st}" data-act="stage" aria-label="${CAT[cat]} 상태: ${STW[st]}, 눌러서 다음 단계">${SICON[st]}${STW[st]}</button>
  <button type="button" class="imore" data-act="imore" aria-label="메모·링크·삭제" aria-expanded="${ex?'true':'false'}">⋯</button>
- <div class="ix"${ex?'':' hidden'}><label class="pd">결제일<input type="date" data-k="date" value="${esc(x?.date||(x?.created?ymd(new Date(x.created)):today()))}"></label><input data-k="memo" aria-label="부연 설명" placeholder="부연 설명" value="${esc(x?.memo||'')}"><input data-k="link" type="url" aria-label="구매 링크" placeholder="구매 링크 https://" value="${esc(x?.link||'')}">${safeUrl(x?.link)?`<a class="lnk" href="${esc(safeUrl(x.link))}" target="_blank" rel="noopener" style="min-height:38px">열기 ↗</a>`:''}${id?'<button type="button" class="idel" data-act="idel">삭제</button>':''}</div></div>`}
+ ${ivHTML(x,ex)}<div class="ix"${ex?'':' hidden'}><label class="pd">결제일<input type="date" data-k="date" value="${esc(x?.date||(x?.created?ymd(new Date(x.created)):today()))}"></label><input data-k="memo" aria-label="부연 설명" placeholder="부연 설명" value="${esc(x?.memo||'')}"><input data-k="link" type="url" aria-label="구매 링크" placeholder="구매 링크 https://" value="${esc(x?.link||'')}">${id?'<button type="button" class="idel" data-act="idel">삭제</button>':''}</div></div>`}
 function renderPlanLive(forceItems){const p=plans.get(curPlan);if(!p)return;const s=pstat(p);
  $('#pdT').textContent=p.title||'이름 없음';$('#pdW').textContent=[p.work,p.short&&p.short!==p.title?'달력: '+p.short:''].filter(Boolean).join(' · ');
  $('#p_sum').innerHTML=`합계 <b>${won(s.goods)}</b>`;
@@ -909,7 +962,7 @@ async function cycleStage(r){const id=r.dataset.iid,cur=id?items.get(id):null;co
  const p=plans.get(curPlan);if(p)$('#p_sum').innerHTML=$('#p_sum').innerHTML;if(nx==='sell')toast('판매·회수 탭에서 판매가·입금을 관리해요')}
 $('#p_items').addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const r=b.closest('.irow');e.stopPropagation();
  if(b.dataset.act==='stage')return cycleStage(r);
- if(b.dataset.act==='imore'){const ix=r.querySelector('.ix'),on=ix.hidden;ix.hidden=!on;b.setAttribute('aria-expanded',on);const id=r.dataset.iid;if(id){on?openX.add(id):openX.delete(id)}if(on)ix.querySelector('[data-k=memo]').focus();return}
+ if(b.dataset.act==='imore'){const ix=r.querySelector('.ix'),on=ix.hidden;ix.hidden=!on;r.querySelector('.iv').outerHTML=ivHTML(rowData(r),on);r.querySelector('.imore').setAttribute('aria-expanded',on);const id=r.dataset.iid;if(id){on?openX.add(id):openX.delete(id)}if(on)ix.querySelector('[data-k=memo]').focus();return}
  if(b.dataset.act==='idel'){if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='정말 삭제?';setTimeout(()=>{b.classList.remove('arm');b.textContent='삭제'},3000);return}
   const id=r.dataset.iid;try{clearTimeout(iTimers.get(r));iTimers.delete(r);await db.doc('items/'+id).delete();items.delete(id);renderItems();toast('삭제됨')}catch(er){fail(er)}}});
 $('#p_items').addEventListener('focusin',e=>{const r=e.target.closest('.irow');if(r)$('#routes').innerHTML=(ROUTES[r.dataset.cat]||[]).map(v=>`<option value="${esc(v)}">`).join('')});
@@ -1070,7 +1123,7 @@ else{
  $('#loginBtn').onclick=login;$('#gateOut').onclick=()=>auth.signOut().then(login);
  $('#outBtn').onclick=async()=>{if(bzMine())try{await Promise.race([bzStop(),new Promise(z=>setTimeout(z,3000))])}catch{}try{sessionStorage.removeItem('cos_dt')}catch{}dTok=null;gcForget();auth.signOut()};
  auth.onAuthStateChanged(u=>{unsubG?.();unsubG=null;stopData();gid=null;grp=null;groups.clear();
-  if(!u){me=null;GC=null;gTok=null;gate('구글 계정으로 로그인해 주세요.','login');return}
+  if(!u){me=null;GC=null;gTok=null;wTok=null;gate('구글 계정으로 로그인해 주세요.','login');return}
   me=u;gcLoad();$('#meMail').textContent=u.email;$('#gate').hidden=true;note('불러오는 중…');watchGroups()})}
 
 /* ---------- backup ---------- */
