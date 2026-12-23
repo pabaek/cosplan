@@ -28,7 +28,7 @@ button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 16px
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--lav);outline-offset:2px}
 input,select,textarea{font-size:16px;min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);width:100%}
 .scroll{overflow-x:auto}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{text-align:start;content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 [hidden]{display:none!important}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
@@ -180,8 +180,16 @@ button.dn{min-height:0;padding:0 4px;border-radius:6px;background:none;font-weig
 .opts input{width:18px;min-height:18px;accent-color:var(--pink)}
 .src{font-size:13px;color:var(--mute);margin:0 0 10px}
 #dayDlg,#evDlg{width:min(520px,calc(100vw - 16px))}
-@media(max-width:700px){.dtop{min-height:18px;gap:1px}button.dn{padding:0 2px}.hn{font-size:10px}.day:has(.evs) .dtop{flex-wrap:wrap}.evs{flex:1 0 100%;gap:3px;height:14px}.ev{pointer-events:none;font-size:10px;line-height:14px;text-overflow:clip;padding:0 1px}.ev~.ev{display:none}.em{font-size:9px}.em[data-n]{font-size:0}.em[data-n]::after{content:'+' attr(data-n);font-size:9px}.src{order:1}}
+@media(max-width:700px){.dtop{min-height:18px;gap:1px}button.dn{padding:0 2px}.hn{font-size:10px}.day:has(.evs) .dtop{flex-wrap:wrap}.evs{flex:1 0 100%;gap:3px;height:14px}.ev{pointer-events:none;font-size:10px;line-height:14px;text-overflow:clip;padding:0 1px}.ev~.ev{display:none}.em{font-size:9px}.em[data-n]{font-size:0}.em[data-n]::after{content:'+' attr(data-n);font-size:9px}.src{order:1}
+/* 달력 칸을 넓히고, 이름이 잘리는 대신 두 줄로 */
+main{padding-inline:6px}.month{padding:10px 6px}.day{position:relative;padding:2px 1px}.day .chip{padding:3px 2px;font-size:11.5px;letter-spacing:-.04em;line-height:1.25;word-break:keep-all;justify-content:center;align-items:center;text-align:center;border-radius:8px}.day .chip.w5{font-size:9.6px;letter-spacing:-.07em}.day .chip small.ct{font-size:10px}.day .chip .wide,.legend .lw{display:none}
+button.dn{padding:0 1px 0 3px}.hn{letter-spacing:-.06em;font-size:9.5px;text-overflow:clip}.hl{display:none}.hn.h4{flex:1 0 100%;order:1;padding-inline-start:3px}.dtop:has(.h4){flex-wrap:wrap}
+.evs{height:auto;order:2}.ev{white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-align:start;line-height:12px;letter-spacing:-.05em;padding:0 2px}.em{position:absolute;top:3px;right:3px}
+.legend{gap:8px;justify-content:space-between}.figs,.undated .tbd{padding-inline-end:26px;mask-image:linear-gradient(90deg,#000 calc(100% - 26px),#0000)}
+.sec .flow{display:grid;grid-template-columns:1fr 1fr;gap:8px}}
+@media(min-width:701px){.hs{display:none}}
 .mu{color:var(--mute)}.dot{display:inline-block;flex:none;width:9px;height:9px;border-radius:50%;background:var(--lav)}.dot.buying{background:var(--pink)}.dot.ready{background:var(--mint)}.dot.done{background:var(--line)}.dot.q{background:var(--warn)}
+#pop.pin{pointer-events:auto;cursor:pointer;animation:popIn .18s cubic-bezier(.2,.8,.2,1);max-height:calc(100dvh - 16px);overflow:auto}#pop.pin .go{width:100%;min-height:42px;margin-top:12px}@keyframes popIn{from{opacity:0;translate:0 8px}}
 #pop.pe{padding:0;overflow:hidden}.evh{padding:12px 14px 11px;background:var(--lavbg)}.evh b{display:block;font-size:17px;line-height:1.35;word-break:keep-all}.evh div+b{margin-top:7px}
 .evk,.evd{display:inline-block;margin-inline-end:5px;padding:1px 9px;border-radius:99px;font-size:12px;font-weight:700;line-height:1.6;background:var(--lav);color:#fff}.evd{background:var(--card);color:var(--lav)}.evd.ck{background:var(--warnbg);color:var(--warn)}
 .evr{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin:0;font-size:14px;line-height:1.5}.evr dt{color:var(--mute);font-size:13px}.evr dd{margin:0;font-weight:500;word-break:keep-all}.evr .mu{font-size:13px;font-weight:400}.evp .evr{padding:11px 14px 12px}
@@ -420,6 +428,9 @@ body.share>:is(header,main,#appBar,#note){display:none!important}body.share #ref
 #lb:not([open]){scale:.96}@starting-style{#lb[open]{scale:.96}}
 #toast{position:fixed;inset:auto auto calc(20px + env(safe-area-inset-bottom)) 50%;margin:0;border:0;width:max-content;translate:-50% 0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50;max-width:90vw;text-align:center}
 #toast.on{opacity:1}
+/* 폰: 글자가 잘리거나 낱말 중간에서 끊기지 않게 */
+@media(max-width:700px){h2,main p,dialog p,.hidden-note{word-break:keep-all;overflow-wrap:anywhere}.opts label{padding:0 10px;gap:6px}
+.apr{grid-template-columns:9px 4.4em minmax(0,1fr) minmax(0,auto)}.apr .apn,.apr .apw{white-space:normal;word-break:keep-all;overflow-wrap:anywhere;line-height:1.35}.apr .apn small{display:block;margin:0}.apr .apw{max-width:8em;text-align:end}.apr .apw em{display:block;margin:0}}
 </style>
 
 <dialog id="planDlg" aria-labelledby="pdT">
@@ -849,7 +860,12 @@ $('#gcCals').onchange=e=>{const id=e.target.dataset.gcal;if(!id)return;GC.on=e.t
 const byStart=(a,b)=>(bk(a).start||'99')<(bk(b).start||'99')?-1:1;
 function chip(p){const nb=needBook(p),b=bk(p),ev=p.date&&p.eventId&&findEv(p.eventId),pl=ev&&inRange(p.date,ev)&&b.place===ev.name?'':p.kind?b.place:'';
  const sub=p.date?[b.start?`<span>${esc(b.start)}<span class="wide">~${esc(b.end||'')}</span></span>`:'',pl?`<span class="wide">${esc(pl)}</span>`:''].filter(Boolean).join('<span class="wide"> · </span>'):'';
- return `<button type="button" class="chip ${status(p)}${nb?' q':''}" data-pid="${esc(p.id)}" data-plan="${esc(p.id)}">${nb?'<i aria-label="미정">?</i>':''}<span>${esc(label(p))}${sub?`<small class="ct">${sub}</small>`:''}</span></button>`}
+ return `<button type="button" class="chip ${status(p)}${nb?' q':''}${wide5(label(p))?' w5':''}" data-pid="${esc(p.id)}" data-plan="${esc(p.id)}">${nb?'<i aria-label="미정">?</i>':''}<span>${fitWords(label(p))}${sub?`<small class="ct">${sub}</small>`:''}</span></button>`}
+/* 좁은 칸에서 낱말이 어색하게 끊기지 않게: 다섯 글자 낱말은 글씨를 줄이고(w5), 더 길면 가운데서 나눔 */
+const hanLen=w=>[...w].reduce((n,c)=>n+(c>'\u2e7f'?1:.6),0);
+const fitWords=t=>t.split(' ').map(w=>{const c=[...w];return hanLen(w)>5?esc(c.slice(0,Math.ceil(c.length/2)).join(''))+'<wbr>'+esc(c.slice(Math.ceil(c.length/2)).join('')):esc(w)}).join(' ');
+const wide5=t=>t.split(' ').some(w=>{const n=hanLen(w);return n>4&&(n<=5||n>8)});
+const holShort=h=>h.startsWith('대체')?'대체휴일':h==='부처님오신날'?'석탄일':h.replace(' ','');
 /* 행사 정보: 달력 말풍선과 행사 창이 같이 씀 */
 const dayGap=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);
 const evTags=e=>{const t=today(),z=e.end||e.start,d=e.start>t?'D-'+dayGap(t,e.start):z<t?'끝난 행사':'진행 중';return `<span class="evk">${esc(e.mine?'직접 넣은 행사':(e.kind?e.kind+' ':'')+'행사')}</span><span class="evd">${d}</span>${e.status==='check'?'<span class="evd ck">일정 확인 필요</span>':''}`};
@@ -866,7 +882,7 @@ function monthHTML(ym){const all=[...plans.values()];const und=all.filter(p=>!p.
  for(let i=0;i<first;i++)cells+='<div class="day blank"></div>';
  for(let d=1;d<=n;d++){const k=ym+'-'+pad(d),w=(first+d-1)%7;
   const P=dat.filter(p=>p.date===k).sort(byStart),x=dayExtra(k,P),h=HOL.get(k);
-  cells+=`<div class="day${w===0?' sun':w===6?' sat':''}${h?' hol':''}${k===td?' today':''}" data-drop="d:${k}" data-day="${k}"><div class="dtop"><button type="button" class="dn" aria-label="${md(k)} 열기">${d}</button>${h?`<span class="hn" title="${esc(h)}">${esc(h)}</span>`:''}${evLine(k,E)}${x.badge}</div>${P.map(chip).join('')}${x.cards}</div>`}
+  cells+=`<div class="day${w===0?' sun':w===6?' sat':''}${h?' hol':''}${k===td?' today':''}" data-drop="d:${k}" data-day="${k}"><div class="dtop"><button type="button" class="dn" aria-label="${md(k)} 열기">${d}</button>${h?`<span class="hn${holShort(h).length>3?' h4':''}" title="${esc(h)}"><span class="hl">${esc(h)}</span><span class="hs" aria-hidden="true">${esc(holShort(h))}</span></span>`:''}${evLine(k,E)}${x.badge}</div>${P.map(chip).join('')}${x.cards}</div>`}
  return `<section class="month"><h2>${ymLabel(ym)}<small>${und.length+dat.length}개</small></h2>
  <div class="tbd${und.length?'':' empty-s'}" data-drop="m:${ym}"><span>날짜 미정</span>${und.map(chip).join('')}<button type="button" class="addp" data-addp="m:${ym}" aria-label="${ymLabel(ym)} 날짜 미정 플랜 추가">+ 추가</button></div>
  <div class="grid">${cells}</div></section>`}
@@ -881,8 +897,8 @@ function vCal(){const base=addM(thisYM(),off);const ms=[0,1,2].map(k=>addM(base,
  const before=all.filter(p=>w(p)&&w(p)<ms[0]&&!isDone(p)).length,after=all.filter(p=>w(p)&&w(p)>ms[2]).length;
  const nodate=all.filter(p=>!p.date&&!p.month).sort(byWhen);
  return `<div class="calbar"><div class="row"><button type="button" class="ghost" data-act="mprev">◀ 이전 달</button><button type="button" class="ghost" data-act="mnow">이번 달</button><button type="button" class="ghost" data-act="mnext">다음 달 ▶</button></div>
- <div class="legend"><span><i style="background:var(--lav)"></i>위시</span><span><i style="background:var(--pink)"></i>준비 중</span><span><i style="background:var(--mint)"></i>준비 완료</span><span><i style="background:var(--line)"></i>촬영 끝</span><span><i style="background:var(--warnbg);box-shadow:inset 0 0 0 1.5px var(--warn)"></i>? 종류·스튜디오 미정</span></div></div>
- <p class="hidden-note">날짜 빈 곳을 누르면 그날 플랜을 추가해요. 날짜 옆 작은 글씨는 행사예요 (보라색은 플랜을 넣은 행사). 카드를 끌어서 다른 날짜나 '날짜 미정' 칸에 놓으면 옮겨져요${matchMedia('(hover:none)').matches?' (휴대폰은 카드를 길게 누른 뒤 끌기)':''}. 끄는 중에 ◀ ▶ 버튼 위에 잠깐 올리면 달이 넘어가요.${before?` · 앞쪽 달에 안 끝난 플랜 ${before}개`:''}${after?` · 뒤쪽 달에 플랜 ${after}개`:''}</p>
+ <div class="legend"><span><i style="background:var(--lav)"></i>위시</span><span><i style="background:var(--pink)"></i>준비 중</span><span><i style="background:var(--mint)"></i>준비 완료</span><span><i style="background:var(--line)"></i>촬영 끝</span><span><i style="background:var(--warnbg);box-shadow:inset 0 0 0 1.5px var(--warn)"></i>? <span class="lw">종류·스튜디오 </span>미정</span></div></div>
+ <p class="hidden-note">날짜 빈 곳을 누르면 그날 플랜을 추가해요. 날짜 옆 작은 글씨는 행사예요 (보라색은 플랜을 넣은 행사). 카드를 끌어서 다른 날짜나 '날짜 미정' 칸에 놓으면 옮겨져요${matchMedia('(hover:none)').matches?' (휴대폰은 카드를 길게 누른 뒤 끌기, 한 번 누르면 요약, 한 번 더 누르면 열기)':''}. 끄는 중에 ◀ ▶ 버튼 위에 잠깐 올리면 달이 넘어가요.${before?` · 앞쪽 달에 안 끝난 플랜 ${before}개`:''}${after?` · 뒤쪽 달에 플랜 ${after}개`:''}</p>
  ${allPlans()}
  <div class="undated"><h2>언제 할지 미정 <small style="font:500 14px 'IBM Plex Sans KR',sans-serif;color:var(--mute)">${nodate.length}개</small></h2><div class="tbd" style="margin:0" data-drop="none"><button type="button" class="addp" data-addp="none">+ 플랜 추가</button>${nodate.map(chip).join('')}</div></div>
  ${ms.map(monthHTML).join('')}
@@ -932,10 +948,15 @@ const pop=$('#pop');let popFor=null;
 const POPS='.chip[data-pid],.apr[data-pid],.ev[data-ev],.em[data-more]';
 function showPop(el){const d=el.dataset,p=d.pid&&plans.get(d.pid),e=d.ev&&findEv(d.ev),h=p?info(p):e?evPop(e):d.more?evMore(d.more):'';if(!h)return;popFor=el;pop.innerHTML=h;pop.classList.toggle('pe',!p);pop.hidden=false;
  const r=el.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;let x=Math.min(Math.max(8,r.left),innerWidth-pw-8),y=r.bottom+6;if(y+ph>innerHeight-8)y=Math.max(8,r.top-ph-6);pop.style.left=x+'px';pop.style.top=y+'px'}
-const hidePop=()=>{pop.hidden=true;popFor=null};
+const hidePop=()=>{pop.hidden=true;popFor=null;if(popPin){popPin='';pop.classList.remove('pin');nvSoon()}};
+/* 손가락으로 쓸 때: 카드를 한 번 누르면 요약창, 같은 카드나 요약창을 한 번 더 누르면 플랜 창 */
+let popPin='',byTouch=false;addEventListener('pointerdown',e=>{byTouch=e.pointerType==='touch'},true);
+function pinPop(el){hidePop();const id=el.dataset.pid;showPop(el);if(pop.hidden)return;popPin=id;pop.classList.add('pin');pop.insertAdjacentHTML('beforeend',`<button type="button" class="go" data-plan="${esc(id)}">플랜 열기</button>`);
+ const r=el.getBoundingClientRect(),h=pop.offsetHeight;let y=r.bottom+6;if(y+h>innerHeight-8)y=r.top-h-6>8?r.top-h-6:Math.max(8,innerHeight-h-8);pop.style.top=y+'px'}
+document.addEventListener('click',e=>{if(!popPin||noClick||pop.contains(e.target)||e.target.closest('.chip[data-pid],.apr[data-pid]'))return;hidePop();if(e.target.closest('.day')){e.preventDefault();e.stopPropagation()}},true);
 const canHover=matchMedia('(hover:hover)').matches;
 document.addEventListener('mouseover',e=>{if(!canHover||drag?.on)return;const c=e.target.closest?.(POPS);if(c){if(c!==popFor)showPop(c)}else if(popFor)hidePop()});
-document.addEventListener('focusin',e=>{const c=e.target.closest?.(POPS);if(c&&e.target.matches(':focus-visible'))showPop(c);else if(popFor)hidePop()});
+document.addEventListener('focusin',e=>{const c=e.target.closest?.(POPS);if(c&&e.target.matches(':focus-visible'))showPop(c);else if(popFor&&!popPin)hidePop()});
 addEventListener('scroll',()=>popFor&&hidePop(),{passive:true});
 
 /* ---------- drag & drop ---------- */
@@ -1474,7 +1495,7 @@ document.addEventListener('click',async e=>{if(noClick){e.preventDefault();e.sto
  const rs=t.closest('[data-restore]');if(rs){restore(rs.dataset.restore);return}
  const ad=t.closest('[data-add]');if(ad){addRow(ad.dataset.add);return}
  const it=t.closest('[data-item]');if(it){e.preventDefault();openItem(it.dataset.item);return}
- const pl=t.closest('[data-plan]');if(pl){e.preventDefault();for(const i of ['dayDlg','evDlg'])if($('#'+i).open)$('#'+i).close();openPlan(pl.dataset.plan);return}
+ const pl=t.closest('[data-plan]')||(popPin&&pop.contains(t)?pop.querySelector('[data-plan]'):null);if(pl){e.preventDefault();if(byTouch&&pl.matches('.chip[data-pid],.apr[data-pid]')&&popPin!==pl.dataset.pid){pinPop(pl);return}for(const i of ['dayDlg','evDlg'])if($('#'+i).open)$('#'+i).close();openPlan(pl.dataset.plan);return}
  const ps=t.closest('[data-ps]');if(ps)return openPs(ps.dataset.ps);
  const ve=t.closest('[data-ev]');if(ve)return openEv(ve.dataset.ev,ve.closest('.day')?.dataset.day||curDay);
  const ap=t.closest('[data-addp]');if(ap)return openAdd(ap.dataset.addp);
@@ -1502,7 +1523,7 @@ const isApp=()=>matchMedia('(display-mode:standalone)').matches||navigator.stand
 const OPEN=[];let nvD=history.state?.d||0,nvHot=nvD>0,nvBusy=0,nvAsk=false,nvT=0,nvOff=false;history.replaceState({...history.state,d:nvD},'');
 const acctOff=()=>{$('#acct').classList.remove('open');$('#moreBtn').setAttribute('aria-expanded',false)};
 const nvTop=()=>OPEN.filter(d=>!(SHAREID&&d.id==='refDlg')).at(-1);
-const nvLayers=()=>OPEN.length-(SHAREID&&$('#refDlg').open?1:0)+($('#acct').classList.contains('open')?1:0)+(db&&tab!=='cal'?1:0);
+const nvLayers=()=>OPEN.length-(SHAREID&&$('#refDlg').open?1:0)+($('#acct').classList.contains('open')?1:0)+(popPin?1:0)+(db&&tab!=='cal'?1:0);
 const nvWant=()=>nvLayers()+(isApp()&&nvHot&&!nvAsk?1:0);
 function nvSync(){if(nvBusy||nvOff||(rHash()&&!got.p))return;/* #ref로 새로 열 때는 레퍼런스가 뜰 때까지 기다림 */const w=nvWant();if(w>nvD)while(nvD<w)history.pushState({d:++nvD},'');else if(w<nvD){nvBusy=setTimeout(()=>{nvBusy=0;nvD=history.state?.d||0},800);history.go(w-nvD)}}
 const nvSoon=()=>{clearTimeout(nvT);nvT=setTimeout(nvSync,0)};
@@ -1511,7 +1532,7 @@ addEventListener('popstate',e=>{if(!e.state){history.replaceState({d:nvD},'');re
  const d=e.state.d||0,was=nvD;nvD=d;if(rHash()&&!$('#refDlg').open&&(nvBusy||d<was))rClear();
  if(nvBusy){clearTimeout(nvBusy);nvBusy=0;return nvSync()}
  if(d>=nvWant())return nvSync();
- const t=nvTop();if(t){if(!t.hold())t.close()}else if($('#acct').classList.contains('open'))acctOff();else if(db&&tab!=='cal')$('[data-tab=cal]').click();else if(isApp())askExit(true);
+ const t=nvTop();if(t){if(!t.hold())t.close()}else if(popPin)hidePop();else if($('#acct').classList.contains('open'))acctOff();else if(db&&tab!=='cal')$('[data-tab=cal]').click();else if(isApp())askExit(true);
  nvSoon()});
 new MutationObserver(M=>{for(const{target:d}of M){const i=OPEN.indexOf(d);if(d.open&&i<0)OPEN.push(d);else if(!d.open&&i>=0)OPEN.splice(i,1)}nvSoon()}).observe(document.body,{subtree:true,attributeFilter:['open']});
 document.addEventListener('click',()=>{nvHot=true;nvSoon()});
