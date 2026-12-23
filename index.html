@@ -349,7 +349,9 @@ select.fl{text-align:center;padding:2px 6px}
 .stg svg{width:20px;height:18px;flex:none}
 .st-none{background:var(--card);color:var(--mute);box-shadow:inset 0 0 0 1.5px var(--line)}
 .st-ship{background:var(--pinkbg);color:var(--pink)}.st-done{background:var(--mintbg);color:var(--mint)}
-.st-sell{background:var(--lavbg);color:var(--lav)}.st-keep{background:var(--lav);color:#fff}
+.sellb{min-height:40px;width:34px;padding:0;display:inline-grid;place-items:center;background:none;color:var(--mute);flex:none;border-radius:10px}.sellb svg{width:20px;height:18px;opacity:.5}.sellb.on{background:var(--lavbg);color:var(--lav)}.sellb.keep{color:var(--lav)}.sellb:is(.on,.keep) svg{opacity:1}
+.bl .sellb{min-height:34px;width:26px}.pick>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between}.pick>summary::-webkit-details-marker{display:none}.pick>summary::after{content:'';width:8px;height:8px;margin-inline-end:4px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);rotate:45deg}.pick[open]>summary::after{rotate:-135deg}
+.pk{display:flex;align-items:center;gap:6px;min-height:48px;border-top:1px solid var(--line)}.pk span{flex:1;min-width:0;word-break:keep-all}.pk a{color:inherit;font-weight:700}.pk small{display:block;color:var(--mute);font-size:12px}.pk button{flex:none}
 .imore{min-height:40px;width:34px;padding:0;background:none;color:var(--mute);flex:none;font-size:18px}
 .imore[aria-expanded=true]{color:var(--pink)}
 .iv{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding-inline-start:calc(2.6em + 6px);font-size:14px}.iv[hidden]{display:none}.iv span{cursor:pointer;overflow-wrap:anywhere;min-width:0}
@@ -428,6 +430,7 @@ body.share>:is(header,main,#appBar,#note){display:none!important}body.share #ref
 #lb:not([open]){scale:.96}@starting-style{#lb[open]{scale:.96}}
 #toast{position:fixed;inset:auto auto calc(20px + env(safe-area-inset-bottom)) 50%;margin:0;border:0;width:max-content;translate:-50% 0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50;max-width:90vw;text-align:center}
 #toast.on{opacity:1}
+.saved{white-space:nowrap}
 /* 폰: 글자가 잘리거나 낱말 중간에서 끊기지 않게 */
 @media(max-width:700px){h2,main p,dialog p,.hidden-note{word-break:keep-all;overflow-wrap:anywhere}.opts label{padding:0 10px;gap:6px}
 .apr{grid-template-columns:9px 4.4em minmax(0,1fr) minmax(0,auto)}.apr .apn,.apr .apw{white-space:normal;word-break:keep-all;overflow-wrap:anywhere;line-height:1.35}.apr .apn small{display:block;margin:0}.apr .apw{max-width:8em;text-align:end}.apr .apw em{display:block;margin:0}}
@@ -470,7 +473,7 @@ body.share>:is(header,main,#appBar,#note){display:none!important}body.share #ref
    <div id="p_items" class="ilist"></div>
    <div class="addrow"><button type="button" class="ghost mini" data-add="prop">+ 소품</button><button type="button" class="ghost mini" data-add="etc">+ 기타</button><div class="legend2"><div class="flowst" id="flowst"></div><span><b>⋯</b> 메모 · 구매링크 · 삭제</span></div></div>
   </section>
-  <section class="box" aria-labelledby="hM" data-sec="memo"><h3 class="bt" id="hM">메모</h3><textarea id="p_memo" rows="2" aria-label="메모" placeholder="자유 메모 — 카드에 마우스를 올리면 같이 보여요"></textarea></section>
+  <section class="box" aria-labelledby="hM" data-sec="memo"><h3 class="bt" id="hM">메모</h3><textarea id="p_memo" rows="2" aria-label="메모" placeholder="자유 메모 — 달력의 요약창에도 보여요"></textarea></section>
   <details class="more" id="p_refBox"><summary><span id="p_refSum">레퍼런스</span><span class="rbtn"><button type="button" class="go" data-refv="open" aria-label="촬영용으로 보기"><i>촬영용으로 </i>보기</button><button type="button" class="ghost" data-refv="link" aria-label="링크 공유">링크<i> 공유</i></button><button type="button" class="ghost" data-refv="file" aria-label="PDF로 저장">PDF<i>로 저장</i></button></span></summary><div>
    <label>글<textarea id="p_refnote" placeholder="포즈, 구도, 조명처럼 촬영할 때 볼 내용. 링크도 여러 개 적을 수 있어요"></textarea></label>
    <button type="button" class="ghost mini" id="p_gst" data-refv="open" hidden></button>
@@ -521,7 +524,8 @@ body.share>:is(header,main,#appBar,#note){display:none!important}body.share #ref
    <label>플랜<select id="i_plan"></select></label>
    <label>구매처<input id="i_route" list="routes"></label>
    <label>결제일<input id="i_date" type="date"></label>
-   <label>상태<select id="i_stage"><option value="none">미주문</option><option value="ship">배송 중</option><option value="done">도착</option><option value="sell">중고판매</option><option value="keep">소장</option></select></label>
+   <label>상태<select id="i_stage"><option value="none">미주문</option><option value="ship">배송 중</option><option value="done">도착</option></select></label>
+   <label>판매<select id="i_sell"><option value="">안 정함</option><option value="on">판매</option><option value="keep">소장</option></select></label>
   </div>
   <div class="pay" id="i_pay"></div>
   <label>메모<input id="i_memo"></label>
@@ -607,8 +611,9 @@ const SHOPS=['중고','중샵','중샵수주','국내수주'];const shopSel=(v,c
 const ROUTES={costume:SHOPS,wig:SHOPS,prop:SHOPS,etc:['국내 구매','타오바오','올리브영']};
 const PAY0={pool:'모임통장',pb:'파백',neko:'네코'};let PAY={...PAY0};const PK=Object.keys(PAY0);
 const SALE={plan:'판매 예정',listed:'판매 중',reserved:'예약 판매',sold:'판매 완료'};
-const STAGES=['none','ship','done','sell','keep'];
-const STW={none:'미주문',ship:'배송 중',done:'도착',sell:'중고판매',keep:'소장'};
+/* 물건이 왔는지(stage)와 팔 것인지(sell: '' 안 정함 / on 판매 / keep 소장)는 따로. 예전 자료의 stage 'sell'·'keep'은 도착 + 판매·소장으로 읽음 */
+const STAGES=['none','ship','done'];
+const STW={none:'미주문',ship:'배송 중',done:'도착'};
 const PLACE={스튜디오:'스튜디오 이름',행사:'행사명',야외:'장소'};
 const SVG={
  no:'<svg viewBox="0 0 24 20" aria-hidden="true"><path d="M7 4.5l10 11M17 4.5L7 15.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>',
@@ -616,7 +621,7 @@ const SVG={
  ok:'<svg viewBox="0 0 24 20" aria-hidden="true"><circle cx="12" cy="10" r="6.6" fill="none" stroke="currentColor" stroke-width="2.8"/></svg>',
  sell:'<svg viewBox="0 0 24 20" aria-hidden="true"><path d="M3 3.5h8.2l9.3 9.3-6.6 6.6-9.3-9.3V4.5a1 1 0 0 1 1-1z" fill="currentColor" transform="translate(0 -1.5)"/><circle cx="7.6" cy="6.6" r="1.7" fill="var(--card)"/></svg>',
  keep:'<svg viewBox="0 0 24 20" aria-hidden="true"><path d="M12 18.5s-7.5-4.6-7.5-9.7A4 4 0 0 1 12 6.4a4 4 0 0 1 7.5 2.4c0 5.1-7.5 9.7-7.5 9.7z" fill="currentColor"/></svg>'};
-const SICON={none:SVG.no,ship:SVG.ship,done:SVG.ok,sell:SVG.sell,keep:SVG.keep};
+const SICON={none:SVG.no,ship:SVG.ship,done:SVG.ok};
 let trash=new Map();let db=null,me=null,plans=new Map(),items=new Map(),personal=new Map(),myEvents=new Map(),got={p:false,i:false},tab='cal',off=0,curPlan=null,curItem=null,pending=false,timer;
 
 /* 알림은 열린 창보다 위에 보이게 popover로 */
@@ -632,8 +637,9 @@ const booked=p=>!!(p.booking&&p.booking.place);
 const needBook=p=>!!p.date&&!isDone(p)&&(!p.kind||(p.kind==='스튜디오'&&!booked(p)));
 const when=p=>p.date||(p.month?p.month+'-99':'9');
 const byWhen=(a,b)=>when(a)<when(b)?-1:when(a)>when(b)?1:label(a).localeCompare(label(b));
-const stageOf=x=>STAGES.includes(x.stage)?x.stage:(x.arr==='done'?'done':'ship');
-const arrived=x=>['done','sell','keep'].includes(stageOf(x));
+const stageOf=x=>STAGES.includes(x.stage)?x.stage:x.stage==='sell'||x.stage==='keep'||x.arr==='done'?'done':'ship';
+const sellOf=x=>x.sell!==undefined?x.sell:x.stage==='sell'?'on':x.stage==='keep'?'keep':'';
+const arrived=x=>stageOf(x)==='done';
 const paysOf=o=>Array.isArray(o?.pays)&&o.pays.length?o.pays:((+o?.cost||0)?[{payer:o.payer||'pool',amount:+o.cost}]:[]);
 const sumP=P=>P.reduce((a,p)=>a+(+p.amount||0),0);
 const payTags=P=>P.map(p=>`<span class="tag t-${esc(p.payer)}">${PAY[p.payer]||'파백'}${P.length>1?' '+won(p.amount):''}</span>`).join(' ');
@@ -644,7 +650,7 @@ function status(p){if(isDone(p))return 'done';const r=prep(p);if(!r.L.some(x=>st
 function pstat(p){const r={L:itemsOf(p?p.id:''),cost:0,pool:0,pb:0,neko:0,back:0,backPool:0,backPlan:0,wait:0,studio:0,travel:0,goods:0};
  const add=(c,who)=>{c=+c||0;r.cost+=c;r[who in PAY?who:'pb']+=c};
  for(const x of r.L){for(const q of paysOf(x)){add(q.amount,q.payer);r.goods+=+q.amount||0}if(stageOf(x)==='ship')r.wait++;
-  if(stageOf(x)==='sell'){const s=x.sale||{},v=+s.price||0;if(s.paid){r.back+=v;if(s.pool)r.backPool+=v}else r.backPlan+=v}}
+  if(sellOf(x)==='on'){const s=x.sale||{},v=+s.price||0;if(s.paid){r.back+=v;if(s.pool)r.backPool+=v}else r.backPlan+=v}}
  const b=p&&p.booking;if(b){for(const q of paysOf(b)){add(q.amount,q.payer);r.studio+=+q.amount||0}for(const t of b.travel||[]){add(t.cost,t.payer);r.travel+=+t.cost||0}}
  return r}
 function totals(){const t={cost:0,pool:0,pb:0,neko:0,back:0,backPool:0,backPlan:0,wait:0,studio:0,travel:0,goods:0};
@@ -941,7 +947,7 @@ function syncEv(){const d=$('#s_date').value,L=getKind()==='행사'&&d?allEv().f
 $('#s_evW').addEventListener('change',e=>{const id=e.target.dataset.evlink;if(!id)return;sEv=e.target.checked?id:'';const v=sEv&&findEv(sEv);
  if(v){$('#s_place').value=v.name;if(!$('#s_addr').value.trim())$('#s_addr').value=v.place||'';if(!$('#s_link').value.trim())$('#s_link').value=v.link||''}syncShoot()});
 
-let trashOpen=false;document.addEventListener('toggle',e=>{const o=e.target.open;if(e.target.id==='trashBox')trashOpen=o;if(e.target.id==='oldBox')oldOpen=o;if(e.target.id==='allBox'){allOpen=o;try{localStorage.setItem('cos_all',o?'1':'0')}catch{}}},true);
+let trashOpen=false;document.addEventListener('toggle',e=>{const o=e.target.open;if(e.target.id==='trashBox')trashOpen=o;if(e.target.id==='oldBox')oldOpen=o;if(e.target.id==='pickBox')pickOpen=o;if(e.target.id==='allBox'){allOpen=o;try{localStorage.setItem('cos_all',o?'1':'0')}catch{}}},true);
 
 /* hover popover */
 const pop=$('#pop');let popFor=null;
@@ -992,16 +998,20 @@ function vArrive(){const L=[...items.values()].filter(x=>stageOf(x)==='ship').so
  if(!L.length)return '<div class="sec"><h2>배송 중인 것 없음</h2><p>주문한 준비물이 모두 도착했어요.</p></div>';
  return `<div class="sec"><h2>배송 중 ${L.length}건</h2><p>도착하면 '도착' 버튼만 누르면 돼요. 예정일을 알면 날짜 칸에 넣어 두세요.</p><div class="scroll"><table class="stack"><thead><tr><th>플랜</th><th>분류</th><th>구매처</th><th class="n">금액</th><th>도착 예정일</th><th></th></tr></thead><tbody>${L.map(x=>{const u=buyUrl(x.link);return `<tr><td><a href="#" ${openLink(x)} style="color:inherit;font-weight:700">${pname(x.planId)}</a></td><td>${CAT[x.cat]||''}</td><td>${esc(x.route||'')}${u?` <a href="${esc(u)}" target="_blank" rel="noopener" style="color:var(--lav)">링크</a>`:''}</td><td class="n">${won(sumP(paysOf(x)))}</td><td><input type="date" aria-label="도착 예정일" data-eta="${esc(x.id)}" value="${esc(x.eta||'')}">${x.eta&&x.eta<today()?' <span class="late">지남</span>':''}</td><td><button type="button" class="arrv" data-act="arrived" data-id="${esc(x.id)}">도착</button></td></tr>`}).join('')}</tbody></table></div></div>`}
 /* 보낼 것: 예약·판매됐거나 돈을 받았는데 아직 안 보낸 것 */
-const toSend=x=>{const v=x.sale||{};return stageOf(x)==='sell'&&!v.ship&&(!!v.paid||v.state==='reserved'||v.state==='sold')};
+const toSend=x=>{const v=x.sale||{};return sellOf(x)==='on'&&!v.ship&&(!!v.paid||v.state==='reserved'||v.state==='sold')};
 const saleSel=x=>`<select aria-label="판매 상태" data-sstate="${esc(x.id)}">${Object.keys(SALE).map(k=>`<option value="${k}" ${(x.sale?.state||'plan')===k?'selected':''}>${SALE[k]}</option>`).join('')}</select>`;
 const salePr=x=>`<input class="pr" inputmode="numeric" aria-label="판매가" data-sprice="${esc(x.id)}" value="${x.sale?.price?esc(won(x.sale.price)):''}" placeholder="판매가">`;
-const saleBox=(x,full)=>x&&stageOf(x)==='sell'?`<div class="sx"><span>판매</span>${salePr(x)}${saleSel(x)}${full?`<label><input type="checkbox" data-sflag="paid" data-id="${esc(x.id)}"${x.sale?.paid?' checked':''}>돈 받음</label><label><input type="checkbox" data-sent="${esc(x.id)}"${x.sale?.ship?' checked':''}>보냄${x.sale?.ship?` <small>${md(x.sale.ship)}</small>`:''}</label>`:''}</div>`:'';
+const saleBox=(x,full)=>x&&sellOf(x)==='on'?`<div class="sx"><span>판매</span>${salePr(x)}${saleSel(x)}${full?`<label><input type="checkbox" data-sflag="paid" data-id="${esc(x.id)}"${x.sale?.paid?' checked':''}>돈 받음</label><label><input type="checkbox" data-sent="${esc(x.id)}"${x.sale?.ship?' checked':''}>보냄${x.sale?.ship?` <small>${md(x.sale.ship)}</small>`:''}</label>`:''}</div>`:'';
 function vSend(){const L=[...items.values()].filter(toSend),pd=x=>getP(x.planId)?.date||'',ok=x=>!x.planId||(pd(x)&&pd(x)<today());L.sort((a,b)=>ok(b)-ok(a)||((pd(a)||'9')<(pd(b)||'9')?-1:1));
  if(!L.length)return '<div class="sec"><h2>보낼 것 없음</h2><p>예약 판매했거나 돈을 받은 물건 중 아직 안 보낸 것이 여기 모여요.</p></div>';
  return `<div class="sec"><h2>보낼 것 ${L.length}건</h2><p>예약 판매했거나 돈을 받았는데 아직 안 보낸 것이에요. 보내고 '보냈어요'를 누르면 판매·회수에만 남아요.</p><div class="scroll"><table class="stack"><thead><tr><th>플랜</th><th>분류</th><th>촬영</th><th>판매가</th><th>대금 받음</th><th></th></tr></thead><tbody>${L.map(x=>`<tr><td><a href="#" ${openLink(x)} style="color:inherit;font-weight:700">${pname(x.planId)}</a></td><td>${CAT[x.cat]||''}${x.memo?` <small style="color:var(--mute)">${esc(x.memo)}</small>`:''}</td><td>${ok(x)?'<b style="color:var(--mint)">보내도 돼요</b>':pd(x)?md(pd(x))+' 뒤':'날짜 미정'}</td><td>${salePr(x)}</td><td><input class="chk" type="checkbox" aria-label="대금 받음" data-sflag="paid" data-id="${esc(x.id)}" ${x.sale?.paid?'checked':''}></td><td><button type="button" class="arrv" data-act="sent" data-id="${esc(x.id)}">보냈어요</button></td></tr>`).join('')}</tbody></table></div></div>`}
-function vSales(){const L=[...items.values()].filter(x=>stageOf(x)==='sell');const t=totals();const order={reserved:0,listed:1,plan:2,sold:3};
- return `<div class="sec"><h2>중고 판매·회수</h2><p>준비물 상태를 '중고판매'로 넘긴 것들이 여기 모여요. 바꾸면 바로 저장돼요.</p><div class="flow"><div><span>대금 받음</span><b>${won(t.back)}</b></div><div><span>그중 ${PAY.pool} 입금</span><b style="color:var(--tpool)">${won(t.backPool)}</b></div><div><span>받았지만 미입금</span><b>${won(t.back-t.backPool)}</b></div><div><span>회수 예정</span><b>${won(t.backPlan)}</b></div></div></div>
- <div class="sec">${L.length?`<div class="scroll"><table class="stack"><thead><tr><th>플랜</th><th>분류</th><th>판매 상태</th><th>판매가</th><th>대금 받음</th><th>${PAY.pool} 입금</th><th>발송일</th></tr></thead><tbody>${L.sort((a,b)=>(order[a.sale?.state]??2)-(order[b.sale?.state]??2)).map(x=>{const s=x.sale||{};return `<tr><td><a href="#" ${openLink(x)} style="color:inherit;font-weight:700">${pname(x.planId)}</a></td><td>${CAT[x.cat]||''}</td><td>${saleSel(x)}</td><td>${salePr(x)}</td><td><input class="chk" type="checkbox" aria-label="대금 받음" data-sflag="paid" data-id="${esc(x.id)}" ${s.paid?'checked':''}></td><td><input class="chk" type="checkbox" aria-label="${PAY.pool} 입금" data-sflag="pool" data-id="${esc(x.id)}" ${s.pool?'checked':''}></td><td><input type="date" aria-label="발송일" data-ship="${esc(x.id)}" value="${esc(s.ship||'')}"></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">아직 없어요. 플랜 카드에서 준비물 상태를 \'중고판매\'로 넘기면 여기 나와요.</div>'}</div>`}
+/* 촬영이 끝났는데 팔지 소장할지 안 정한 준비물 */
+const toPick=()=>[...items.values()].filter(x=>{const p=plans.get(x.planId);return p&&isDone(p)&&x.cat!=='etc'&&stageOf(x)!=='none'&&!sellOf(x)}).sort((a,b)=>plans.get(a.planId).date<plans.get(b.planId).date?1:-1);
+const pickHTML=L=>L.length?`<details class="sec pick" id="pickBox"${pickOpen?' open':''}><summary><h2>정할 것 ${L.length}개</h2></summary><p>촬영이 끝났는데 팔지 소장할지 안 정한 것이에요.</p>${L.map(x=>`<div class="pk"><span><a href="#" ${openLink(x)}>${pname(x.planId)}</a> <small>${CAT[x.cat]}${x.cat==='prop'&&x.memo?' · '+esc(x.memo):''} · ${md(plans.get(x.planId).date)}${sumP(paysOf(x))?' · '+won(sumP(paysOf(x))):''}</small></span><button type="button" class="ghost mini" data-act="pickSell" data-id="${esc(x.id)}">팔기</button><button type="button" class="ghost mini" data-act="pickKeep" data-id="${esc(x.id)}">소장</button></div>`).join('')}</details>`:'';
+let pickOpen=true;
+function vSales(){const L=[...items.values()].filter(x=>sellOf(x)==='on');const t=totals();const order={reserved:0,listed:1,plan:2,sold:3};
+ return pickHTML(toPick())+`<div class="sec"><h2>중고 판매·회수</h2><p>준비물에서 판매(태그 모양)를 켠 것이 여기 모여요. 바꾸면 바로 저장돼요.</p><div class="flow"><div><span>대금 받음</span><b>${won(t.back)}</b></div><div><span>그중 ${PAY.pool} 입금</span><b style="color:var(--tpool)">${won(t.backPool)}</b></div><div><span>받았지만 미입금</span><b>${won(t.back-t.backPool)}</b></div><div><span>회수 예정</span><b>${won(t.backPlan)}</b></div></div></div>
+ <div class="sec">${L.length?`<div class="scroll"><table class="stack"><thead><tr><th>플랜</th><th>분류</th><th>판매 상태</th><th>판매가</th><th>대금 받음</th><th>${PAY.pool} 입금</th><th>발송일</th></tr></thead><tbody>${L.sort((a,b)=>(order[a.sale?.state]??2)-(order[b.sale?.state]??2)).map(x=>{const s=x.sale||{};return `<tr><td><a href="#" ${openLink(x)} style="color:inherit;font-weight:700">${pname(x.planId)}</a></td><td>${CAT[x.cat]||''}</td><td>${saleSel(x)}</td><td>${salePr(x)}</td><td><input class="chk" type="checkbox" aria-label="대금 받음" data-sflag="paid" data-id="${esc(x.id)}" ${s.paid?'checked':''}></td><td><input class="chk" type="checkbox" aria-label="${PAY.pool} 입금" data-sflag="pool" data-id="${esc(x.id)}" ${s.pool?'checked':''}></td><td><input type="date" aria-label="발송일" data-ship="${esc(x.id)}" value="${esc(s.ship||'')}"></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">아직 없어요. 플랜 카드의 준비물에서 태그 모양을 누르면 여기 나와요.</div>'}</div>`}
 function vCost(){const t=totals();const cats={costume:0,wig:0,prop:0,etc:0,studio:t.studio,travel:t.travel},M={};
  const addM2=(d,q)=>{const k=d?d.slice(0,7):'날짜 없음';const r=M[k]||(M[k]={pool:0,pb:0,neko:0});const w=q.payer in PAY?q.payer:'pb';r[w]+=+q.amount||0};
  for(const x of items.values()){const P=paysOf(x);cats[x.cat]=(cats[x.cat]||0)+sumP(P);const xd=x.date||(x.created?(d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-01')(new Date(x.created)):'');for(const q of P)addM2(xd,q)}
@@ -1140,7 +1150,7 @@ $('#wpYes').onclick=async()=>{const id=wipeId,at=db,p=trash.get(id);$('#wpDlg').
 async function restore(id){if(!db)return;try{await db.doc('plans/'+id).update({trashed:false,updated:Date.now()});toast('되살렸어요')}catch(er){fail(er)}}
 
 /* ---------- section fold ---------- */
-$('#flowst').innerHTML='<span class="cap"><b>상태 버튼</b>을 누를 때마다 다음 단계로 (끝 다음은 처음)</span>'+STAGES.map((k,i)=>`<span class="stg st-${k}">${SICON[k]}${STW[k]}</span>${i<STAGES.length-1?'<span class="ar">›</span>':''}`).join('');
+$('#flowst').innerHTML='<span class="cap"><b>상태 버튼</b>을 누를 때마다 다음 단계로 (끝 다음은 처음)</span>'+STAGES.map((k,i)=>`<span class="stg st-${k}">${SICON[k]}${STW[k]}</span>${i<STAGES.length-1?'<span class="ar">›</span>':''}`).join('')+`<span class="stg st-keep">${SVG.sell}판매 (미리 팔아도 돼요)</span>`;
 let closedSecs=new Set();try{closedSecs=new Set(JSON.parse(localStorage.getItem('cos_closed')||'[]'))}catch{}
 function applyFold(){$$('#planDlg .box[data-sec]').forEach(b=>{const c=closedSecs.has(b.dataset.sec);b.classList.toggle('closed',c);const h=b.querySelector('.bt');if(h){h.setAttribute('role','button');h.tabIndex=0;h.setAttribute('aria-expanded',String(!c))}})}
 function toggleFold(b){const k=b.dataset.sec;closedSecs.has(k)?closedSecs.delete(k):closedSecs.add(k);try{localStorage.setItem('cos_closed',JSON.stringify([...closedSecs]))}catch{}applyFold()}
@@ -1156,7 +1166,7 @@ function itemRow(x,cat){const id=x?.id||'',st=x?stageOf(x):'none',ex=x&&openX.ha
  <div class="pay"></div>
  ${shopSel(x?.route||'',cat)}
  <button type="button" class="stg st-${st}" data-act="stage" aria-label="${CAT[cat]} 상태: ${STW[st]}, 눌러서 다음 단계">${SICON[st]}${STW[st]}</button>
- <button type="button" class="imore" data-act="imore" aria-label="메모·링크·삭제" aria-expanded="${ex?'true':'false'}">⋯</button>
+ ${sellBtn(x?sellOf(x):'',cat)}<button type="button" class="imore" data-act="imore" aria-label="메모·링크·삭제" aria-expanded="${ex?'true':'false'}">⋯</button>
  ${saleBox(x,1)}${ivHTML(x,ex)}<div class="ix"${ex?'':' hidden'}><label class="pd">결제일<input type="date" data-k="date" value="${esc(x?.date||(x?.created?ymd(new Date(x.created)):today()))}"></label><input data-k="memo" aria-label="부연 설명" placeholder="부연 설명" value="${esc(x?.memo||'')}"><input data-k="link" type="url" aria-label="구매 링크" placeholder="구매 링크 https://" value="${esc(x?.link||'')}">${id?'<button type="button" class="idel" data-act="idel">삭제</button>':''}</div></div>`}
 function renderPlanLive(forceItems){const p=plans.get(curPlan);if(!p)return;const s=pstat(p);
  $('#pdT').textContent=p.title||'이름 없음';$('#pdW').textContent=[p.work,p.short&&p.short!==p.title?'달력: '+p.short:''].filter(Boolean).join(' · ');
@@ -1177,17 +1187,24 @@ function saveRow0(r,extra){if(!db)return;let id=r.dataset.iid;const d={...rowDat
   items.set(id,{...doc,id});if(doc.stage!=='none')r.querySelector('.stg').outerHTML=stgBtn(doc.stage,r.dataset.cat);return queue(id,()=>db.doc('items/'+id).set(doc)).then(flash)}
  const cur=items.get(id);if(cur&&!extra.stage&&stageOf(cur)==='none'&&d.cost&&!sumP(paysOf(cur))){d.stage='ship';r.querySelector('.stg').outerHTML=stgBtn('ship',r.dataset.cat)}
  if(cur)items.set(id,{...cur,...d});return queue(id,()=>db.doc('items/'+id).update(d)).then(flash)}
+const sellBtn=(v,cat)=>`<button type="button" class="sellb${v?' '+v:''}" data-act="sell" aria-pressed="${v==='on'}" aria-label="${CAT[cat]} ${v==='on'?'판매 중, 눌러서 빼기':v==='keep'?'소장, 눌러서 판매로':'판매하기'}" title="${v==='on'?'판매':v==='keep'?'소장':'판매하기'}">${v==='keep'?SVG.keep:SVG.sell}</button>`;
 const stgBtn=(st,cat)=>`<button type="button" class="stg st-${st}" data-act="stage" aria-label="${CAT[cat]} 상태: ${STW[st]}, 눌러서 다음 단계" title="${STW[st]}">${SICON[st]}${STW[st]}</button>`;
 function soonRow(r,ms){const k=r;clearTimeout(iTimers.get(k));iTimers.set(k,setTimeout(()=>{iTimers.delete(k);saveRow(r)},ms))}
 function flushItems(){for(const[r,t]of iTimers){clearTimeout(t);saveRow(r)}iTimers.clear()}
 $('#p_items').addEventListener('input',e=>{const r=e.target.closest('.irow');if(r)soonRow(r,800)});
 $('#p_items').addEventListener('change',e=>{const r=e.target.closest('.irow');if(r)soonRow(r,150)});
 async function cycleStage(r){const id=r.dataset.iid,cur=id?items.get(id):null;const st=cur?stageOf(cur):'none';const nx=STAGES[(STAGES.indexOf(st)+1)%STAGES.length];
- const extra={stage:nx,arr:['done','sell','keep'].includes(nx)?'done':'ship'};if(nx==='sell'&&!cur?.sale?.state)extra.sale={state:'plan',price:0,ship:'',paid:false,pool:false};if(nx==='done')extra.eta='';
- r.querySelector('.stg').outerHTML=stgBtn(nx,r.dataset.cat);r.querySelector('.stg').focus();clearTimeout(iTimers.get(r));iTimers.delete(r);await saveRow(r,extra);renderFigs();
- const p=plans.get(curPlan);if(p)$('#p_sum').innerHTML=$('#p_sum').innerHTML;if(nx==='sell')toast('아래 칸에 판매가를 적어 주세요');const w=r.closest('.bl');if(w&&(st==='sell'||nx==='sell')){w._s='';blSync()}}
+ const extra={stage:nx,arr:nx==='done'?'done':'ship'};if(cur&&sellOf(cur))extra.sell=sellOf(cur);if(nx==='done')extra.eta='';
+ r.querySelector('.stg').outerHTML=stgBtn(nx,r.dataset.cat);r.querySelector('.stg').focus();clearTimeout(iTimers.get(r));iTimers.delete(r);await saveRow(r,extra);renderFigs()}
+/* 판매 켜고 끄기: 도착하기 전에도 됨. 돈을 받았거나 보낸 기록이 있으면 한 번 더 확인 */
+const newSale=()=>({state:'plan',price:0,ship:'',paid:false,pool:false});
+async function toggleSell(r){const id=r.dataset.iid,cur=id?items.get(id):null,v=cur?sellOf(cur):'',b=r.querySelector('.sellb');
+ if(v==='on'&&(cur.sale?.paid||cur.sale?.ship)&&!b.dataset.arm){b.dataset.arm='1';setTimeout(()=>delete b.dataset.arm,4000);return toast('받은 돈이나 보낸 기록이 있어요 — 한 번 더 누르면 판매에서 빼요')}
+ const nv=v==='on'?'':'on',extra={sell:nv};if(cur)extra.stage=stageOf(cur);if(nv&&!cur?.sale?.state)extra.sale=newSale();
+ b.outerHTML=sellBtn(nv,r.dataset.cat);clearTimeout(iTimers.get(r));iTimers.delete(r);await saveRow(r,extra);renderFigs();
+ const w=r.closest('.bl');if(w){w._s='';blSync()}else{renderItems();if(nv)$(`#p_items [data-iid="${r.dataset.iid}"] .pr`)?.focus()}}
 $('#p_items').addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const r=b.closest('.irow');e.stopPropagation();
- if(b.dataset.act==='stage')return cycleStage(r);
+ if(b.dataset.act==='stage')return cycleStage(r);if(b.dataset.act==='sell')return toggleSell(r);
  if(b.dataset.act==='imore'){const ix=r.querySelector('.ix'),on=ix.hidden;ix.hidden=!on;r.querySelector('.iv').outerHTML=ivHTML(rowData(r),on);r.querySelector('.imore').setAttribute('aria-expanded',on);const id=r.dataset.iid;if(id){on?openX.add(id):openX.delete(id)}if(on)ix.querySelector('[data-k=memo]').focus();return}
  if(b.dataset.act==='idel'){if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='정말 삭제?';setTimeout(()=>{b.classList.remove('arm');b.textContent='삭제'},3000);return}
   const id=r.dataset.iid;try{clearTimeout(iTimers.get(r));iTimers.delete(r);await db.doc('items/'+id).delete();items.delete(id);renderItems();toast('삭제됨')}catch(er){fail(er)}}});
@@ -1198,8 +1215,8 @@ async function addRow(cat){if(!db)return;const id=db.collection('items').doc().i
 /* ---------- 한꺼번에 수정: 플랜마다 한 줄, 월별. 준비물 저장은 플랜 카드와 같은 함수(saveRow)를 씀 ---------- */
 const BLC={all:'모두',shoot:'날짜·촬영',costume:'의상',wig:'가발',prop:'소품·기타'},blT=new Map();
 const blItems=(p,c)=>itemsOf(p.id).filter(x=>c==='prop'?!['costume','wig'].includes(x.cat):x.cat===c).sort((a,b)=>(a.created||0)-(b.created||0));
-const blSig=p=>{const b=p.booking||{};return JSON.stringify([p.title,p.work,p.date,p.month,p.kind,b.place||'',paysOf(b),['costume','wig','prop'].map(c=>blItems(p,c).map(x=>[x.id,paysOf(x),x.route||'',stageOf(x),x.memo||'',stageOf(x)==='sell'?[x.sale?.price||0,x.sale?.state||'']:0]))])};
-const blIt=(p,x,cat)=>`<div class="irow bi" data-pid="${esc(p.id)}" data-iid="${esc(x?.id||'')}" data-cat="${cat}">${cat==='prop'||cat==='etc'?`<input data-k="memo" aria-label="${CAT[cat]} 이름" placeholder="${CAT[cat]} 이름" value="${esc(x?.memo||'')}">`:''}<div class="pay"></div>${cat==='costume'||cat==='wig'?shopSel(x?.route||'',cat):''}${stgBtn(x?stageOf(x):'none',cat)}${saleBox(x)}</div>`;
+const blSig=p=>{const b=p.booking||{};return JSON.stringify([p.title,p.work,p.date,p.month,p.kind,b.place||'',paysOf(b),['costume','wig','prop'].map(c=>blItems(p,c).map(x=>[x.id,paysOf(x),x.route||'',stageOf(x),x.memo||'',sellOf(x),sellOf(x)==='on'?[x.sale?.price||0,x.sale?.state||'']:0]))])};
+const blIt=(p,x,cat)=>`<div class="irow bi" data-pid="${esc(p.id)}" data-iid="${esc(x?.id||'')}" data-cat="${cat}">${cat==='prop'||cat==='etc'?`<input data-k="memo" aria-label="${CAT[cat]} 이름" placeholder="${CAT[cat]} 이름" value="${esc(x?.memo||'')}">`:''}<div class="pay"></div>${cat==='costume'||cat==='wig'?shopSel(x?.route||'',cat):''}${stgBtn(x?stageOf(x):'none',cat)}${sellBtn(x?sellOf(x):'',cat)}${saleBox(x)}</div>`;
 function blCells(p){const b=p.booking||{},k=p.kind||'',ny=nextYr(p.date);const two=c=>{const L=blItems(p,c);return `<div class="c-${c}">${(L.length?L:[null]).map(x=>blIt(p,x,c)).join('')}</div>`};
  return `<button type="button" class="bn" data-plan="${esc(p.id)}">${esc(p.title||'이름 없음')}${p.work?`<small>${esc(p.work)}</small>`:''}</button>
  <div class="c-when" data-d="${p.date?1:0}"><input type="date" data-b="date" aria-label="촬영 날짜" value="${esc(p.date||'')}"><select class="bm" data-b="month" aria-label="예정 월">${monthOpts(p.date?p.date.slice(0,7):p.month||'',-3,12)}</select>${ny?`<button type="button" class="ghost mini" data-bny="${ny}">${ny.slice(0,4)}년으로 바꾸기</button>`:''}</div>
@@ -1234,7 +1251,7 @@ $('#blB').addEventListener('input',blEdit(900));$('#blB').addEventListener('chan
 $('#blB').addEventListener('focusout',()=>setTimeout(()=>{if($('#blDlg').open)blSync()},300));
 $('#blB').addEventListener('focusin',e=>{
  if(e.target.matches('.bp')){const k=e.target.closest('.bs').querySelector('.bk').dataset.k||'';$('#blPlaces').innerHTML=[...new Set([...plans.values()].filter(x=>(x.kind||'')===k).map(x=>x.booking?.place).filter(Boolean).concat(k==='스튜디오'?['RZ 스튜디오','아발론 스튜디오']:[]))].map(v=>`<option value="${esc(v)}">`).join('')}});
-$('#blB').addEventListener('click',e=>{const t=e.target,w=t.closest('.bl');if(!w)return;const st=t.closest('[data-act=stage]');if(st){e.stopPropagation();cycleStage(st.closest('.bi'));return}
+$('#blB').addEventListener('click',e=>{const t=e.target,w=t.closest('.bl');if(!w)return;const st=t.closest('[data-act=stage]');if(st){e.stopPropagation();cycleStage(st.closest('.bi'));return}const sb=t.closest('[data-act=sell]');if(sb){e.stopPropagation();toggleSell(sb.closest('.bi'));return}
  const k=t.closest('.bk');if(k){const v=KINDS[(KINDS.indexOf(k.dataset.k||'')+1)%KINDS.length];k.dataset.k=v;k.textContent=v||'종류 선택';w.querySelector('.c-shoot').dataset.n=v?0:1;w.querySelector('.bp').placeholder=PLACE[v]||'이름';w.querySelectorAll('.bs .pa').forEach(fitPa);blSoon(w,400);return}
  const ny=t.closest('[data-bny]');if(ny){w.querySelector('[data-b=date]').value=ny.dataset.bny;ny.remove();blSave(w);return}
  const ad=t.closest('.badd');if(ad){ad.insertAdjacentHTML('beforebegin',blIt(plans.get(w.dataset.pid),null,'prop'));const r=ad.previousElementSibling;payUI(r.querySelector('.pay'),[],false);r.querySelectorAll('.pa').forEach(fitPa);r.querySelector('[data-k=memo]').focus();return}
@@ -1461,13 +1478,13 @@ document.addEventListener('change',async e=>{if(e.target.id!=='p_up')return;cons
 function planOptions(sel){return `<option value="">공통 (플랜 없음)</option>`+(sel&&trash.has(sel)?`<option value="${esc(sel)}" selected>${esc(label(trash.get(sel)))} (폐기)</option>`:'')+[...plans.values()].sort(byWhen).map(p=>`<option value="${esc(p.id)}" ${p.id===sel?'selected':''}>${esc(label(p))}${isDone(p)?' (끝)':''}</option>`).join('')}
 const itemRoutes=()=>$('#routes').innerHTML=(ROUTES[$('#i_cat').value]||[]).map(v=>`<option value="${esc(v)}">`).join('');
 $('#i_cat').addEventListener('change',itemRoutes);
-function newCommon(){if(!db)return toast('아직 연결되지 않았어요');curItem=null;$('#idT').textContent='공통 지출 추가';$('#i_cat').value='etc';itemRoutes();$('#i_plan').innerHTML=planOptions('');$('#i_route').value='';$('#i_date').value=today();$('#i_stage').value='done';
+function newCommon(){if(!db)return toast('아직 연결되지 않았어요');curItem=null;$('#idT').textContent='공통 지출 추가';$('#i_cat').value='etc';itemRoutes();$('#i_plan').innerHTML=planOptions('');$('#i_route').value='';$('#i_date').value=today();$('#i_stage').value='done';$('#i_sell').value='';
  payUI($('#i_pay'),[],false);$('#i_memo').value='';$('#i_del').hidden=true;$('#itemDlg').showModal();$('#i_pay .pa').focus()}
 function openItem(id){const x=items.get(id);if(!x)return;if(x.planId&&plans.has(x.planId))return openPlan(x.planId);curItem=id;$('#idT').textContent='공통 지출';$('#i_del').hidden=false;
- $('#i_cat').value=x.cat||'etc';$('#i_plan').innerHTML=planOptions(x.planId||'');$('#i_route').value=x.route||'';$('#i_date').value=x.date||today();$('#i_stage').value=stageOf(x);
+ $('#i_cat').value=x.cat||'etc';$('#i_plan').innerHTML=planOptions(x.planId||'');$('#i_route').value=x.route||'';$('#i_date').value=x.date||today();$('#i_stage').value=stageOf(x);$('#i_sell').value=sellOf(x);
  payUI($('#i_pay'),paysOf(x),false);$('#i_memo').value=x.memo||'';resetDel($('#i_del'),'삭제');$('#itemDlg').showModal()}
 $('#i_save').onclick=async()=>{if(!db)return;const pays=readPay($('#i_pay')),st=$('#i_stage').value;if(!curItem&&!pays.length){toast('금액을 적어 주세요');$('#i_pay .pa').focus();return}
- const d={planId:$('#i_plan').value,cat:$('#i_cat').value,route:$('#i_route').value.trim(),pays,cost:sumP(pays),payer:pays[0]?.payer||'pool',date:$('#i_date').value,stage:st,arr:['done','sell','keep'].includes(st)?'done':'ship',memo:$('#i_memo').value.trim(),updated:Date.now()};
+ const d={planId:$('#i_plan').value,cat:$('#i_cat').value,route:$('#i_route').value.trim(),pays,cost:sumP(pays),payer:pays[0]?.payer||'pool',date:$('#i_date').value,stage:st,arr:st==='done'?'done':'ship',sell:$('#i_sell').value,memo:$('#i_memo').value.trim(),updated:Date.now()};
  try{if(curItem)await db.doc('items/'+curItem).update(d);else await db.collection('items').doc().set({...newItem({cat:d.cat}),...d});$('#itemDlg').close();toast(curItem?'저장됨':'공통 지출 추가됨')}catch(e){fail(e)}};
 $('#i_del').onclick=async e=>{if(!armed(e.currentTarget,'정말 삭제 — 한 번 더'))return;try{await db.doc('items/'+curItem).delete();$('#itemDlg').close();toast('삭제됨')}catch(er){fail(er)}};
 
@@ -1490,6 +1507,7 @@ document.addEventListener('click',async e=>{if(noClick){e.preventDefault();e.sto
  if(act&&!act.closest('#p_items')){const a=act.dataset.act;
   if(a==='mprev'){off--;render();slide(-22,0);return}if(a==='mnext'){off++;render();slide(22,0);return}if(a==='mnow'){if(off)slide(off>0?-22:22,0);off=0;render();return}if(a==='gcSync'){gcRun();return}if(a==='evEdit'){$('#evDlg').close();openMe(curEv.slice(3));return}if(a==='bulk'){e.preventDefault();openBulk();return}if(a==='newCommon'){newCommon();return}
   if(a==='sent'){markSent(act.dataset.id,true);toast('보냄으로 옮겼어요 · 판매·회수 탭에 남아 있어요');return}
+  if(a==='pickSell'||a==='pickKeep'){const x=items.get(act.dataset.id),on=a==='pickSell';if(x)upd(x.id,{stage:stageOf(x),sell:on?'on':'keep',...(on&&!x.sale?.state?{sale:newSale()}:{})});toast(on?'판매로 옮겼어요 · 아래에서 판매가를 적어 주세요':'소장으로 정했어요');return}
   if(a==='arrived'){upd(act.dataset.id,{stage:'done',arr:'done',eta:''});toast('도착');return}}
  const wp=t.closest('[data-wipe]');if(wp){askWipe(wp.dataset.wipe);return}
  const rs=t.closest('[data-restore]');if(rs){restore(rs.dataset.restore);return}
