@@ -101,8 +101,7 @@ nav button{padding:0 13px}
  <nav role="tablist">
   <button type="button" role="tab" data-tab="cal" aria-selected="true">달력</button>
   <button type="button" role="tab" data-tab="arrive">배송 중</button>
-  <button type="button" role="tab" data-tab="sales">판매·회수</button>
-  <button type="button" role="tab" data-tab="send">보낼 것<b class="tn" id="tnSend"></b></button>
+  <button type="button" role="tab" data-tab="sales">판매·회수<b class="tn" id="tnSend"></b></button>
   <button type="button" role="tab" data-tab="cost">비용 정리</button>
  </nav>
 </div></header>
@@ -352,7 +351,10 @@ select.fl{text-align:center;padding:2px 6px}
 .sellb{min-height:40px;width:34px;padding:0;display:inline-grid;place-items:center;background:none;color:var(--mute);flex:none;border-radius:10px}.sellb svg{width:20px;height:18px;opacity:.5}.sellb.on{background:var(--lavbg);color:var(--lav)}.sellb.keep{color:var(--lav)}.sellb:is(.on,.keep) svg{opacity:1}
 .bl .sellb{min-height:34px;width:26px}.pick>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between}.pick>summary::-webkit-details-marker{display:none}.pick>summary::after{content:'';width:8px;height:8px;margin-inline-end:4px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);rotate:45deg}.pick[open]>summary::after{rotate:-135deg}
 .sr{padding:10px 0;border-top:1px solid var(--line);display:grid;gap:6px}.srh a{color:inherit;font-weight:700}.srh small{margin-inline-start:6px;color:var(--mute);font-size:12px}.sec h2 small{color:var(--mute);font-size:14px;font-weight:500}.sr .sx{padding-inline-start:0;border:0;gap:6px 12px;font-size:13px}.sr .sx>span{display:none}.sr .sx input.pr{min-height:38px;font-size:15px}.sr .sx select{min-height:38px;font-size:14px;padding:2px 10px}.sr .sx label{min-height:34px}.sr .sx [type=checkbox]{width:18px;height:18px}.sr .sx [type=date]{width:auto;min-height:34px;padding:2px 8px;font-size:13px}.sx .owe{color:var(--warn);font-weight:700}.sx .opt{opacity:.65}
-.pk{display:flex;align-items:center;gap:6px;min-height:48px;border-top:1px solid var(--line)}.pk span{flex:1;min-width:0;word-break:keep-all}.pk a{color:inherit;font-weight:700}.pk small{display:block;color:var(--mute);font-size:12px}.pk button{flex:none}
+.srh{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}.srh small{margin:0}.srh em{font-style:normal;font-size:12px;font-weight:700;margin-inline-start:auto}.can{color:var(--mint)}.wait{color:var(--mute)}
+.pg{padding-top:14px}.pg h3{display:flex;align-items:baseline;gap:8px;margin:0;font-size:16px;padding-bottom:6px}.pg h3 a{color:var(--pink);text-decoration:none;word-break:keep-all}.pg h3 small{color:var(--mute);font-size:12px;font-weight:500;white-space:nowrap}.dd{margin-inline-start:auto;font-style:normal;font-size:12px;color:var(--lav);white-space:nowrap}
+.it{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:50px;padding:5px 0;border-top:1px solid var(--line)}.arn{flex:1 1 7em;min-width:0;word-break:keep-all;font-size:14px}.arn small{color:var(--mute);font-size:12px}.arn>small:last-child{display:block}.arn a{color:var(--lav);font-size:12px;white-space:nowrap}.it button{flex:none}.eta{display:grid;font-size:11px;line-height:1.3;color:var(--mute)}.eta input{width:auto;min-height:36px;padding:2px 6px;font-size:13px}.got .arn{opacity:.55}.gotm{color:var(--mint);font-weight:700;font-size:13px}
+.pf{display:flex;align-items:center;gap:6px}.pf div{flex:1;background:var(--bg);border-radius:14px;padding:10px 12px;min-width:0}.pf span{display:block;font-size:12px;color:var(--mute);white-space:nowrap}.pf b{font-size:20px}.pf i{font-style:normal;color:var(--mute)}.pfn{margin:10px 0 0;font-size:13px}.sf{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.sf button{min-height:36px;padding:0 12px;border-radius:99px;font-size:13px;background:var(--bg);color:var(--mute)}.sf [aria-pressed=true]{background:var(--lavbg);color:var(--lav)}
 .imore{min-height:40px;width:34px;padding:0;background:none;color:var(--mute);flex:none;font-size:18px}
 .imore[aria-expanded=true]{color:var(--pink)}
 .iv{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding-inline-start:calc(2.6em + 6px);font-size:14px}.iv[hidden]{display:none}.iv span{cursor:pointer;overflow-wrap:anywhere;min-width:0}
@@ -613,9 +615,11 @@ const ROUTES={costume:SHOPS,wig:SHOPS,prop:SHOPS,etc:['국내 구매','타오바
 const PAY0={pool:'모임통장',pb:'파백',neko:'네코'};let PAY={...PAY0};const PK=Object.keys(PAY0);
 const SALE={plan:'판매 전',reserved:'예약됨',sold:'판매 완료'};/* 예전 자료의 listed(판매 중)는 판매 전으로 읽음 */
 const saleSt=x=>SALE[x.sale?.state]?x.sale.state:'plan';
-/* 모임통장 돈으로 산 것은 판매 대금을 모임통장에 돌려놓는 것이 원칙. 나눠 낸 것은 모임통장이 낸 비율만큼, 자비로 산 것은 안 돌려놔도 됨 */
-const poolCut=x=>{const P=paysOf(x),t=sumP(P);return t?sumP(P.filter(q=>q.payer==='pool'))/t:0};
-const saleSum=x=>{const s=x.sale||{},v=+s.price||0,c=poolCut(x),due=Math.round(v*c);return !s.paid?{back:0,pool:0,owe:0,self:0,plan:v,due}:s.pool?{back:v,pool:c?due:v,owe:0,self:c?v-due:0,plan:0,due}:{back:v,pool:0,owe:due,self:v-due,plan:0,due}};
+/* 모임통장 돈이 한 푼이라도 들어간 것은 팔고 나서 모임통장에 돌려놓는 것이 원칙. 판매가는 미리 알 수 없으므로 금액 비율이 아니라 건수로 셈 */
+const poolBuy=x=>paysOf(x).some(q=>q.payer==='pool'&&+q.amount);
+const isSold=x=>sellOf(x)==='on'&&(saleSt(x)==='sold'||!!x.sale?.paid||!!x.sale?.pool);
+const isOwe=x=>poolBuy(x)&&isSold(x)&&!x.sale?.pool;
+const saleSum=x=>{const s=x.sale||{},v=+s.price||0;return{back:s.paid?v:0,pool:s.paid&&s.pool?v:0,self:s.paid&&!s.pool&&!poolBuy(x)?v:0,plan:s.paid?0:v,owe:isOwe(x)?1:0}};
 /* 물건이 왔는지(stage)와 팔 것인지(sell: '' 안 정함 / on 판매 / keep 소장)는 따로. 예전 자료의 stage 'sell'·'keep'은 도착 + 판매·소장으로 읽음 */
 const STAGES=['none','ship','done'];
 const STW={none:'미주문',ship:'배송 중',done:'도착'};
@@ -694,7 +698,7 @@ function info(p){const ad=p.booking?.addr&&!safeUrl(p.booking.addr)?p.booking.ad
 /* ---------- header ---------- */
 function renderFigs(){const ns=[...items.values()].filter(toSend).length;$('#tnSend').textContent=ns||'';const t=totals();const q=[...plans.values()].filter(needBook).length;
  const nx=[...plans.values()].filter(p=>p.date&&p.date>=today()).sort(byWhen)[0];
- $('#figs').innerHTML=[['pool',PAY.pool+' 결제',won(t.pool)],['pool','판매 대금 → '+PAY.pool,won(t.backPool)],...(t.owe?[['q',PAY.pool+'에 돌려놓을 돈',won(t.owe)]]:[]),['','받을 판매 대금',won(t.backPlan)],['','배송 중',t.wait+'건'],[q?'q':'','? 미정',q+'건'],['','다음 촬영',nx?md(nx.date)+' '+esc(label(nx)):'없음']]
+ $('#figs').innerHTML=[['pool',PAY.pool+' 결제',won(t.pool)],['pool','판매 대금 → '+PAY.pool,won(t.backPool)],...(t.owe?[['q',PAY.pool+'에 안 돌려놓은 것',t.owe+'건']]:[]),['','받을 판매 대금',won(t.backPlan)],['','배송 중',t.wait+'건'],[q?'q':'','? 미정',q+'건'],['','다음 촬영',nx?md(nx.date)+' '+esc(label(nx)):'없음']]
  .map(([c,l,v])=>`<div class="fig ${c}"><span>${l}</span><b>${v}</b></div>`).join('')}
 function monthOpts(sel,from=0,to=12){const base=thisYM();const L=[];for(let k=from;k<=to;k++)L.push(addM(base,k));if(sel&&!L.includes(sel))L.push(sel);L.sort();
  return `<option value="">미정</option>`+L.map(m=>`<option value="${m}" ${m===sel?'selected':''}>${ymLabel(m)}</option>`).join('')}
@@ -952,7 +956,7 @@ function syncEv(){const d=$('#s_date').value,L=getKind()==='행사'&&d?allEv().f
 $('#s_evW').addEventListener('change',e=>{const id=e.target.dataset.evlink;if(!id)return;sEv=e.target.checked?id:'';const v=sEv&&findEv(sEv);
  if(v){$('#s_place').value=v.name;if(!$('#s_addr').value.trim())$('#s_addr').value=v.place||'';if(!$('#s_link').value.trim())$('#s_link').value=v.link||''}syncShoot()});
 
-let trashOpen=false;document.addEventListener('toggle',e=>{const o=e.target.open;if(e.target.id==='trashBox')trashOpen=o;if(e.target.id==='oldBox')oldOpen=o;if(e.target.id==='pickBox')pickOpen=o;if(e.target.id==='doneBox')doneOpen=o;if(e.target.id==='allBox'){allOpen=o;try{localStorage.setItem('cos_all',o?'1':'0')}catch{}}},true);
+let trashOpen=false;document.addEventListener('toggle',e=>{const o=e.target.open;if(e.target.id==='trashBox')trashOpen=o;if(e.target.id==='oldBox')oldOpen=o;if(e.target.id==='pickBox')pickOpen=o;if(e.target.id==='doneBox')doneOpen=o;if(e.target.id==='gotBox')gotOpen=o;if(e.target.id==='allBox'){allOpen=o;try{localStorage.setItem('cos_all',o?'1':'0')}catch{}}},true);
 
 /* hover popover */
 const pop=$('#pop');let popFor=null;
@@ -999,28 +1003,40 @@ async function dropTo(id,t){const p=plans.get(id);if(!p||!db)return;let data;
 const getP=id=>(SHAREID&&id==='share'?SH?.p:0)||plans.get(id)||trash.get(id);
 const pname=id=>{const p=getP(id);return p?esc(label(p))+(trash.has(id)?' (폐기)':''):'공통'};
 const openLink=x=>`data-${x.planId&&plans.has(x.planId)?'plan':'item'}="${esc(x.planId&&plans.has(x.planId)?x.planId:x.id)}"`;
-function vArrive(){const L=[...items.values()].filter(x=>stageOf(x)==='ship').sort((a,b)=>(a.eta||'9')<(b.eta||'9')?-1:1);
- if(!L.length)return '<div class="sec"><h2>배송 중인 것 없음</h2><p>주문한 준비물이 모두 도착했어요.</p></div>';
- return `<div class="sec"><h2>배송 중 ${L.length}건</h2><p>도착하면 '도착' 버튼만 누르면 돼요. 예정일을 알면 날짜 칸에 넣어 두세요.</p><div class="scroll"><table class="stack"><thead><tr><th>플랜</th><th>분류</th><th>구매처</th><th class="n">금액</th><th>도착 예정일</th><th></th></tr></thead><tbody>${L.map(x=>{const u=buyUrl(x.link);return `<tr><td><a href="#" ${openLink(x)} style="color:inherit;font-weight:700">${pname(x.planId)}</a></td><td>${CAT[x.cat]||''}</td><td>${esc(x.route||'')}${u?` <a href="${esc(u)}" target="_blank" rel="noopener" style="color:var(--lav)">링크</a>`:''}</td><td class="n">${won(sumP(paysOf(x)))}</td><td><input type="date" aria-label="도착 예정일" data-eta="${esc(x.id)}" value="${esc(x.eta||'')}">${x.eta&&x.eta<today()?' <span class="late">지남</span>':''}</td><td><button type="button" class="arrv" data-act="arrived" data-id="${esc(x.id)}">도착</button></td></tr>`}).join('')}</tbody></table></div></div>`}
+/* 플랜별로 묶기. stay = 이 탭에서 방금 바꾼 것: 다른 탭으로 갈 때까지 그 자리에 남겨 바로 되돌릴 수 있게 */
+const stay=new Set();
+const pWhen=p=>!p?'':p.date?(p.date.slice(0,4)!==today().slice(0,4)&&isDone(p)?p.date.slice(0,4)+'. ':'')+md(p.date):p.month?+p.month.slice(5)+'월 중':'날짜 미정';
+const iName=x=>`<b>${CAT[x.cat]||''}</b>${x.memo?` <span>${esc(x.memo)}</span>`:''}`;
+const iPay=x=>sumP(paysOf(x))?`<small>${won(sumP(paysOf(x)))} ${payTags(paysOf(x))}</small>`:'';
+function byPlan(L,row,note=()=>''){const M=new Map();for(const x of L){const k=getP(x.planId)?x.planId:'';M.has(k)?M.get(k).push(x):M.set(k,[x])}
+ return [...M].map(([k,X])=>{const p=getP(k);return `<section class="pg"><h3><a href="#" ${k?openLink(X[0]):''}>${k?pname(k):'공통'}</a><small>${pWhen(p)}</small>${note(p,X)}</h3>${X.map(row).join('')}</section>`}).join('')}
+const byShoot=(a,b)=>{const f=x=>{const p=getP(x.planId);return p?.date||(p?.month?p.month+'-99':'9')};return f(a)<f(b)?-1:f(a)>f(b)?1:(a.planId||'')<(b.planId||'')?-1:(a.planId||'')>(b.planId||'')?1:ORD.indexOf(a.cat)-ORD.indexOf(b.cat)||(a.created||0)-(b.created||0)};
+const dday=p=>p?.date&&p.date>=today()?`<em class="dd">${p.date===today()?'오늘':'D-'+dayGap(today(),p.date)}</em>`:'';
+let gotOpen=false;
+function vArrive(){const A=[...items.values()],W=A.filter(x=>stageOf(x)==='ship'),L=A.filter(x=>stageOf(x)==='ship'||stay.has(x.id)&&stageOf(x)==='done').sort(byShoot),from=ymd(new Date(Date.now()-14*864e5)),R=A.filter(x=>stageOf(x)==='done'&&!stay.has(x.id)&&x.arrAt&&x.arrAt>=from).sort((a,b)=>a.arrAt<b.arrAt?1:-1);
+ const back=x=>`<button type="button" class="ghost mini" data-act="unarrive" data-id="${esc(x.id)}">되돌리기</button>`;
+ const row=x=>{const u=buyUrl(x.link),on=stageOf(x)==='done';return `<div class="it${on?' got':''}"><div class="arn">${iName(x)}${x.route?` <small>${esc(x.route)}</small>`:''}${u?` <a href="${esc(u)}" target="_blank" rel="noopener">구매 페이지 ↗</a>`:''}${iPay(x)}</div>${on?`<span class="gotm">도착함</span>${back(x)}`:`<label class="eta">${x.eta&&x.eta<today()?'<span class="late">지남</span>':'<span>예정</span>'}<input type="date" aria-label="도착 예정일" data-eta="${esc(x.id)}" value="${esc(x.eta||'')}"></label><button type="button" class="arrv" data-act="arrived" data-id="${esc(x.id)}">도착</button>`}</div>`};
+ return `<div class="sec"><h2>배송 중 ${W.length}건</h2>${L.length?byPlan(L,row,dday):'<p>주문한 준비물이 모두 도착했어요.</p>'}</div>${R.length?`<details class="sec pick" id="gotBox"${gotOpen?' open':''}><summary><h2>최근 도착 <small>2주 · ${R.length}</small></h2></summary>${R.map(x=>`<div class="it"><div class="arn"><b>${pname(x.planId)}</b> <span>${CAT[x.cat]||''}${x.memo?' · '+esc(x.memo):''}</span><small>${md(x.arrAt)} 도착</small></div>${back(x)}</div>`).join('')}</details>`:''}`}
 /* 보낼 것: 예약·판매됐거나 돈을 받았는데 아직 안 보낸 것 */
 const toSend=x=>{const v=x.sale||{};return sellOf(x)==='on'&&!v.ship&&(!!v.paid||v.state==='reserved'||v.state==='sold')};
 const saleSel=x=>`<select aria-label="판매 상태" data-sstate="${esc(x.id)}">${Object.keys(SALE).map(k=>`<option value="${k}" ${saleSt(x)===k?'selected':''}>${SALE[k]}</option>`).join('')}</select>`;
 const salePr=x=>`<input class="pr" inputmode="numeric" aria-label="판매가" data-sprice="${esc(x.id)}" value="${x.sale?.price?esc(won(x.sale.price)):''}" placeholder="판매가">`;
-const saleBox=(x,full)=>{if(!x||sellOf(x)!=='on')return '';const v=x.sale||{},c=poolCut(x),a=saleSum(x),ck=(f,on,t,cls='')=>`<label class="${cls}"><input type="checkbox" ${f}${on?' checked':''}>${t}</label>`,id=esc(x.id);
- return `<div class="sx"><span>판매</span>${salePr(x)}${saleSel(x)}${full?ck(`data-sflag="paid" data-id="${id}"`,v.paid,'돈 받음')+(c||v.pool||full===2?ck(`data-sflag="pool" data-id="${id}"`,v.pool,c?PAY.pool+' 입금'+(c<1&&a.due?` <small>${won(a.due)}</small>`:''):`${PAY.pool} 입금 <small>안 해도 됨</small>`,a.owe?'owe':c?'':'opt'):'')+ck(`data-sent="${id}"`,v.ship,'보냄'+(v.ship&&full!==2?` <small>${md(v.ship)}</small>`:''))+(v.ship&&full===2?`<input type="date" aria-label="발송일" data-ship="${id}" value="${esc(v.ship)}">`:''):''}</div>`};
-function vSend(){const L=[...items.values()].filter(toSend),pd=x=>getP(x.planId)?.date||'',ok=x=>!x.planId||(pd(x)&&pd(x)<today());L.sort((a,b)=>ok(b)-ok(a)||((pd(a)||'9')<(pd(b)||'9')?-1:1));
- if(!L.length)return '<div class="sec"><h2>보낼 것 없음</h2><p>예약 판매했거나 돈을 받은 물건 중 아직 안 보낸 것이 여기 모여요.</p></div>';
- return `<div class="sec"><h2>보낼 것 ${L.length}건</h2><p>예약 판매했거나 돈을 받았는데 아직 안 보낸 것이에요. 보내고 '보냈어요'를 누르면 판매·회수에만 남아요.</p><div class="scroll"><table class="stack"><thead><tr><th>플랜</th><th>분류</th><th>촬영</th><th>판매가</th><th>대금 받음</th><th></th></tr></thead><tbody>${L.map(x=>`<tr><td><a href="#" ${openLink(x)} style="color:inherit;font-weight:700">${pname(x.planId)}</a></td><td>${CAT[x.cat]||''}${x.memo?` <small style="color:var(--mute)">${esc(x.memo)}</small>`:''}</td><td>${ok(x)?'<b style="color:var(--mint)">보내도 돼요</b>':pd(x)?md(pd(x))+' 뒤':'날짜 미정'}</td><td>${salePr(x)}</td><td><input class="chk" type="checkbox" aria-label="대금 받음" data-sflag="paid" data-id="${esc(x.id)}" ${x.sale?.paid?'checked':''}></td><td><button type="button" class="arrv" data-act="sent" data-id="${esc(x.id)}">보냈어요</button></td></tr>`).join('')}</tbody></table></div></div>`}
+const saleBox=(x,full)=>{if(!x||sellOf(x)!=='on')return '';const v=x.sale||{},c=poolBuy(x),ck=(f,on,t,cls='')=>`<label class="${cls}"><input type="checkbox" ${f}${on?' checked':''}>${t}</label>`,id=esc(x.id);
+ return `<div class="sx"><span>판매</span>${salePr(x)}${saleSel(x)}${full?ck(`data-sflag="paid" data-id="${id}"`,v.paid,'돈 받음')+(c||v.pool||full===2?ck(`data-sflag="pool" data-id="${id}"`,v.pool,PAY.pool+' 입금'+(c?'':' <small>안 해도 됨</small>'),isOwe(x)?'owe':c?'':'opt'):'')+ck(`data-sent="${id}"`,v.ship,'보냄'+(v.ship&&full!==2?` <small>${md(v.ship)}</small>`:''))+(v.ship&&full===2?`<input type="date" aria-label="발송일" data-ship="${id}" value="${esc(v.ship)}">`:''):''}</div>`};
 /* 촬영이 끝났는데 팔지 소장할지 안 정한 준비물 */
-const toPick=()=>[...items.values()].filter(x=>{const p=plans.get(x.planId);return p&&isDone(p)&&x.cat!=='etc'&&stageOf(x)!=='none'&&!sellOf(x)}).sort((a,b)=>plans.get(a.planId).date<plans.get(b.planId).date?1:-1);
-const pickHTML=L=>L.length?`<details class="sec pick" id="pickBox"${pickOpen?' open':''}><summary><h2>정할 것 ${L.length}개</h2></summary><p>촬영이 끝났는데 팔지 소장할지 안 정한 것이에요.</p>${L.map(x=>`<div class="pk"><span><a href="#" ${openLink(x)}>${pname(x.planId)}</a> <small>${CAT[x.cat]}${x.cat==='prop'&&x.memo?' · '+esc(x.memo):''} · ${md(plans.get(x.planId).date)}${sumP(paysOf(x))?' · '+won(sumP(paysOf(x))):''}</small></span><button type="button" class="ghost mini" data-act="pickSell" data-id="${esc(x.id)}">팔기</button><button type="button" class="ghost mini" data-act="pickKeep" data-id="${esc(x.id)}">소장</button></div>`).join('')}</details>`:'';
-let pickOpen=true;
-const saleDone=x=>{const v=x.sale||{};return saleSt(x)==='sold'&&!!v.paid&&!!v.ship&&!saleSum(x).owe};
-const saleRow=x=>`<div class="sr"><div class="srh"><a href="#" ${openLink(x)}>${pname(x.planId)}</a><small>${CAT[x.cat]||''}${x.cat==='prop'&&x.memo?' · '+esc(x.memo):''}${sumP(paysOf(x))?' · '+won(sumP(paysOf(x)))+' '+payTags(paysOf(x)):' · 산 금액 안 적음'}</small></div>${saleBox(x,2)}</div>`;
-let doneOpen=false;
-function vSales(){const A=[...items.values()].filter(x=>sellOf(x)==='on'),t=totals(),O={plan:0,reserved:1,sold:2},L=A.filter(x=>!saleDone(x)).sort((a,b)=>(saleSum(b).owe>0)-(saleSum(a).owe>0)||O[saleSt(a)]-O[saleSt(b)]),D=A.filter(saleDone),G=[[PAY.pool+' 돈으로 산 것',L.filter(poolCut),'판 돈은 '+PAY.pool+'에 돌려놔요.'],['자비로 산 것',L.filter(x=>!poolCut(x)),PAY.pool+'에 안 넣어도 돼요.']];
- return pickHTML(toPick())+`<div class="sec"><h2>중고 판매·회수</h2><div class="flow"><div><span>${PAY.pool}에 돌려놓을 돈</span><b${t.owe?' style="color:var(--warn)"':''}>${won(t.owe)}</b></div><div><span>${PAY.pool}에 넣은 돈</span><b style="color:var(--tpool)">${won(t.backPool)}</b></div><div><span>자비로 산 것 판매금</span><b>${won(t.self)}</b></div><div><span>앞으로 받을 돈</span><b>${won(t.backPlan)}</b></div></div></div>
- ${A.length?G.filter(g=>g[1].length).map(([h,X,d])=>`<div class="sec"><h2>${h} <small>${X.length}</small></h2><p>${d}</p>${X.map(saleRow).join('')}</div>`).join('')+(D.length?`<details class="sec pick" id="doneBox"${doneOpen?' open':''}><summary><h2>다 끝난 것 <small>${D.length}</small></h2></summary>${D.map(saleRow).join('')}</details>`:''):'<div class="sec"><div class="empty">아직 없어요. 플랜 카드의 준비물에서 태그 모양을 누르면 여기 나와요.</div></div>'}`}
+const toPick=()=>[...items.values()].filter(x=>{const p=plans.get(x.planId);return p&&isDone(p)&&x.cat!=='etc'&&stageOf(x)!=='none'&&(!sellOf(x)||pickStay.has(x.id))}).sort((a,b)=>byShoot(b,a));
+const pickStay=new Set();let pickOpen=true,doneOpen=false,sf='all';
+const pickRow=x=>{const v=sellOf(x),id=esc(x.id);return `<div class="it${v?' got':''}"><div class="arn">${iName(x)}${iPay(x)}</div>${v?`<span class="gotm">${v==='on'?'판매로 정함':'소장으로 정함'}</span><button type="button" class="ghost mini" data-act="pickUndo" data-id="${id}">되돌리기</button>`:`<button type="button" class="ghost mini" data-act="pickSell" data-id="${id}">팔기</button><button type="button" class="ghost mini" data-act="pickKeep" data-id="${id}">소장</button>`}</div>`};
+const pickHTML=L=>L.length?`<details class="sec pick" id="pickBox"${pickOpen?' open':''}><summary><h2>정할 것 <small>${L.filter(x=>!sellOf(x)).length}</small></h2></summary><p>촬영이 끝났는데 팔지 소장할지 안 정한 것이에요.</p>${byPlan(L,pickRow)}</details>`:'';
+const saleDone=x=>{const v=x.sale||{};return saleSt(x)==='sold'&&!!v.paid&&!!v.ship&&!isOwe(x)};
+const shot=x=>{const p=getP(x.planId);return !p||isDone(p)};
+const saleRow=x=>`<div class="sr"><div class="srh">${iName(x)}${iPay(x)||'<small>산 금액 안 적음</small>'}${toSend(x)?shot(x)?'<em class="can">보내도 돼요</em>':'<em class="wait">촬영 뒤에 보내기</em>':''}</div>${saleBox(x,2)}</div>`;
+/* 모임통장으로 산 것: 산 건수 → 판 건수 → 돌려놓은 건수 */
+function poolFlow(){const L=[...items.values()].filter(x=>poolBuy(x)&&x.cat!=='etc'&&stageOf(x)!=='none'),S=L.filter(isSold),B=S.filter(x=>x.sale?.pool),K=L.filter(x=>sellOf(x)==='keep').length,o=S.length-B.length,n=L.length-S.length-K;
+ return `<div class="sec"><h2>${PAY.pool}으로 산 것</h2><div class="pf"><div><span>산 것</span><b>${L.length}건</b></div><i>›</i><div><span>판 것</span><b>${S.length}건</b></div><i>›</i><div><span>돌려놓은 것</span><b style="color:var(--tpool)">${B.length}건</b></div></div><p class="pfn">${[o?`<b class="late">팔고 아직 안 돌려놓은 것 ${o}건</b>`:S.length?'판 것은 모두 돌려놨어요':'',n?`안 판 것 ${n}건`:'',K?`소장 ${K}건`:''].filter(Boolean).join(' · ')}</p></div>`}
+function vSales(){const A=[...items.values()].filter(x=>sellOf(x)==='on'),F={all:['전체',x=>!saleDone(x)],plan:['판매 전',x=>saleSt(x)==='plan'],send:['보낼 것',toSend],owe:['안 돌려놓은 것',isOwe]};if(sf!=='all'&&!A.some(x=>F[sf][1](x)||stay.has(x.id)))sf='all';
+ const L=A.filter(x=>F[sf][1](x)||stay.has(x.id)).sort((a,b)=>shot(b)-shot(a)||byShoot(a,b)),D=A.filter(x=>saleDone(x)&&!stay.has(x.id)).sort((a,b)=>byShoot(b,a)),t=totals();
+ return pickHTML(toPick())+poolFlow()+`<div class="sec"><h2>판매 목록</h2>${A.length?`<div class="sf" role="group" aria-label="골라 보기">${Object.entries(F).map(([k,[n,f]])=>[k,n,A.filter(f).length]).filter(([k,,c])=>k==='all'||c).map(([k,n,c])=>`<button type="button" data-sf="${k}" aria-pressed="${k===sf}">${n} ${c}</button>`).join('')}</div>${L.length?byPlan(L,saleRow):'<p>지금 팔고 있는 것이 없어요.</p>'}<p class="pfn">받은 돈 ${won(t.back)} · 그중 ${PAY.pool}에 넣은 돈 ${won(t.backPool)}</p>`:'<div class="empty">아직 없어요. 플랜 카드의 준비물에서 태그 모양을 누르면 여기 나와요.</div>'}</div>${D.length?`<details class="sec pick" id="doneBox"${doneOpen?' open':''}><summary><h2>다 끝난 것 <small>${D.length}</small></h2></summary>${byPlan(D,saleRow)}</details>`:''}`}
 function vCost(){const t=totals();const cats={costume:0,wig:0,prop:0,etc:0,studio:t.studio,travel:t.travel},M={};
  const addM2=(d,q)=>{const k=d?d.slice(0,7):'날짜 없음';const r=M[k]||(M[k]={pool:0,pb:0,neko:0});const w=q.payer in PAY?q.payer:'pb';r[w]+=+q.amount||0};
  for(const x of items.values()){const P=paysOf(x);cats[x.cat]=(cats[x.cat]||0)+sumP(P);const xd=x.date||(x.created?(d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-01')(new Date(x.created)):'');for(const q of P)addM2(xd,q)}
@@ -1032,13 +1048,13 @@ function vCost(){const t=totals();const cats={costume:0,wig:0,prop:0,etc:0,studi
  const tr=(name,s,id)=>`<tr${id?` data-plan="${esc(id)}" style="cursor:pointer"`:''}><td><b>${name}</b></td><td class="n">${won(s.cost)}</td><td class="n">${won(s.back)}</td><td class="n">${won(s.cost-s.back)}</td></tr>`;
  return `<div class="sec"><h2>누가 얼마 냈나</h2><p>준비물·스튜디오 비용을 결제 주체별로, 결제한 달 기준으로 모았어요. 나눠서 낸 건 각자 낸 만큼 들어가요.</p>
  ${ks.length?`<div class="scroll"><table class="stack"><thead><tr><th>월</th><th class="n">${PAY.pool}</th><th class="n">${PAY.pb}</th><th class="n">${PAY.neko}</th><th class="n">합계</th></tr></thead><tbody>${mrow('지금까지 총계',tot,'totrow')}${ks.map(k=>mrow(k==='날짜 없음'?k:ymLabel(k),M[k])).join('')}</tbody></table></div>`:'<div class="empty">아직 기록이 없어요</div>'}
- <div class="flow" style="margin-top:14px"><div><span>판매 대금 → ${PAY.pool}</span><b style="color:var(--tpool)">+${won(t.backPool)}</b></div><div><span>${PAY.pool} 순지출</span><b>${won(t.pool-t.backPool)}</b></div>${t.owe?`<div><span>${PAY.pool}에 돌려놓을 돈</span><b style="color:var(--warn)">${won(t.owe)}</b></div>`:''}<div><span>앞으로 받을 판매 대금</span><b>${won(t.backPlan)}</b></div></div></div>
+ <div class="flow" style="margin-top:14px"><div><span>판매 대금 → ${PAY.pool}</span><b style="color:var(--tpool)">+${won(t.backPool)}</b></div><div><span>${PAY.pool} 순지출</span><b>${won(t.pool-t.backPool)}</b></div>${t.owe?`<div><span>${PAY.pool}에 안 돌려놓은 것</span><b style="color:var(--warn)">${t.owe}건</b></div>`:''}<div><span>앞으로 받을 판매 대금</span><b>${won(t.backPlan)}</b></div></div></div>
  <div class="sec"><h2>플랜별 비용</h2><p>돈이 들어간 플랜만 보여요. 순비용 = 총 비용 − 받은 판매 대금.</p>${rows.length||com.L.length?`<div class="scroll"><table class="stack"><thead><tr><th>플랜</th><th class="n">총 비용</th><th class="n">회수</th><th class="n">순비용</th></tr></thead><tbody>${rows.map(({p,s})=>tr(esc(label(p))+(trash.has(p.id)?' <small style="color:var(--mute)">(폐기)</small>':isDone(p)?' <small style="color:var(--mute)">(끝)</small>':''),s,trash.has(p.id)?'':p.id)).join('')}${com.L.length?tr('공통 (플랜 없음)',com):''}</tbody></table></div>`:'<div class="empty">아직 기록이 없어요</div>'}
  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:18px 0 6px"><h3 style="font-size:18px">공통 지출</h3><button type="button" class="mini" data-act="newCommon">+ 공통 지출 추가</button></div>
  ${com.L.length?`<div class="scroll"><table class="stack"><thead><tr><th>분류</th><th>구매처</th><th class="n">금액</th><th>결제</th><th>상태</th></tr></thead><tbody>${com.L.map(x=>`<tr data-item="${esc(x.id)}"><td>${CAT[x.cat]}</td><td>${esc(x.route||'')}</td><td class="n">${won(sumP(paysOf(x)))}</td><td>${payTags(paysOf(x))}</td><td>${STW[stageOf(x)]}</td></tr>`).join('')}</tbody></table></div>`:'<p style="margin:0">렌즈·실핀처럼 특정 플랜에 안 묶이는 지출을 여기에 적어요.</p>'}</div>
  <div class="sec"><h2>분류별</h2>${Object.keys(CL).map(k=>`<div class="rowbar"><span>${CL[k]}</span><div><i style="width:${cats[k]/mx*100}%"></i></div><b>${won(cats[k])}</b></div>`).join('')}</div>`}
 function render(force){if(drag?.on&&!force)return;const a=document.activeElement;if(!force&&a&&a.closest&&a.closest('#view')&&a.matches('input:not([type=checkbox])')){pending=true;return}pending=false;
- renderFigs();$('#view').innerHTML={cal:vCal,arrive:vArrive,sales:vSales,send:vSend,cost:vCost}[tab]();if(popFor&&!document.contains(popFor))hidePop();
+ renderFigs();$('#view').innerHTML={cal:vCal,arrive:vArrive,sales:vSales,cost:vCost}[tab]();if(popFor&&!document.contains(popFor))hidePop();
  if(drag?.on){const n=document.querySelector(`.chip[data-pid="${CSS.escape(drag.id)}"]`);if(n){drag.el=n;n.classList.add('dragging')}drag.tgt=null}
  if($('#planDlg').open)renderPlanLive();if($('#blDlg').open)blSync()}
 document.addEventListener('focusout',()=>setTimeout(()=>{if(pending)render()},50));
@@ -1203,7 +1219,7 @@ function flushItems(){for(const[r,t]of iTimers){clearTimeout(t);saveRow(r)}iTime
 $('#p_items').addEventListener('input',e=>{const r=e.target.closest('.irow');if(r)soonRow(r,800)});
 $('#p_items').addEventListener('change',e=>{const r=e.target.closest('.irow');if(r)soonRow(r,150)});
 async function cycleStage(r){const id=r.dataset.iid,cur=id?items.get(id):null;const st=cur?stageOf(cur):'none';const nx=STAGES[(STAGES.indexOf(st)+1)%STAGES.length];
- const extra={stage:nx,arr:nx==='done'?'done':'ship'};if(cur&&sellOf(cur))extra.sell=sellOf(cur);if(nx==='done')extra.eta='';
+ const extra={stage:nx,arr:nx==='done'?'done':'ship'};if(cur&&sellOf(cur))extra.sell=sellOf(cur);extra.arrAt=nx==='done'?today():'';if(nx==='none')extra.eta='';
  r.querySelector('.stg').outerHTML=stgBtn(nx,r.dataset.cat);r.querySelector('.stg').focus();clearTimeout(iTimers.get(r));iTimers.delete(r);await saveRow(r,extra);renderFigs()}
 /* 판매 켜고 끄기: 도착하기 전에도 됨. 돈을 받았거나 보낸 기록이 있으면 한 번 더 확인 */
 const newSale=()=>({state:'plan',price:0,ship:'',paid:false,pool:false});
@@ -1505,7 +1521,7 @@ const markSent=(id,on)=>{const v=items.get(id)?.sale||{};return upd(id,{sale:{sh
 async function upd(id,data){if(!db)return;const d={};for(const[k,v]of Object.entries(data)){if(k==='sale'&&v&&typeof v==='object')for(const[s,w]of Object.entries(v))d['sale.'+s]=w;else d[k]=v}
  try{await db.doc('items/'+id).update({...d,updated:Date.now()})}catch(e){fail(e)}}
 document.addEventListener('click',async e=>{if(noClick){e.preventDefault();e.stopPropagation();return}const t=e.target;
- const tb=t.closest('[data-tab]');if(tb){const T=$$('[data-tab]'),mv=T.indexOf(tb)-T.findIndex(b=>b.dataset.tab===tab);tab=tb.dataset.tab;if(mv)slide(mv>0?22:-22,0);$$('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b===tb));render();return}
+ const tb=t.closest('[data-tab]');if(tb){const T=$$('[data-tab]'),mv=T.indexOf(tb)-T.findIndex(b=>b.dataset.tab===tab);if(mv){stay.clear();pickStay.clear()}tab=tb.dataset.tab;if(mv)slide(mv>0?22:-22,0);$$('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b===tb));render();return}
  const cl=t.closest('[data-close]');if(cl){$('#'+cl.dataset.close).close();return}
  const zm=t.closest('[data-zoom]');if(zm){$('#lbImg').src=zm.dataset.zoom.startsWith('g:')?zm.src:thumb(zm.dataset.zoom,2000);$('#lb').showModal();return}
  const dr=t.closest('[data-delref]');if(dr){if(!dr.classList.contains('arm')){dr.classList.add('arm');dr.textContent='삭제?';setTimeout(()=>{dr.classList.remove('arm');dr.textContent='✕'},3000);return}
@@ -1515,14 +1531,16 @@ document.addEventListener('click',async e=>{if(noClick){e.preventDefault();e.sto
  const act=t.closest('[data-act]');
  if(act&&!act.closest('#p_items')){const a=act.dataset.act;
   if(a==='mprev'){off--;render();slide(-22,0);return}if(a==='mnext'){off++;render();slide(22,0);return}if(a==='mnow'){if(off)slide(off>0?-22:22,0);off=0;render();return}if(a==='gcSync'){gcRun();return}if(a==='evEdit'){$('#evDlg').close();openMe(curEv.slice(3));return}if(a==='bulk'){e.preventDefault();openBulk();return}if(a==='newCommon'){newCommon();return}
-  if(a==='sent'){markSent(act.dataset.id,true);toast('보냄으로 옮겼어요 · 판매·회수 탭에 남아 있어요');return}
-  if(a==='pickSell'||a==='pickKeep'){const x=items.get(act.dataset.id),on=a==='pickSell';if(x)upd(x.id,{stage:stageOf(x),sell:on?'on':'keep',...(on&&!x.sale?.state?{sale:newSale()}:{})});toast(on?'판매로 옮겼어요 · 아래에서 판매가를 적어 주세요':'소장으로 정했어요');return}
-  if(a==='arrived'){upd(act.dataset.id,{stage:'done',arr:'done',eta:''});toast('도착');return}}
+  if(a==='pickSell'||a==='pickKeep'){const x=items.get(act.dataset.id),on=a==='pickSell';pickStay.add(act.dataset.id);if(x)upd(x.id,{stage:stageOf(x),sell:on?'on':'keep',...(on&&!x.sale?.state?{sale:newSale()}:{})});return}
+  if(a==='pickUndo'){const x=items.get(act.dataset.id);pickStay.delete(act.dataset.id);if(x)upd(x.id,{stage:stageOf(x),sell:''});return}
+  if(a==='arrived'){stay.add(act.dataset.id);upd(act.dataset.id,{stage:'done',arr:'done',arrAt:today()});return}
+  if(a==='unarrive'){upd(act.dataset.id,{stage:'ship',arr:'ship',arrAt:''});toast('배송 중으로 되돌렸어요');return}}
  const wp=t.closest('[data-wipe]');if(wp){askWipe(wp.dataset.wipe);return}
  const rs=t.closest('[data-restore]');if(rs){restore(rs.dataset.restore);return}
  const ad=t.closest('[data-add]');if(ad){addRow(ad.dataset.add);return}
  const it=t.closest('[data-item]');if(it){e.preventDefault();openItem(it.dataset.item);return}
  const pl=t.closest('[data-plan]')||(popPin&&pop.contains(t)?pop.querySelector('[data-plan]'):null);if(pl){e.preventDefault();if(byTouch&&pl.matches('.chip[data-pid],.apr[data-pid]')&&popPin!==pl.dataset.pid){pinPop(pl);return}for(const i of ['dayDlg','evDlg'])if($('#'+i).open)$('#'+i).close();openPlan(pl.dataset.plan);return}
+ const fb=t.closest('[data-sf]');if(fb){sf=fb.dataset.sf;stay.clear();render();return}
  const ps=t.closest('[data-ps]');if(ps)return openPs(ps.dataset.ps);
  const ve=t.closest('[data-ev]');if(ve)return openEv(ve.dataset.ev,ve.closest('.day')?.dataset.day||curDay);
  const ap=t.closest('[data-addp]');if(ap)return openAdd(ap.dataset.addp);
@@ -1530,6 +1548,7 @@ document.addEventListener('click',async e=>{if(noClick){e.preventDefault();e.sto
 let sTimers={};
 document.addEventListener('change',e=>{const t=e.target;
  if(t.dataset.eta){upd(t.dataset.eta,{stage:'ship',eta:t.value});return}
+ const si=t.dataset.sflag?t.dataset.id:t.dataset.sent||t.dataset.sstate;if(si&&t.closest('#view'))stay.add(si);
  if(t.dataset.ship){upd(t.dataset.ship,{sale:{ship:t.value}});return}
  if(t.dataset.sflag){const v={[t.dataset.sflag]:t.checked};if(t.dataset.sflag==='paid'&&t.checked&&saleSt(items.get(t.dataset.id)||{})==='plan')v.state='reserved';if(t.dataset.sflag==='paid'&&!t.checked)v.pool=false;if(t.dataset.sflag==='pool'&&t.checked){v.paid=true;if(saleSt(items.get(t.dataset.id)||{})==='plan')v.state='reserved'}upd(t.dataset.id,{sale:v});return}
  if(t.dataset.sent){markSent(t.dataset.sent,t.checked);return}
