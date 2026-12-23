@@ -351,6 +351,7 @@ select.fl{text-align:center;padding:2px 6px}
 .st-ship{background:var(--pinkbg);color:var(--pink)}.st-done{background:var(--mintbg);color:var(--mint)}
 .sellb{min-height:40px;width:34px;padding:0;display:inline-grid;place-items:center;background:none;color:var(--mute);flex:none;border-radius:10px}.sellb svg{width:20px;height:18px;opacity:.5}.sellb.on{background:var(--lavbg);color:var(--lav)}.sellb.keep{color:var(--lav)}.sellb:is(.on,.keep) svg{opacity:1}
 .bl .sellb{min-height:34px;width:26px}.pick>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between}.pick>summary::-webkit-details-marker{display:none}.pick>summary::after{content:'';width:8px;height:8px;margin-inline-end:4px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);rotate:45deg}.pick[open]>summary::after{rotate:-135deg}
+.sr{padding:10px 0;border-top:1px solid var(--line);display:grid;gap:6px}.srh a{color:inherit;font-weight:700}.srh small{margin-inline-start:6px;color:var(--mute);font-size:12px}.sec h2 small{color:var(--mute);font-size:14px;font-weight:500}.sr .sx{padding-inline-start:0;border:0;gap:6px 12px;font-size:13px}.sr .sx>span{display:none}.sr .sx input.pr{min-height:38px;font-size:15px}.sr .sx select{min-height:38px;font-size:14px;padding:2px 10px}.sr .sx label{min-height:34px}.sr .sx [type=checkbox]{width:18px;height:18px}.sr .sx [type=date]{width:auto;min-height:34px;padding:2px 8px;font-size:13px}.sx .owe{color:var(--warn);font-weight:700}.sx .opt{opacity:.65}
 .pk{display:flex;align-items:center;gap:6px;min-height:48px;border-top:1px solid var(--line)}.pk span{flex:1;min-width:0;word-break:keep-all}.pk a{color:inherit;font-weight:700}.pk small{display:block;color:var(--mute);font-size:12px}.pk button{flex:none}
 .imore{min-height:40px;width:34px;padding:0;background:none;color:var(--mute);flex:none;font-size:18px}
 .imore[aria-expanded=true]{color:var(--pink)}
@@ -610,7 +611,11 @@ const CAT={costume:'의상',wig:'가발',prop:'소품',etc:'기타'};
 const SHOPS=['중고','중샵','중샵수주','국내수주'];const shopSel=(v,cat)=>`<select class="ir${v?'':' no'}" data-k="route" aria-label="${CAT[cat]} 구매처"><option value="">구매처</option>${(v&&!SHOPS.includes(v)?[v,...SHOPS]:SHOPS).map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('')}</select>`;
 const ROUTES={costume:SHOPS,wig:SHOPS,prop:SHOPS,etc:['국내 구매','타오바오','올리브영']};
 const PAY0={pool:'모임통장',pb:'파백',neko:'네코'};let PAY={...PAY0};const PK=Object.keys(PAY0);
-const SALE={plan:'판매 예정',listed:'판매 중',reserved:'예약 판매',sold:'판매 완료'};
+const SALE={plan:'판매 전',reserved:'예약됨',sold:'판매 완료'};/* 예전 자료의 listed(판매 중)는 판매 전으로 읽음 */
+const saleSt=x=>SALE[x.sale?.state]?x.sale.state:'plan';
+/* 모임통장 돈으로 산 것은 판매 대금을 모임통장에 돌려놓는 것이 원칙. 나눠 낸 것은 모임통장이 낸 비율만큼, 자비로 산 것은 안 돌려놔도 됨 */
+const poolCut=x=>{const P=paysOf(x),t=sumP(P);return t?sumP(P.filter(q=>q.payer==='pool'))/t:0};
+const saleSum=x=>{const s=x.sale||{},v=+s.price||0,c=poolCut(x),due=Math.round(v*c);return !s.paid?{back:0,pool:0,owe:0,self:0,plan:v,due}:s.pool?{back:v,pool:c?due:v,owe:0,self:c?v-due:0,plan:0,due}:{back:v,pool:0,owe:due,self:v-due,plan:0,due}};
 /* 물건이 왔는지(stage)와 팔 것인지(sell: '' 안 정함 / on 판매 / keep 소장)는 따로. 예전 자료의 stage 'sell'·'keep'은 도착 + 판매·소장으로 읽음 */
 const STAGES=['none','ship','done'];
 const STW={none:'미주문',ship:'배송 중',done:'도착'};
@@ -647,13 +652,13 @@ function prep(p){const L=itemsOf(p.id),r={};for(const c of ['costume','wig','pro
 function status(p){if(isDone(p))return 'done';const r=prep(p);if(!r.L.some(x=>stageOf(x)!=='none'))return 'wish';return r.costume==='ok'&&r.wig==='ok'&&r.prop!=='ship'&&!r.L.some(x=>stageOf(x)==='ship')?'ready':'buying'}
 
 /* ---------- money ---------- */
-function pstat(p){const r={L:itemsOf(p?p.id:''),cost:0,pool:0,pb:0,neko:0,back:0,backPool:0,backPlan:0,wait:0,studio:0,travel:0,goods:0};
+function pstat(p){const r={L:itemsOf(p?p.id:''),cost:0,pool:0,pb:0,neko:0,back:0,backPool:0,backPlan:0,owe:0,self:0,wait:0,studio:0,travel:0,goods:0};
  const add=(c,who)=>{c=+c||0;r.cost+=c;r[who in PAY?who:'pb']+=c};
  for(const x of r.L){for(const q of paysOf(x)){add(q.amount,q.payer);r.goods+=+q.amount||0}if(stageOf(x)==='ship')r.wait++;
-  if(sellOf(x)==='on'){const s=x.sale||{},v=+s.price||0;if(s.paid){r.back+=v;if(s.pool)r.backPool+=v}else r.backPlan+=v}}
+  if(sellOf(x)==='on'){const s=saleSum(x);r.back+=s.back;r.backPool+=s.pool;r.backPlan+=s.plan;r.owe+=s.owe;r.self+=s.self}}
  const b=p&&p.booking;if(b){for(const q of paysOf(b)){add(q.amount,q.payer);r.studio+=+q.amount||0}for(const t of b.travel||[]){add(t.cost,t.payer);r.travel+=+t.cost||0}}
  return r}
-function totals(){const t={cost:0,pool:0,pb:0,neko:0,back:0,backPool:0,backPlan:0,wait:0,studio:0,travel:0,goods:0};
+function totals(){const t={cost:0,pool:0,pb:0,neko:0,back:0,backPool:0,backPlan:0,owe:0,self:0,wait:0,studio:0,travel:0,goods:0};
  for(const s of [pstat(null),...[...plans.values(),...trash.values()].map(pstat)])for(const k in t)t[k]+=s[k];return t}
 
 /* ---------- inline payment pairs ---------- */
@@ -689,7 +694,7 @@ function info(p){const ad=p.booking?.addr&&!safeUrl(p.booking.addr)?p.booking.ad
 /* ---------- header ---------- */
 function renderFigs(){const ns=[...items.values()].filter(toSend).length;$('#tnSend').textContent=ns||'';const t=totals();const q=[...plans.values()].filter(needBook).length;
  const nx=[...plans.values()].filter(p=>p.date&&p.date>=today()).sort(byWhen)[0];
- $('#figs').innerHTML=[['pool',PAY.pool+' 결제',won(t.pool)],['pool','판매 대금 → '+PAY.pool,won(t.backPool)],['','회수 예정',won(t.backPlan)],['','배송 중',t.wait+'건'],[q?'q':'','? 미정',q+'건'],['','다음 촬영',nx?md(nx.date)+' '+esc(label(nx)):'없음']]
+ $('#figs').innerHTML=[['pool',PAY.pool+' 결제',won(t.pool)],['pool','판매 대금 → '+PAY.pool,won(t.backPool)],...(t.owe?[['q',PAY.pool+'에 돌려놓을 돈',won(t.owe)]]:[]),['','받을 판매 대금',won(t.backPlan)],['','배송 중',t.wait+'건'],[q?'q':'','? 미정',q+'건'],['','다음 촬영',nx?md(nx.date)+' '+esc(label(nx)):'없음']]
  .map(([c,l,v])=>`<div class="fig ${c}"><span>${l}</span><b>${v}</b></div>`).join('')}
 function monthOpts(sel,from=0,to=12){const base=thisYM();const L=[];for(let k=from;k<=to;k++)L.push(addM(base,k));if(sel&&!L.includes(sel))L.push(sel);L.sort();
  return `<option value="">미정</option>`+L.map(m=>`<option value="${m}" ${m===sel?'selected':''}>${ymLabel(m)}</option>`).join('')}
@@ -947,7 +952,7 @@ function syncEv(){const d=$('#s_date').value,L=getKind()==='행사'&&d?allEv().f
 $('#s_evW').addEventListener('change',e=>{const id=e.target.dataset.evlink;if(!id)return;sEv=e.target.checked?id:'';const v=sEv&&findEv(sEv);
  if(v){$('#s_place').value=v.name;if(!$('#s_addr').value.trim())$('#s_addr').value=v.place||'';if(!$('#s_link').value.trim())$('#s_link').value=v.link||''}syncShoot()});
 
-let trashOpen=false;document.addEventListener('toggle',e=>{const o=e.target.open;if(e.target.id==='trashBox')trashOpen=o;if(e.target.id==='oldBox')oldOpen=o;if(e.target.id==='pickBox')pickOpen=o;if(e.target.id==='allBox'){allOpen=o;try{localStorage.setItem('cos_all',o?'1':'0')}catch{}}},true);
+let trashOpen=false;document.addEventListener('toggle',e=>{const o=e.target.open;if(e.target.id==='trashBox')trashOpen=o;if(e.target.id==='oldBox')oldOpen=o;if(e.target.id==='pickBox')pickOpen=o;if(e.target.id==='doneBox')doneOpen=o;if(e.target.id==='allBox'){allOpen=o;try{localStorage.setItem('cos_all',o?'1':'0')}catch{}}},true);
 
 /* hover popover */
 const pop=$('#pop');let popFor=null;
@@ -999,9 +1004,10 @@ function vArrive(){const L=[...items.values()].filter(x=>stageOf(x)==='ship').so
  return `<div class="sec"><h2>배송 중 ${L.length}건</h2><p>도착하면 '도착' 버튼만 누르면 돼요. 예정일을 알면 날짜 칸에 넣어 두세요.</p><div class="scroll"><table class="stack"><thead><tr><th>플랜</th><th>분류</th><th>구매처</th><th class="n">금액</th><th>도착 예정일</th><th></th></tr></thead><tbody>${L.map(x=>{const u=buyUrl(x.link);return `<tr><td><a href="#" ${openLink(x)} style="color:inherit;font-weight:700">${pname(x.planId)}</a></td><td>${CAT[x.cat]||''}</td><td>${esc(x.route||'')}${u?` <a href="${esc(u)}" target="_blank" rel="noopener" style="color:var(--lav)">링크</a>`:''}</td><td class="n">${won(sumP(paysOf(x)))}</td><td><input type="date" aria-label="도착 예정일" data-eta="${esc(x.id)}" value="${esc(x.eta||'')}">${x.eta&&x.eta<today()?' <span class="late">지남</span>':''}</td><td><button type="button" class="arrv" data-act="arrived" data-id="${esc(x.id)}">도착</button></td></tr>`}).join('')}</tbody></table></div></div>`}
 /* 보낼 것: 예약·판매됐거나 돈을 받았는데 아직 안 보낸 것 */
 const toSend=x=>{const v=x.sale||{};return sellOf(x)==='on'&&!v.ship&&(!!v.paid||v.state==='reserved'||v.state==='sold')};
-const saleSel=x=>`<select aria-label="판매 상태" data-sstate="${esc(x.id)}">${Object.keys(SALE).map(k=>`<option value="${k}" ${(x.sale?.state||'plan')===k?'selected':''}>${SALE[k]}</option>`).join('')}</select>`;
+const saleSel=x=>`<select aria-label="판매 상태" data-sstate="${esc(x.id)}">${Object.keys(SALE).map(k=>`<option value="${k}" ${saleSt(x)===k?'selected':''}>${SALE[k]}</option>`).join('')}</select>`;
 const salePr=x=>`<input class="pr" inputmode="numeric" aria-label="판매가" data-sprice="${esc(x.id)}" value="${x.sale?.price?esc(won(x.sale.price)):''}" placeholder="판매가">`;
-const saleBox=(x,full)=>x&&sellOf(x)==='on'?`<div class="sx"><span>판매</span>${salePr(x)}${saleSel(x)}${full?`<label><input type="checkbox" data-sflag="paid" data-id="${esc(x.id)}"${x.sale?.paid?' checked':''}>돈 받음</label><label><input type="checkbox" data-sent="${esc(x.id)}"${x.sale?.ship?' checked':''}>보냄${x.sale?.ship?` <small>${md(x.sale.ship)}</small>`:''}</label>`:''}</div>`:'';
+const saleBox=(x,full)=>{if(!x||sellOf(x)!=='on')return '';const v=x.sale||{},c=poolCut(x),a=saleSum(x),ck=(f,on,t,cls='')=>`<label class="${cls}"><input type="checkbox" ${f}${on?' checked':''}>${t}</label>`,id=esc(x.id);
+ return `<div class="sx"><span>판매</span>${salePr(x)}${saleSel(x)}${full?ck(`data-sflag="paid" data-id="${id}"`,v.paid,'돈 받음')+(c||v.pool||full===2?ck(`data-sflag="pool" data-id="${id}"`,v.pool,c?PAY.pool+' 입금'+(c<1&&a.due?` <small>${won(a.due)}</small>`:''):`${PAY.pool} 입금 <small>안 해도 됨</small>`,a.owe?'owe':c?'':'opt'):'')+ck(`data-sent="${id}"`,v.ship,'보냄'+(v.ship&&full!==2?` <small>${md(v.ship)}</small>`:''))+(v.ship&&full===2?`<input type="date" aria-label="발송일" data-ship="${id}" value="${esc(v.ship)}">`:''):''}</div>`};
 function vSend(){const L=[...items.values()].filter(toSend),pd=x=>getP(x.planId)?.date||'',ok=x=>!x.planId||(pd(x)&&pd(x)<today());L.sort((a,b)=>ok(b)-ok(a)||((pd(a)||'9')<(pd(b)||'9')?-1:1));
  if(!L.length)return '<div class="sec"><h2>보낼 것 없음</h2><p>예약 판매했거나 돈을 받은 물건 중 아직 안 보낸 것이 여기 모여요.</p></div>';
  return `<div class="sec"><h2>보낼 것 ${L.length}건</h2><p>예약 판매했거나 돈을 받았는데 아직 안 보낸 것이에요. 보내고 '보냈어요'를 누르면 판매·회수에만 남아요.</p><div class="scroll"><table class="stack"><thead><tr><th>플랜</th><th>분류</th><th>촬영</th><th>판매가</th><th>대금 받음</th><th></th></tr></thead><tbody>${L.map(x=>`<tr><td><a href="#" ${openLink(x)} style="color:inherit;font-weight:700">${pname(x.planId)}</a></td><td>${CAT[x.cat]||''}${x.memo?` <small style="color:var(--mute)">${esc(x.memo)}</small>`:''}</td><td>${ok(x)?'<b style="color:var(--mint)">보내도 돼요</b>':pd(x)?md(pd(x))+' 뒤':'날짜 미정'}</td><td>${salePr(x)}</td><td><input class="chk" type="checkbox" aria-label="대금 받음" data-sflag="paid" data-id="${esc(x.id)}" ${x.sale?.paid?'checked':''}></td><td><button type="button" class="arrv" data-act="sent" data-id="${esc(x.id)}">보냈어요</button></td></tr>`).join('')}</tbody></table></div></div>`}
@@ -1009,9 +1015,12 @@ function vSend(){const L=[...items.values()].filter(toSend),pd=x=>getP(x.planId)
 const toPick=()=>[...items.values()].filter(x=>{const p=plans.get(x.planId);return p&&isDone(p)&&x.cat!=='etc'&&stageOf(x)!=='none'&&!sellOf(x)}).sort((a,b)=>plans.get(a.planId).date<plans.get(b.planId).date?1:-1);
 const pickHTML=L=>L.length?`<details class="sec pick" id="pickBox"${pickOpen?' open':''}><summary><h2>정할 것 ${L.length}개</h2></summary><p>촬영이 끝났는데 팔지 소장할지 안 정한 것이에요.</p>${L.map(x=>`<div class="pk"><span><a href="#" ${openLink(x)}>${pname(x.planId)}</a> <small>${CAT[x.cat]}${x.cat==='prop'&&x.memo?' · '+esc(x.memo):''} · ${md(plans.get(x.planId).date)}${sumP(paysOf(x))?' · '+won(sumP(paysOf(x))):''}</small></span><button type="button" class="ghost mini" data-act="pickSell" data-id="${esc(x.id)}">팔기</button><button type="button" class="ghost mini" data-act="pickKeep" data-id="${esc(x.id)}">소장</button></div>`).join('')}</details>`:'';
 let pickOpen=true;
-function vSales(){const L=[...items.values()].filter(x=>sellOf(x)==='on');const t=totals();const order={reserved:0,listed:1,plan:2,sold:3};
- return pickHTML(toPick())+`<div class="sec"><h2>중고 판매·회수</h2><p>준비물에서 판매(태그 모양)를 켠 것이 여기 모여요. 바꾸면 바로 저장돼요.</p><div class="flow"><div><span>대금 받음</span><b>${won(t.back)}</b></div><div><span>그중 ${PAY.pool} 입금</span><b style="color:var(--tpool)">${won(t.backPool)}</b></div><div><span>받았지만 미입금</span><b>${won(t.back-t.backPool)}</b></div><div><span>회수 예정</span><b>${won(t.backPlan)}</b></div></div></div>
- <div class="sec">${L.length?`<div class="scroll"><table class="stack"><thead><tr><th>플랜</th><th>분류</th><th>판매 상태</th><th>판매가</th><th>대금 받음</th><th>${PAY.pool} 입금</th><th>발송일</th></tr></thead><tbody>${L.sort((a,b)=>(order[a.sale?.state]??2)-(order[b.sale?.state]??2)).map(x=>{const s=x.sale||{};return `<tr><td><a href="#" ${openLink(x)} style="color:inherit;font-weight:700">${pname(x.planId)}</a></td><td>${CAT[x.cat]||''}</td><td>${saleSel(x)}</td><td>${salePr(x)}</td><td><input class="chk" type="checkbox" aria-label="대금 받음" data-sflag="paid" data-id="${esc(x.id)}" ${s.paid?'checked':''}></td><td><input class="chk" type="checkbox" aria-label="${PAY.pool} 입금" data-sflag="pool" data-id="${esc(x.id)}" ${s.pool?'checked':''}></td><td><input type="date" aria-label="발송일" data-ship="${esc(x.id)}" value="${esc(s.ship||'')}"></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">아직 없어요. 플랜 카드의 준비물에서 태그 모양을 누르면 여기 나와요.</div>'}</div>`}
+const saleDone=x=>{const v=x.sale||{};return saleSt(x)==='sold'&&!!v.paid&&!!v.ship&&!saleSum(x).owe};
+const saleRow=x=>`<div class="sr"><div class="srh"><a href="#" ${openLink(x)}>${pname(x.planId)}</a><small>${CAT[x.cat]||''}${x.cat==='prop'&&x.memo?' · '+esc(x.memo):''}${sumP(paysOf(x))?' · '+won(sumP(paysOf(x)))+' '+payTags(paysOf(x)):' · 산 금액 안 적음'}</small></div>${saleBox(x,2)}</div>`;
+let doneOpen=false;
+function vSales(){const A=[...items.values()].filter(x=>sellOf(x)==='on'),t=totals(),O={plan:0,reserved:1,sold:2},L=A.filter(x=>!saleDone(x)).sort((a,b)=>(saleSum(b).owe>0)-(saleSum(a).owe>0)||O[saleSt(a)]-O[saleSt(b)]),D=A.filter(saleDone),G=[[PAY.pool+' 돈으로 산 것',L.filter(poolCut),'판 돈은 '+PAY.pool+'에 돌려놔요.'],['자비로 산 것',L.filter(x=>!poolCut(x)),PAY.pool+'에 안 넣어도 돼요.']];
+ return pickHTML(toPick())+`<div class="sec"><h2>중고 판매·회수</h2><div class="flow"><div><span>${PAY.pool}에 돌려놓을 돈</span><b${t.owe?' style="color:var(--warn)"':''}>${won(t.owe)}</b></div><div><span>${PAY.pool}에 넣은 돈</span><b style="color:var(--tpool)">${won(t.backPool)}</b></div><div><span>자비로 산 것 판매금</span><b>${won(t.self)}</b></div><div><span>앞으로 받을 돈</span><b>${won(t.backPlan)}</b></div></div></div>
+ ${A.length?G.filter(g=>g[1].length).map(([h,X,d])=>`<div class="sec"><h2>${h} <small>${X.length}</small></h2><p>${d}</p>${X.map(saleRow).join('')}</div>`).join('')+(D.length?`<details class="sec pick" id="doneBox"${doneOpen?' open':''}><summary><h2>다 끝난 것 <small>${D.length}</small></h2></summary>${D.map(saleRow).join('')}</details>`:''):'<div class="sec"><div class="empty">아직 없어요. 플랜 카드의 준비물에서 태그 모양을 누르면 여기 나와요.</div></div>'}`}
 function vCost(){const t=totals();const cats={costume:0,wig:0,prop:0,etc:0,studio:t.studio,travel:t.travel},M={};
  const addM2=(d,q)=>{const k=d?d.slice(0,7):'날짜 없음';const r=M[k]||(M[k]={pool:0,pb:0,neko:0});const w=q.payer in PAY?q.payer:'pb';r[w]+=+q.amount||0};
  for(const x of items.values()){const P=paysOf(x);cats[x.cat]=(cats[x.cat]||0)+sumP(P);const xd=x.date||(x.created?(d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-01')(new Date(x.created)):'');for(const q of P)addM2(xd,q)}
@@ -1023,7 +1032,7 @@ function vCost(){const t=totals();const cats={costume:0,wig:0,prop:0,etc:0,studi
  const tr=(name,s,id)=>`<tr${id?` data-plan="${esc(id)}" style="cursor:pointer"`:''}><td><b>${name}</b></td><td class="n">${won(s.cost)}</td><td class="n">${won(s.back)}</td><td class="n">${won(s.cost-s.back)}</td></tr>`;
  return `<div class="sec"><h2>누가 얼마 냈나</h2><p>준비물·스튜디오 비용을 결제 주체별로, 결제한 달 기준으로 모았어요. 나눠서 낸 건 각자 낸 만큼 들어가요.</p>
  ${ks.length?`<div class="scroll"><table class="stack"><thead><tr><th>월</th><th class="n">${PAY.pool}</th><th class="n">${PAY.pb}</th><th class="n">${PAY.neko}</th><th class="n">합계</th></tr></thead><tbody>${mrow('지금까지 총계',tot,'totrow')}${ks.map(k=>mrow(k==='날짜 없음'?k:ymLabel(k),M[k])).join('')}</tbody></table></div>`:'<div class="empty">아직 기록이 없어요</div>'}
- <div class="flow" style="margin-top:14px"><div><span>판매 대금 → ${PAY.pool}</span><b style="color:var(--tpool)">+${won(t.backPool)}</b></div><div><span>${PAY.pool} 순지출</span><b>${won(t.pool-t.backPool)}</b></div><div><span>회수 예정</span><b>${won(t.backPlan)}</b></div></div></div>
+ <div class="flow" style="margin-top:14px"><div><span>판매 대금 → ${PAY.pool}</span><b style="color:var(--tpool)">+${won(t.backPool)}</b></div><div><span>${PAY.pool} 순지출</span><b>${won(t.pool-t.backPool)}</b></div>${t.owe?`<div><span>${PAY.pool}에 돌려놓을 돈</span><b style="color:var(--warn)">${won(t.owe)}</b></div>`:''}<div><span>앞으로 받을 판매 대금</span><b>${won(t.backPlan)}</b></div></div></div>
  <div class="sec"><h2>플랜별 비용</h2><p>돈이 들어간 플랜만 보여요. 순비용 = 총 비용 − 받은 판매 대금.</p>${rows.length||com.L.length?`<div class="scroll"><table class="stack"><thead><tr><th>플랜</th><th class="n">총 비용</th><th class="n">회수</th><th class="n">순비용</th></tr></thead><tbody>${rows.map(({p,s})=>tr(esc(label(p))+(trash.has(p.id)?' <small style="color:var(--mute)">(폐기)</small>':isDone(p)?' <small style="color:var(--mute)">(끝)</small>':''),s,trash.has(p.id)?'':p.id)).join('')}${com.L.length?tr('공통 (플랜 없음)',com):''}</tbody></table></div>`:'<div class="empty">아직 기록이 없어요</div>'}
  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:18px 0 6px"><h3 style="font-size:18px">공통 지출</h3><button type="button" class="mini" data-act="newCommon">+ 공통 지출 추가</button></div>
  ${com.L.length?`<div class="scroll"><table class="stack"><thead><tr><th>분류</th><th>구매처</th><th class="n">금액</th><th>결제</th><th>상태</th></tr></thead><tbody>${com.L.map(x=>`<tr data-item="${esc(x.id)}"><td>${CAT[x.cat]}</td><td>${esc(x.route||'')}</td><td class="n">${won(sumP(paysOf(x)))}</td><td>${payTags(paysOf(x))}</td><td>${STW[stageOf(x)]}</td></tr>`).join('')}</tbody></table></div>`:'<p style="margin:0">렌즈·실핀처럼 특정 플랜에 안 묶이는 지출을 여기에 적어요.</p>'}</div>
@@ -1522,9 +1531,9 @@ let sTimers={};
 document.addEventListener('change',e=>{const t=e.target;
  if(t.dataset.eta){upd(t.dataset.eta,{stage:'ship',eta:t.value});return}
  if(t.dataset.ship){upd(t.dataset.ship,{sale:{ship:t.value}});return}
- if(t.dataset.sflag){const v={[t.dataset.sflag]:t.checked};if(t.dataset.sflag==='paid'&&t.checked&&['plan','listed'].includes(items.get(t.dataset.id)?.sale?.state||'plan'))v.state='reserved';upd(t.dataset.id,{sale:v});return}
+ if(t.dataset.sflag){const v={[t.dataset.sflag]:t.checked};if(t.dataset.sflag==='paid'&&t.checked&&saleSt(items.get(t.dataset.id)||{})==='plan')v.state='reserved';if(t.dataset.sflag==='paid'&&!t.checked)v.pool=false;if(t.dataset.sflag==='pool'&&t.checked){v.paid=true;if(saleSt(items.get(t.dataset.id)||{})==='plan')v.state='reserved'}upd(t.dataset.id,{sale:v});return}
  if(t.dataset.sent){markSent(t.dataset.sent,t.checked);return}
- if(t.dataset.sstate){const x={sale:{state:t.value}};if(t.value==='sold')x.sale.paid=true;upd(t.dataset.sstate,x);return}
+ if(t.dataset.sstate){upd(t.dataset.sstate,{sale:{state:t.value}});return}
  if(t.dataset.sprice){upd(t.dataset.sprice,{sale:{price:amt(t.value)}});return}});
 
 render();loadCal();
