@@ -249,6 +249,7 @@ dialog::backdrop{opacity:0;transition:opacity .22s ease,display .24s allow-discr
 @starting-style{dialog[open]{opacity:0;translate:var(--from)}dialog[open]::backdrop{opacity:0}}
 @media(max-width:700px){dialog{--from:0 36px}html:has(dialog[open]){overflow:hidden}}
 @media(prefers-reduced-motion:reduce){dialog::backdrop{transition:none!important}}
+#verBar{position:fixed;inset:auto 0 calc(16px + env(safe-area-inset-bottom));margin:auto;width:max-content;z-index:30;min-height:44px;padding:0 18px;border-radius:99px;background:var(--lav);color:#fff;font-size:14px;box-shadow:0 6px 20px #3a103040}
 #exitAsk{position:fixed;inset:0;z-index:40;display:grid;align-items:end;justify-items:center;padding:14px 14px calc(14px + env(safe-area-inset-bottom));background:#20102a88;animation:fadeIn .18s ease}#exitAsk>div{width:min(420px,100%);background:var(--bg);border-radius:22px;padding:18px;display:grid;gap:14px;animation:riseIn .24s cubic-bezier(.2,.8,.2,1)}
 #exitAsk h2{font-size:20px}#exitAsk p{margin:4px 0 0;font-size:14px;color:var(--mute)}#exitAsk .row{flex-wrap:nowrap}#exitAsk button{flex:1}
 @keyframes fadeIn{from{opacity:0}}@keyframes riseIn{from{translate:0 36px;opacity:0}}
@@ -598,6 +599,7 @@ body.share>:is(header,main,#appBar,#note){display:none!important}body.share #ref
  </div>
 </dialog>
 <div id="exitAsk" role="alertdialog" aria-labelledby="exT" hidden><div><div><h2 id="exT">앱을 종료할까요?</h2><p id="exMsg"></p></div><div class="row"><button type="button" class="ghost" id="exNo">계속 쓰기</button><button type="button" class="go" id="exGo">종료</button></div></div></div>
+<button type="button" id="verBar" hidden>새 버전이 나왔어요 · 눌러서 새로고침</button>
 <div id="appBar" role="region" aria-label="앱 설치" hidden><img src="icon-192.png?v=1" alt=""><p id="appMsg"></p><div class="ab"><button type="button" class="go" id="appGo">설치</button><button type="button" class="ghost" id="appNo">나중에</button></div></div>
 <div id="toast" role="status"></div>
 
@@ -968,7 +970,7 @@ function syncEv(){const d=$('#s_date').value,L=getKind()==='행사'&&d?allEv().f
 $('#s_evW').addEventListener('change',e=>{const id=e.target.dataset.evlink;if(!id)return;sEv=e.target.checked?id:'';const v=sEv&&findEv(sEv);
  if(v){$('#s_place').value=v.name;if(!$('#s_addr').value.trim())$('#s_addr').value=v.place||'';if(!$('#s_link').value.trim())$('#s_link').value=v.link||''}syncShoot()});
 
-let trashOpen=false;document.addEventListener('toggle',e=>{const o=e.target.open;if(e.target.id==='trashBox')trashOpen=o;if(e.target.id==='oldBox')oldOpen=o;if(e.target.id==='pickBox')pickOpen=o;if(e.target.id==='doneBox')doneOpen=o;if(e.target.id==='readyBox')readyOpen=o;if(e.target.id==='keepBox')keepOpen=o;if(e.target.id==='allBox'){allOpen=o;try{localStorage.setItem('cos_all',o?'1':'0')}catch{}}},true);
+let trashOpen=false;document.addEventListener('toggle',e=>{const o=e.target.open;if(e.target.id==='trashBox')trashOpen=o;if(e.target.id==='oldBox')oldOpen=o;if(e.target.id==='pickBox')pickOpen=o;if(e.target.id==='doneBox')doneOpen=o;if(e.target.id==='keepBox')keepOpen=o;if(e.target.id==='allBox'){allOpen=o;try{localStorage.setItem('cos_all',o?'1':'0')}catch{}}},true);
 
 /* hover popover */
 const pop=$('#pop');let popFor=null;
@@ -1025,7 +1027,7 @@ function byPlan(L,row,note=()=>'',noDate){const M=new Map();for(const x of L){co
  return `<div class="pgs">${[...M].map(([k,X])=>{const p=getP(k);return `<section class="pg"><h3><a href="#" ${k?openLink(X[0]):''}>${k?pname(k):'공통'}</a>${p&&(!noDate||sameName(p))?`<small>${pWhen(p)}</small>`:''}${note(p,X)}</h3>${X.map(row).join('')}</section>`}).join('')}</div>`}
 const byShoot=(a,b)=>{const f=x=>{const p=getP(x.planId);return p?.date||(p?.month?p.month+'-99':'9')};return f(a)<f(b)?-1:f(a)>f(b)?1:(a.planId||'')<(b.planId||'')?-1:(a.planId||'')>(b.planId||'')?1:ORD.indexOf(a.cat)-ORD.indexOf(b.cat)||(a.created||0)-(b.created||0)};
 const dday=p=>p?.date&&p.date>=today()?`<em class="dd">${p.date===today()?'오늘':'D-'+dayGap(today(),p.date)}</em>`:'';
-let readyOpen=false,pf='all';
+let pf='all';
 /* 배송이 촬영에 늦을 것 같은지: 늦음 / 3일 안쪽으로 빠듯함 / 촬영이 7일 안인데 예정일 모름 / 예정일 지남 */
 const etaWarn=x=>{const d=getP(x.planId)?.date,e=x.eta,t=today(),on=d&&d>=t;return on&&e&&e>d?'촬영보다 늦어요':e&&e<t?'예정일 지남':on&&e&&dayGap(e,d)<=3?'촬영에 빠듯해요':on&&!e&&dayGap(t,d)<=7?'예정일 확인':''};
 /* 준비: 아직 안 찍은 플랜만. 준비물마다 상태 버튼 하나(미주문 → 배송 중 → 도착)이고 줄은 늘 그 자리에. 촬영일이 지나면 판매·회수의 '정할 것'으로 */
@@ -1039,8 +1041,8 @@ function vPrep(){const T=today(),F={all:['전체',()=>true],none:['안 산 것',
  const cnt=k=>P.reduce((a,g)=>a+g.L.filter(F[k][1]).length,0);if(pf!=='all'&&!cnt(pf)&&!stay.size)pf='all';
  const row=x=>{const st=stageOf(x),u=st!=='done'&&buyUrl(x.link),w=st==='ship'?etaWarn(x):'';return `<div class="it">${`<div class="arn">${iName(x)}${x.route?` <small>${esc(x.route)}</small>`:''}${u?` <a href="${esc(u)}" target="_blank" rel="noopener">구매 페이지 ↗</a>`:''}${st==='ship'?`<label class="eta2${w?' late':''}">${w||'도착 예정'}<input type="date" aria-label="도착 예정일" data-eta="${esc(x.id)}" value="${esc(x.eta||'')}"></label>`:''}</div>`}<button type="button" class="stg st-${st}" data-act="prep" data-id="${esc(x.id)}" data-pid="${esc(x.planId||'')}" data-cat="${x.cat}" aria-label="${CAT[x.cat]} 상태: ${STW[st]}, 눌러서 다음 단계">${SICON[st]}${STW[st]}</button></div>`};
  const card=({p,L})=>{const X=pf==='all'?L:L.filter(x=>F[pf][1](x)||x.id&&stay.has(x.id));if(!X.length)return '';const d=L.filter(x=>stageOf(x)==='done').length,ok=d===L.length;return `<section class="pg"><h3>${p?`<a href="#" data-plan="${esc(p.id)}">${esc(label(p))}</a><small>${pWhen(p)}</small>${dday(p)}`:'<a>공통</a>'}</h3>${p?`<div class="pr0${ok?' ok':''}"><i style="width:${d/L.length*100}%"></i><span>${ok?'준비 끝':`${L.length}개 중 ${d}개 도착`}</span></div>`:''}${X.map(row).join('')}</section>`};
- const ready=g=>g.p&&g.L.every(x=>stageOf(x)==='done')&&!stay.has(g.p.id),A=P.filter(g=>!ready(g)),R=P.filter(ready),H=(n,G)=>{const h=G.map(card).join('');return h?`${n?`<h3 class="ghh">${n}</h3>`:''}<div class="pgs">${h}</div>`:''};
- return `<div class="sec"><h2>촬영 전 준비</h2>${P.length?`<div class="sf" role="group" aria-label="골라 보기">${Object.keys(F).filter(k=>k==='all'||k===pf||cnt(k)).map(k=>`<button type="button" data-pf="${k}" aria-pressed="${k===pf}">${F[k][0]}${k==='all'?'':' '+cnt(k)}</button>`).join('')}</div>${H('',A.filter(g=>g.p?.date))}${H('날짜 미정',A.filter(g=>g.p&&!g.p.date))}${H('플랜 없음',A.filter(g=>!g.p))}`:'<p>날짜가 정해진 플랜이 없어요.</p>'}</div>${R.length&&pf==='all'?`<details class="sec pick" id="readyBox"${readyOpen?' open':''}><summary><h2>준비 끝난 플랜 <small>${R.length}</small></h2></summary><div class="pgs">${R.map(card).join('')}</div></details>`:''}`}
+ const A=P,H=(n,G)=>{const h=G.map(card).join('');return h?`${n?`<h3 class="ghh">${n}</h3>`:''}<div class="pgs">${h}</div>`:''};
+ return `<div class="sec"><h2>촬영 전 준비</h2>${P.length?`<div class="sf" role="group" aria-label="골라 보기">${Object.keys(F).filter(k=>k==='all'||k===pf||cnt(k)).map(k=>`<button type="button" data-pf="${k}" aria-pressed="${k===pf}">${F[k][0]}${k==='all'?'':' '+cnt(k)}</button>`).join('')}</div>${H('',A.filter(g=>g.p?.date))}${H('날짜 미정',A.filter(g=>g.p&&!g.p.date))}${H('플랜 없음',A.filter(g=>!g.p))}`:'<p>날짜가 정해진 플랜이 없어요.</p>'}</div>`}
 /* 보낼 것: 예약·판매됐거나 돈을 받았는데 아직 안 보낸 것 */
 const toSend=x=>{const v=x.sale||{};return sellOf(x)==='on'&&!v.ship&&(!!v.paid||v.state==='reserved'||v.state==='sold')};
 const saleSel=x=>`<select aria-label="판매 상태" data-sstate="${esc(x.id)}">${Object.keys(SALE).map(k=>`<option value="${k}" ${saleSt(x)===k?'selected':''}>${SALE[k]}</option>`).join('')}</select>`;
@@ -1626,6 +1628,11 @@ document.addEventListener('click',()=>{nvHot=true;nvSoon()});
 $('#exitAsk').onclick=e=>{if(e.target.id==='exGo'){window.close();setTimeout(()=>{$('#exMsg').textContent='뒤로 버튼을 한 번 더 누르면 꺼져요.';$('#exGo').hidden=true},300)}else if(e.target.id==='exNo'||e.target===e.currentTarget)askExit(false)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&nvAsk)askExit(false)});
 nvSoon();
+/* 새 버전: 켜 둔 화면은 저절로 안 바뀌므로 5분마다·다시 볼 때 확인. 다른 데 갔다 온 참이고 하던 것이 없으면 바로 새로고침, 아니면 버튼 */
+let verTag='',verAt=0;
+async function verCheck(back){if(document.hidden||!navigator.onLine||Date.now()-verAt<20000)return;verAt=Date.now();try{const r=await fetch(location.pathname,{method:'HEAD',cache:'no-store'}),t=r.ok&&r.headers.get('last-modified');if(!t)return;if(!verTag){verTag=t;return}if(t===verTag)return;
+ const a=document.activeElement;if(back&&!OPEN.length&&!popPin&&!a?.matches('input,textarea,select'))location.reload();else $('#verBar').hidden=false}catch{}}
+$('#verBar').onclick=()=>location.reload();verCheck();setInterval(verCheck,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)verCheck(true)});
 const appHide=d=>{$('#appBar').hidden=true;if(d)try{localStorage.setItem('cos_app',Date.now()+d*864e5)}catch{}};
 function appBar(force){const later=(()=>{try{return +localStorage.getItem('cos_app')||0}catch{return 0}})();$('#appBtn').hidden=isApp()||!(isPhone||insEv);
  if(isApp()||(!force&&(!isPhone||later>Date.now())))return;
