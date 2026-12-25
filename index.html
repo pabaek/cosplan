@@ -1279,7 +1279,7 @@ function shootData(){const d=$('#s_date').value;const k=getKind();const old=plan
 async function savePlan(){clearTimeout(saveT);saveT=null;if(!db||!curPlan)return;const id=curPlan,data={...shootData(),updated:Date.now()};const p=plans.get(id);if(p)plans.set(id,{...p,...data});
  try{await db.doc('plans/'+id).update(data);flash();render()}catch(e){fail(e)}}
 const soon=(ms=700)=>{clearTimeout(saveT);saveT=setTimeout(savePlan,ms)};
-/* 버전: 자잘한 수정은 끝자리, 핵심 기능은 가운데, 대변화는 첫자리 */const VER='v1.1.1';$('#ver').textContent=VER;
+/* 버전: 자잘한 수정은 끝자리, 핵심 기능은 가운데, 대변화는 첫자리 */const VER='v1.1.2';$('#ver').textContent=VER;
 const PLANF='#s_place,#s_link,#s_addr,#s_text,#p_title,#p_work,#p_short,#p_memo,#p_reflink,#p_refnote';
 $('#planDlg').addEventListener('input',e=>{if(e.target.closest('#p_items')||e.target.id==='p_up')return;if(e.target.closest('#s_pay')||e.target.matches(PLANF)){if(e.target.id==='s_place')syncShoot();soon(900)}});
 $('#planDlg').addEventListener('change',e=>{if(e.target.closest('#p_items')||e.target.id==='p_up')return;
@@ -1823,7 +1823,12 @@ else{
   me=u;gcLoad();psSub();$('#meMail').textContent=u.email;$('#gate').hidden=true;note('불러오는 중…');watchGroups()})}}
 
 /* ---------- backup ---------- */
-$('#expBtn').onclick=()=>{const strip=m=>[...m.values()].map(v=>({...v}));const data={app:'cosplan',version:1,exported:new Date().toISOString(),plans:[...strip(plans),...strip(trash)],items:strip(items),myEvents:strip(myEvents)};
+$('#expBtn').onclick=async()=>{if(!db||!grp)return;const strip=m=>[...m.values()].map(v=>({...v}));
+ let stuMetaDocs={};try{const s=await db.collection('stuMeta').get();s.docs.forEach(d=>stuMetaDocs[d.id]=d.data())}catch(e){}
+ const data={app:'cosplan',version:2,exported:new Date().toISOString(),
+  group:{name:grp.name||'',owner:grp.owner||'',members:grp.members||[],payers:grp.payers||{},colors:grp.colors||{},refRelay:grp.refRelay||null,created:grp.created||Date.now()},
+  plans:[...strip(plans),...strip(trash)],items:strip(items),myEvents:strip(myEvents),personal:strip(personal),
+  studiosDocs:Object.fromEntries(STX),stuMetaDocs};
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:'application/json'}));a.download=`코스플랜 백업 ${today()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
 $('#impBtn').onclick=()=>$('#impFile').click();
 $('#impFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!db)return;let J;try{J=JSON.parse(await f.text())}catch{return toast('JSON 파일을 읽을 수 없어요')}
